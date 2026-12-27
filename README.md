@@ -11,15 +11,22 @@
 </p>
 
 # Информация
+Старт проекта: 23.01.2024
 
 - Проект сделан для помощи русским игрокам, которые не обладают хорошими знаниями английского языка понять описания умений классов.
-- Перевод Seiffear, [Morriganna](https://github.com/Morriganna)
 
-Старт проекта: 23.01.2024
+> [!NOTE]
+> **Команда проекта**
+>
+> | Участник | Роль |
+> | :--- | :--- |
+> | **[Murakumo-JP](https://github.com/Morriganna)** | Lead Web Developer & Maintainer |
+> | **[Morriganna](https://github.com/Morriganna)** | Translation & Localization |
 
 > [!NOTE]
 > Большая благодарность всем, кто помогал с данным проектом.
 > * Отдельное спасибо:
+>   - Seiffear
 >   - Rei Eltrei
 >   - [Budanochka Poly](https://www.twitch.tv/budan_poly)
 >   - [Gella Zenhat](https://www.twitch.tv/gella_zenhat)
