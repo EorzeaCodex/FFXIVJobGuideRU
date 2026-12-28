@@ -60,6 +60,16 @@ function renderRows(db) {
 		if (registry.has(key)) console.warn(`Повторный ключ умения: ${key}`);
 		registry.set(key, {row, skill});
 	}
+	// Заголовок MP задаётся в HTML, а стоимость у отдельных умений может отсутствовать.
+	for (const table of document.querySelectorAll("table.job_table")) {
+		const header = [...table.querySelectorAll("thead th")].find(th => th.textContent.trim() === "Стоимость MP");
+		if (!header) continue;
+		header.hidden = !table.querySelector("tbody td.cost");
+		if (header.hidden) continue;
+		for (const range of table.querySelectorAll("tbody td.distant_range")) {
+			if (!range.parentElement.querySelector("td.cost")) range.insertAdjacentHTML("beforebegin", renderCost("-"));
+		}
+	}
 	return registry;
 }
 
