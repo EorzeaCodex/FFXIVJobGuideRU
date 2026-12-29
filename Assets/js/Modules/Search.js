@@ -88,6 +88,8 @@ function initFinder(launcher) {
 	launcher.dataset.finderRole = pageRole;
 	const dialog = launcher.id === "floatingSearchBtn" ? createFinderDialog() : null;
 	const root = dialog || launcher;
+	const panel = root.querySelector("#guide-search-panel");
+	const toggle = root.querySelector(".guide-search-toggle");
 	const input = root.querySelector("input");
 	const list = root.querySelector("ul");
 	const chip = root.querySelector(".finder-job");
@@ -113,7 +115,7 @@ function initFinder(launcher) {
 
 	function chooseJob(job) {
 		selectedJob = job;
-		dialog.dataset.finderRole = job?.palette || pageRole;
+		root.dataset.finderRole = job?.palette || pageRole;
 		chip.hidden = !job;
 		chip.textContent = job ? job.job + " ×" : "";
 		chip.title = job ? "Снять фильтр " + job.job : "";
@@ -244,13 +246,6 @@ function initFinder(launcher) {
 	function draw() {
 		if (!catalog) return;
 		const query = input.value.trim().toLowerCase();
-		if (!dialog && !query) {
-			active = -1;
-			matches = [];
-			list.replaceChildren();
-			count.textContent = "";
-			return;
-		}
 		const grid = !query && !selectedJob;
 		const jobs = selectedJob ? [selectedJob] : catalog;
 		let items;
@@ -266,10 +261,8 @@ function initFinder(launcher) {
 		active = -1;
 		activeJob = null;
 		jobGroups = [];
-		if (dialog) {
-			root.querySelector(".finder-horizontal").hidden = !grid;
-			feedback.textContent = "";
-		}
+		root.querySelector(".finder-horizontal").hidden = !grid;
+		feedback.textContent = "";
 		count.textContent = (grid ? "Профессий · " : "Найдено · ") + items.length;
 		list.classList.toggle("jobs", grid);
 		matches = grid ? [] : items;
@@ -320,9 +313,16 @@ function initFinder(launcher) {
 		input.focus();
 	}
 
+	function setExpanded(expanded) {
+		panel.hidden = !expanded;
+		toggle.setAttribute("aria-expanded", expanded);
+		toggle.setAttribute("aria-label", expanded ? "Свернуть поиск" : "Развернуть поиск");
+		if (expanded && !catalog) loadCatalog();
+	}
+
 	function openSearch() {
 		if (!dialog) {
-			list.hidden = false;
+			setExpanded(true);
 			input.focus();
 			return;
 		}
@@ -339,19 +339,20 @@ function initFinder(launcher) {
 		loadCatalog();
 	}
 
-	if (dialog) chip.onclick = () => chooseJob(null);
+	chip.onclick = () => chooseJob(null);
 	for (const button of modes) button.onclick = () => setMode(button.dataset.mode);
 	input.addEventListener("input", () => {
-		list.hidden = false;
+		if (panel?.hidden) setExpanded(true);
 		if (catalog) draw();
 		else loadCatalog();
 	});
 	input.addEventListener("keydown", event => {
 		if (event.isComposing) return;
-		if (!dialog && event.key === "Escape") {
-			event.preventDefault();
-			input.value = "";
-			draw();
+		if (panel?.hidden) {
+			if (event.key === "ArrowDown" || event.key === "Enter") {
+				event.preventDefault();
+				openSearch();
+			}
 			return;
 		}
 		if (event.key === "Backspace" && !input.value && selectedJob) chooseJob(null);
@@ -376,12 +377,18 @@ function initFinder(launcher) {
 		}
 	});
 	if (!dialog) {
-		input.addEventListener("focus", () => {
-			list.hidden = false;
-			if (!catalog) loadCatalog();
+		input.addEventListener("focus", () => setExpanded(true));
+		input.addEventListener("click", () => setExpanded(true));
+		toggle.onclick = () => panel.hidden ? openSearch() : setExpanded(false);
+		root.addEventListener("keydown", event => {
+			if (event.key !== "Escape" || event.isComposing || panel.hidden) return;
+			event.preventDefault();
+			setExpanded(false);
+			toggle.focus({preventScroll: true});
 		});
 		document.addEventListener("click", event => {
-			list.hidden = !root.contains(event.target);
+			// После выбора профессии draw() уже заменил нажатую кнопку в списке.
+			if (!panel.hidden && !event.composedPath().includes(root)) setExpanded(false);
 		});
 		return;
 	}

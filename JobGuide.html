@@ -127,13 +127,24 @@
 				</p>
 				<div class="guide-search" role="search">
 					<div class="guide-search-header">
-						<h2><img src="/Assets/images/main/Search.png" width="32" height="32" alt="" />Поиск по умениям</h2>
+						<h2><img src="/Assets/images/svg/search.svg" width="26" height="26" alt="" />Поиск по умениям</h2>
 						<div class="finder-modes" role="group" aria-label="Режим"></div>
 					</div>
-					<input type="search" class="search-input" id="search" autocomplete="off" placeholder="Название умения, профессия или № заклинания" aria-label="Поиск по умениям" />
-					<span class="finder-count" role="status"></span>
-					<span class="finder-feedback" role="status"></span>
-					<ul class="finder-list" id="results"></ul>
+					<div class="guide-search-field">
+						<button type="button" class="finder-job" hidden></button>
+						<input type="search" class="search-input" id="search" autocomplete="off" spellcheck="false" placeholder="Умение, профессия или № заклинания" aria-label="Поиск по умениям" aria-controls="results" />
+						<span class="finder-count" role="status"></span>
+						<button type="button" class="guide-search-toggle" aria-controls="guide-search-panel" aria-expanded="false" aria-label="Развернуть поиск"></button>
+					</div>
+					<div id="guide-search-panel" hidden>
+						<ul class="finder-list" id="results"></ul>
+						<div class="finder-footer">
+							<span><kbd>↑</kbd> <kbd>↓</kbd> <span class="finder-horizontal"><kbd>←</kbd> <kbd>→</kbd> </span>Выбрать</span>
+							<span><kbd>Enter</kbd> Открыть</span>
+							<span><kbd>Esc</kbd> Свернуть</span>
+							<span class="finder-feedback" role="status"></span>
+						</div>
+					</div>
 				</div>
 				<div class="jobguide_flex">
 					<!-- Tank -->
