@@ -1,6 +1,3 @@
-const lockScroll = () => document.body.classList.add("no-scroll");
-const unlockScroll = () => document.body.classList.remove("no-scroll");
-
 const safeBtoa = (str) => {
 	const bytes = new TextEncoder().encode(str);
 	let result = "";
@@ -10,15 +7,6 @@ const safeBtoa = (str) => {
 	return btoa(result);
 };
 
-const debounce = (fn, delay) => {
-	let timer = null;
-	return function (...args) {
-		clearTimeout(timer);
-		timer = setTimeout(() => fn.apply(this, args), delay);
-	};
-};
-
-// Global Search + Local Search
 export function initMenuSearch() {
 	// Local Search
 	const searchInput = document.getElementById("searchInput");
@@ -36,166 +24,388 @@ export function initMenuSearch() {
 			});
 		});
 	}
-	// Global Search
+	const launcher = document.querySelector(".guide-search, #floatingSearchBtn");
+	if (!launcher) return;
 	if (!CONFIG.FEATURES.GLOBAL_SEARCH) {
-		document.getElementById("search")?.closest(".search-container")?.remove();
-		document.getElementById("floatingSearchBtn")?.remove();
+		launcher.remove();
 		return;
 	}
-	let flatSkillsData = [];
-	let searchDataPromise = null;
+	initFinder(launcher);
+}
 
-	const loadSearchData = () => {
-		if (!searchDataPromise) {
-			searchDataPromise = fetch(`${cdnUrl(CONFIG.CDN.SEARCH)}?v=${Date.now()}`)
-				.then((res) => {
-					if (!res.ok) throw new Error(`HTTP ${res.status}`);
-					return res.json();
-				})
-				.then((data) => {
-					flatSkillsData = data.flatMap((job) =>
-						job.skills.map((skill) => ({
-							...skill,
-							_search: skill.skill.toLowerCase(),
-							jobName: job.job,
-							jobPage: job.page_job,
-						}))
-					);
-				})
-				.catch((err) => {
-					searchDataPromise = null;
-					console.error("Ошибка загрузки поиска", err);
-				});
-		}
-		return searchDataPromise;
-	};
+const roleNames = {
+	Tank: "Tank",
+	Healer: "Healer",
+	MeleeDPS: "Melee DPS",
+	PhysicalDPS: "Physical Ranged DPS",
+	MagicalDPS: "Magical Ranged DPS",
+	LimitedJob: "Limited Job",
+};
 
-	const createItemHTML = (skill) => {
-		const encodedSkill = encodeURIComponent(safeBtoa(skill["db-skill"]));
-		const pageUrl = `/Page/${skill.jobPage}?skill=${encodedSkill}`;
-		const fullUrl = new URL(pageUrl, CONFIG.SITE.URL).href;
+function jobRole(code) {
+	return typeof JOBS !== "undefined" ? JOBS[code]?.role : undefined;
+}
 
-		return `
-            <li>
-					<a class="copy-link" data-url="${fullUrl}"><img src="/Assets/images/svg/link.svg"></a>
-							<a href="${pageUrl}" db-skill="${skill["db-skill"]}">
-							<div class="icon_search"><img src="${getIconUrl(skill.icon)}" alt="${skill.skill}" class="skill-icon"></div>
-							<div>${skill.skill} <span>[${skill.jobName}: ${skill.level}]</span></div>
-					</a>
-            </li>
-			`;
-	};
+function finderRole(code) {
+	const role = jobRole(code);
+	if (role === "Tank" || role === "Healer") return role.toLowerCase();
+	// В списке профессий Limited Job оформлены в цветах DPS.
+	return role && (role.endsWith("DPS") || role === "LimitedJob") ? "dps" : "";
+}
 
-	const doSearch = (inputEl, listEl) => {
-		const value = inputEl.value.trim().toLowerCase();
-		listEl.innerHTML = "";
+function createFinderDialog() {
+	const dialog = document.createElement("dialog");
+	dialog.className = "finder";
+	dialog.id = "searchPopup";
+	dialog.style.display = "none";
+	dialog.setAttribute("aria-label", "Поиск по умениям");
+	dialog.innerHTML = `
+		<div class="finder-panel">
+			<div class="finder-field">
+				<img src="/Assets/images/svg/search.svg" width="26" height="26" alt="">
+				<button type="button" class="finder-job" hidden></button>
+				<input id="searchPopupInput" type="search" autocomplete="off" autofocus spellcheck="false"
+					aria-label="Название умения, профессия или номер заклинания" placeholder="Умение, профессия или № заклинания">
+				<button type="button" class="finder-close" aria-label="Закрыть поиск">Esc</button>
+			</div>
+			<div class="finder-bar">
+				<div class="finder-modes" role="group" aria-label="Режим"></div>
+				<span class="finder-count" role="status"></span>
+			</div>
+			<ul id="searchPopupResults" class="finder-list"></ul>
+			<div class="finder-footer">
+				<span><kbd>↑</kbd> <kbd>↓</kbd> <span class="finder-horizontal"><kbd>←</kbd> <kbd>→</kbd> </span>Выбрать</span>
+				<span><kbd>Enter</kbd> Открыть</span>
+				<span class="finder-feedback" role="status"></span>
+			</div>
+		</div>`;
+	document.body.append(dialog);
+	return dialog;
+}
 
-		if (!value || !flatSkillsData.length) {
-			listEl.style.display = "none";
-			return;
-		}
+function initFinder(launcher) {
+	const pageRole = finderRole(document.body.id);
+	launcher.dataset.finderRole = pageRole;
+	const dialog = launcher.id === "floatingSearchBtn" ? createFinderDialog() : null;
+	const root = dialog || launcher;
+	const input = root.querySelector("input");
+	const list = root.querySelector("ul");
+	const chip = root.querySelector(".finder-job");
+	const count = root.querySelector(".finder-count");
+	const feedback = root.querySelector(".finder-feedback");
+	root.querySelector(".finder-modes").innerHTML = `
+		<button type="button" data-mode="" aria-pressed="true">Все</button>
+		<button type="button" data-mode="PvE" aria-pressed="false">PvE</button>
+		<button type="button" data-mode="PvP" aria-pressed="false">PvP</button>`;
+	const modes = root.querySelectorAll("[data-mode]");
+	let catalog, loading, selectedJob, timer;
+	let mode = "", active = -1, matches = [];
+	let jobGroups = [], activeJob = null;
 
-		const results = flatSkillsData.filter((skill) => skill._search.includes(value));
-
-		if (results.length === 0) {
-			listEl.innerHTML = "<li>Ничего не найдено</li>";
-			listEl.style.display = "block";
-			return;
-		}
-
-		listEl.innerHTML = results.map(createItemHTML).join("");
-		listEl.style.display = "block";
-	};
-
-	const initGlobalSearch = (inputSelector, resultSelector) => {
-		const inputEl = document.querySelector(inputSelector);
-		const listEl = document.querySelector(resultSelector);
-		if (inputEl && listEl) {
-			inputEl.addEventListener("focus", loadSearchData);
-			inputEl.addEventListener(
-				"input",
-				debounce(async () => {
-					await loadSearchData();
-					if (searchDataPromise) doSearch(inputEl, listEl);
-					else {
-						listEl.innerHTML = "<li>Не удалось загрузить поиск. Повторите ввод.</li>";
-						listEl.style.display = "block";
-					}
-				}, CONFIG.UI.SEARCH_DELAY)
-			);
-		}
-	};
-
-	const floatingSearchBtn = document.getElementById("floatingSearchBtn");
-	if (floatingSearchBtn) {
-		const popupHTML = `
-         <div id="searchPopup" class="search-popup-overlay" style="display: none;">
-				<div class="search-popup-container">
-						<button class="search-popup-close" id="closeSearchPopup" aria-label="Закрыть поиск">&times;</button>
-						<div class="search-container">
-                     <h2><img src="/Assets/images/main/Search.png">Поиск по умениям</h2>
-                     <div class="search_block">
-								<input type="text" id="searchPopupInput" placeholder="Введите название умения..." class="search-input">
-								<ul id="searchPopupResults" class="search-results"></ul>
-                     </div>
-						</div>
-				</div>
-         </div>`;
-		floatingSearchBtn.insertAdjacentHTML("afterend", popupHTML);
-
-		const popup = document.getElementById("searchPopup");
-		const input = document.getElementById("searchPopupInput");
-		const results = document.getElementById("searchPopupResults");
-		const closeSearchPopup = document.getElementById("closeSearchPopup");
-
-		const closePopup = () => {
-			popup.style.display = "none";
-			input.value = "";
-			results.innerHTML = "";
-			results.style.display = "none";
-			unlockScroll();
-		};
-
-		floatingSearchBtn.addEventListener("click", (e) => {
-			e.preventDefault();
-			lockScroll();
-			popup.style.display = "flex";
-			input.focus();
-		});
-
-		if (closeSearchPopup) closeSearchPopup.addEventListener("click", closePopup);
-
-		popup.addEventListener("click", function (e) {
-			if (e.target === this) closePopup();
-		});
-
-		document.addEventListener("keydown", (e) => {
-			if (e.key === "Escape" && popup.style.display !== "none") closePopup();
-		});
-
-		initGlobalSearch("#searchPopupInput", "#searchPopupResults");
+	function select(index, scroll = true) {
+		list.children[active]?.classList.remove("current");
+		active = index;
+		const row = list.children[index];
+		if (!row) return;
+		row.classList.add("current");
+		if (scroll) row.scrollIntoView({block: "nearest"});
 	}
 
-	document.addEventListener("click", (e) => {
-		const copyBtn = e.target.closest(".copy-link");
-		if (copyBtn) {
-			e.preventDefault();
-			e.stopPropagation();
-			navigator.clipboard.writeText(copyBtn.dataset.url).then(() => {
-				const msg = document.createElement("span");
-				msg.className = "copy-tooltip";
-				msg.textContent = "Скопировано!";
-				copyBtn.insertAdjacentElement("afterend", msg);
+	function chooseJob(job) {
+		selectedJob = job;
+		dialog.dataset.finderRole = job?.palette || pageRole;
+		chip.hidden = !job;
+		chip.textContent = job ? job.job + " ×" : "";
+		chip.title = job ? "Снять фильтр " + job.job : "";
+		input.focus();
+		draw();
+	}
 
-				// Аналог fadeOut и remove
-				setTimeout(() => {
-					msg.style.opacity = "0";
-					msg.style.transition = "opacity 0.2s ease";
-					setTimeout(() => msg.remove(), 200);
-				}, 1000);
+	function jobButton(job) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.innerHTML = '<img width="30" height="30" alt=""><span></span>';
+		button.querySelector("img").src = "/Assets/images/DoWDoM/Job/" + job.page_job + ".png";
+		button.querySelector("span").textContent = job.job;
+		if (job.page_job === document.body.id) button.setAttribute("aria-current", "page");
+		button.onclick = () => chooseJob(job);
+		return button;
+	}
+
+	function showJobs(jobs) {
+		const groups = new Map();
+		for (const job of jobs) {
+			const role = jobRole(job.page_job) || "Другие";
+			if (!groups.has(role)) groups.set(role, []);
+			groups.get(role).push(job);
+		}
+		for (const [role, group] of groups) {
+			const row = document.createElement("li");
+			row.dataset.finderRole = group[0].palette;
+			const label = document.createElement("span");
+			label.textContent = roleNames[role] || role;
+			const buttons = group.map(jobButton);
+			const container = document.createElement("div");
+			container.setAttribute("role", "group");
+			container.setAttribute("aria-label", label.textContent);
+			container.append(...buttons);
+			row.append(label, container);
+			list.append(row);
+			jobGroups.push(buttons);
+		}
+	}
+
+	function navigateJobs(event) {
+		if (event.key === "Enter" && activeJob) {
+			event.preventDefault();
+			activeJob.click();
+			return;
+		}
+		if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+		event.preventDefault();
+
+		// В одной роли может быть несколько строк. Учитываем переносы и изменение ширины окна.
+		const rows = [];
+		for (const group of jobGroups) {
+			group.forEach((button, index) => {
+				if (!index || button.offsetTop !== group[index - 1].offsetTop) rows.push([]);
+				rows.at(-1).push(button);
 			});
+		}
+		let row = rows.findIndex(buttons => buttons.includes(activeJob));
+		let column = rows[row]?.indexOf(activeJob) ?? 0;
+		if (row < 0) row = 0;
+		else if (event.key === "ArrowDown") row = Math.min(row + 1, rows.length - 1);
+		else if (event.key === "ArrowUp") row = Math.max(row - 1, 0);
+		else column += event.key === "ArrowRight" ? 1 : -1;
+		activeJob?.classList.remove("current");
+		activeJob = rows[row][Math.max(0, Math.min(column, rows[row].length - 1))];
+		activeJob.classList.add("current");
+		activeJob.scrollIntoView({block: "nearest"});
+	}
+
+	function skillRow(item) {
+		const row = document.createElement("li");
+		row.dataset.finderRole = finderRole(item.code);
+		row.innerHTML = `
+			<a>
+				<img width="40" height="40" loading="lazy" alt="">
+				<div><strong></strong><small></small></div>
+				<span></span>
+			</a>
+			<button class="finder-copy" type="button"><img src="/Assets/images/svg/link.svg" width="19" height="19" alt=""></button>`;
+		const link = row.firstElementChild;
+		const key = item["db-skill"];
+		const encoded = safeBtoa(key);
+		const path = "/Page/" + item.code + "?skill=" + encodeURIComponent(encoded);
+		link.href = path;
+		if (dialog && item.code === document.body.id) {
+			link.addEventListener("click", event => {
+				if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+				event.preventDefault();
+				dialog.close();
+				const url = new URL(window.location.href);
+				url.searchParams.set("skill", encoded);
+				history.replaceState(history.state, "", url);
+				document.dispatchEvent(new Event("jobguide:skill-selected"));
+			});
+		}
+		link.querySelector("img").src = getIconUrl(item.icon);
+		link.querySelector("strong").textContent = item.skill;
+		link.querySelector("small").textContent = item.mode === "PvP" ? item.job : item.job + " · " + item.level;
+		const badge = link.querySelector("span");
+		badge.className = item.mode;
+		badge.textContent = key.startsWith("PVP Skill LB ") ? "PvP · LB" : item.mode;
+		const copy = row.lastElementChild;
+		copy.title = "Скопировать ссылку на " + item.skill + " (" + item.mode + ")";
+		copy.onclick = async () => {
+			try {
+				await navigator.clipboard.writeText(new URL(path, CONFIG.SITE.URL).href);
+				feedback.textContent = "Ссылка скопирована";
+			} catch {
+				feedback.textContent = "Не удалось скопировать ссылку";
+			}
+			clearTimeout(timer);
+			timer = setTimeout(() => feedback.textContent = "", 2000);
+		};
+		return row;
+	}
+
+	// Частый запрос из одной буквы может вернуть сотни строк с иконками.
+	function appendResults() {
+		const start = list.children.length;
+		if (start < matches.length) list.append(...matches.slice(start, start + 40).map(skillRow));
+	}
+
+	list.addEventListener("scroll", () => {
+		if (list.scrollTop + list.clientHeight >= list.scrollHeight - 100) appendResults();
+	});
+
+	function draw() {
+		if (!catalog) return;
+		const query = input.value.trim().toLowerCase();
+		if (!dialog && !query) {
+			active = -1;
+			matches = [];
+			list.replaceChildren();
+			count.textContent = "";
+			return;
+		}
+		const grid = !query && !selectedJob;
+		const jobs = selectedJob ? [selectedJob] : catalog;
+		let items;
+		if (grid) {
+			items = jobs.filter(job => !mode || job.skills.some(skill => skill.mode === mode));
+		} else {
+			const skills = jobs.flatMap(job => job.skills).filter(skill => !mode || skill.mode === mode);
+			const number = query.match(/^(?:№|#)?\s*0*(\d+)$/)?.[1];
+			const spells = number ? skills.filter(skill => skill.code === "BLU" && skill.level === "№ " + number) : [];
+			const words = query.split(/\s+/);
+			items = spells.length ? spells : skills.filter(skill => words.every(word => skill.search.includes(word)));
+		}
+		active = -1;
+		activeJob = null;
+		jobGroups = [];
+		if (dialog) {
+			root.querySelector(".finder-horizontal").hidden = !grid;
+			feedback.textContent = "";
+		}
+		count.textContent = (grid ? "Профессий · " : "Найдено · ") + items.length;
+		list.classList.toggle("jobs", grid);
+		matches = grid ? [] : items;
+		list.replaceChildren();
+		if (grid) showJobs(items);
+		else appendResults();
+		if (!items.length) list.innerHTML = '<li class="finder-empty">Ничего не найдено</li>';
+		list.scrollTop = 0;
+		if (!grid && items.length) select(0, false);
+	}
+
+	async function loadCatalog() {
+		if (catalog || loading) return;
+		loading = true;
+		count.textContent = "Загрузка…";
+		list.replaceChildren();
+		try {
+			const response = await fetch(cdnUrl(CONFIG.CDN.SEARCH) + "?v=" + Date.now());
+			if (!response.ok) throw new Error("HTTP " + response.status);
+			const data = await response.json();
+			catalog = data.map(job => ({
+				...job,
+				palette: finderRole(job.page_job),
+				skills: job.skills.map(skill => ({
+					...skill,
+					code: job.page_job,
+					job: job.job,
+					mode: skill["db-skill"].startsWith("PVP Skill ") ? "PvP" : "PvE",
+					search: [skill.skill, job.job, job.page_job].join(" ").toLowerCase(),
+				})),
+			}));
+		} catch (error) {
+			console.error("Ошибка загрузки поиска", error);
+			count.textContent = "";
+			list.innerHTML = '<li class="finder-empty">Не удалось загрузить умения. <button type="button">Повторить</button></li>';
+			list.querySelector("button").onclick = loadCatalog;
+		} finally {
+			loading = false;
+		}
+		if (!dialog || dialog.open) draw();
+	}
+
+	function setMode(value) {
+		mode = value;
+		for (const button of modes) button.setAttribute("aria-pressed", button.dataset.mode === mode);
+		if (mode && selectedJob && !selectedJob.skills.some(skill => skill.mode === mode)) chooseJob(null);
+		else draw();
+		input.focus();
+	}
+
+	function openSearch() {
+		if (!dialog) {
+			list.hidden = false;
+			input.focus();
+			return;
+		}
+		if (dialog.open) return;
+		dialog.style.display = "block";
+		dialog.showModal();
+		document.body.classList.add("no-scroll");
+		input.value = "";
+		selectedJob = null;
+		dialog.dataset.finderRole = pageRole;
+		chip.hidden = true;
+		feedback.textContent = "";
+		setMode("");
+		loadCatalog();
+	}
+
+	if (dialog) chip.onclick = () => chooseJob(null);
+	for (const button of modes) button.onclick = () => setMode(button.dataset.mode);
+	input.addEventListener("input", () => {
+		list.hidden = false;
+		if (catalog) draw();
+		else loadCatalog();
+	});
+	input.addEventListener("keydown", event => {
+		if (event.isComposing) return;
+		if (!dialog && event.key === "Escape") {
+			event.preventDefault();
+			input.value = "";
+			draw();
+			return;
+		}
+		if (event.key === "Backspace" && !input.value && selectedJob) chooseJob(null);
+		if (jobGroups.length) return navigateJobs(event);
+		if (!list.children.length || list.firstElementChild.classList.contains("finder-empty")) return;
+		if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+			event.preventDefault();
+			if (event.key === "ArrowDown" && active === list.children.length - 1) appendResults();
+			const size = list.children.length;
+			select(event.key === "ArrowDown" ? Math.min(active + 1, size - 1) : Math.max(active - 1, 0));
+		}
+		if (event.key === "Enter" && active >= 0) {
+			event.preventDefault();
+			list.children[active].firstElementChild.click();
 		}
 	});
 
-	initGlobalSearch("#search", "#results");
+	document.addEventListener("keydown", event => {
+		if ((event.ctrlKey || event.metaKey) && event.code === "KeyK") {
+			event.preventDefault();
+			openSearch();
+		}
+	});
+	if (!dialog) {
+		input.addEventListener("focus", () => {
+			list.hidden = false;
+			if (!catalog) loadCatalog();
+		});
+		document.addEventListener("click", event => {
+			list.hidden = !root.contains(event.target);
+		});
+		return;
+	}
+
+	dialog.querySelector(".finder-close").onclick = () => dialog.close();
+	dialog.addEventListener("click", event => {
+		if (event.target === dialog) dialog.close();
+	});
+	dialog.addEventListener("close", () => {
+		dialog.style.display = "none";
+		list.replaceChildren();
+		matches = [];
+		document.body.classList.remove("no-scroll");
+	});
+	if (launcher.tagName !== "BUTTON") {
+		launcher.tabIndex = 0;
+		launcher.setAttribute("role", "button");
+		launcher.setAttribute("aria-label", "Поиск по умениям");
+		launcher.addEventListener("keydown", event => {
+			if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault();
+				openSearch();
+			}
+		});
+	}
+	launcher.addEventListener("click", openSearch);
 }

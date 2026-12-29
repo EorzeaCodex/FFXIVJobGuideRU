@@ -365,40 +365,11 @@ $two-columns: repeat(2, minmax(0, 1fr));
 			width: 24px;
 		}
 	}
-	.search-container .search-input, .search #searchInput {
+	.search #searchInput {
 		width: 100%;
 		box-sizing: border-box;
 		min-height: 46px;
 		font-size: 16px;
-	}
-	.search-container .search-results {
-		position: static;
-		max-height: 55vh;
-
-		li a {
-			min-width: 0;
-			overflow-wrap: anywhere;
-		}
-		.copy-link {
-			flex: none;
-		}
-	}
-	.search-popup {
-		&-overlay {
-			align-items: flex-start;
-			padding: 56px 10px 12px;
-			background: #181922;
-			overflow-y: auto;
-			overscroll-behavior: contain;
-
-			.search-results {
-				max-height: none;
-			}
-		}
-		&-container {
-			width: min(100%, 680px);
-			min-width: 0;
-		}
 	}
 }
 

@@ -37,8 +37,7 @@ async function loadUpdateFlags(job) {
 	try {
 		const data = await loadJSON(`${cdnUrl(CONFIG.CDN.UPDATE_FLAGS)}?v=${Date.now()}`);
 		return data.flags?.[job] ?? {};
-	} catch (error) {
-		console.debug("Не удалось загрузить флаги обновлений", error);
+	} catch {
 		return {};
 	}
 }
@@ -99,6 +98,8 @@ async function initJobPage(files, job) {
 		const value = getDatabaseValue(el.getAttribute("db-value"), db);
 		if (value != null) el.textContent = value;
 	}
+	// Если выбор сделали до загрузки таблиц, ключ уже есть в адресе страницы.
+	document.addEventListener("jobguide:skill-selected", () => handleUrlScroll(registry));
 	handleUrlScroll(registry);
 	const updates = flags.then((data) => {
 		applyUpdates(registry, data);

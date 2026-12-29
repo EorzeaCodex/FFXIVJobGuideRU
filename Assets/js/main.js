@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	initNavigation();
 	initMenuSearch();
 	initFooterOverlap();
-	initDEBUG();
 	initWARNING();
 	initGSMenu();
 	if (CONFIG.FEATURES.SNOWFALL) Snowfall();
@@ -84,45 +83,6 @@ function initFooterOverlap() {
 	window.addEventListener("resize", preventFooterOverlap);
 }
 
-// DEBUG
-function initDEBUG() {
-	if (!CONFIG.FEATURES.DEBUG) return;
-
-	const fixSingleLink = (el) => {
-		const href = el.getAttribute("href");
-		if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("#") || href.includes(".html") || href.endsWith("/")) return;
-
-		const [urlPart, hashPart] = href.split("#");
-		const [path, query] = urlPart.split("?");
-
-		if (path && !path.endsWith(".html")) {
-			el.setAttribute("href", `${path}.html${query ? "?" + query : ""}${hashPart ? "#" + hashPart : ""}`);
-		}
-	};
-
-	document.querySelectorAll("a").forEach(fixSingleLink);
-
-	const observer = new MutationObserver((mutations) => {
-		mutations.forEach((mutation) =>
-			mutation.addedNodes.forEach((node) => {
-				if (node.nodeType === 1) {
-					if (node.nodeName === "A") fixSingleLink(node);
-					node.querySelectorAll("a").forEach(fixSingleLink);
-				}
-			})
-		);
-	});
-	observer.observe(document.body, {childList: true, subtree: true});
-
-	document.querySelectorAll("tr").forEach((row) => {
-		const attrs = ["db-skill", "db-role-action", "db-skill-passive", "db-role-traits", "db-skill-pvp"];
-		const titleText = attrs
-			.map((attr) => row.getAttribute(attr))
-			.filter(Boolean)
-			.join(", ");
-		if (titleText) row.setAttribute("title", titleText);
-	});
-}
 // WARNING
 function initWARNING() {
 	if (!CONFIG.FEATURES.WARNING) return;

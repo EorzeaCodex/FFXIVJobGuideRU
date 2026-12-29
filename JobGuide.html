@@ -125,15 +125,15 @@
 					Перевод выполнен на основе информации с сайта
 					<a href="https://eu.finalfantasyxiv.com/jobguide/battle/">Job Guide</a>
 				</p>
-				<div class="search-container">
-					<h2>
-						<img src="/Assets/images/main/Search.png" />
-						Поиск по умениям
-					</h2>
-					<div class="search_block">
-						<input type="text" id="search" placeholder="Введите название умения..." class="search-input" />
-						<ul id="results" class="search-results"></ul>
+				<div class="guide-search" role="search">
+					<div class="guide-search-header">
+						<h2><img src="/Assets/images/main/Search.png" width="32" height="32" alt="" />Поиск по умениям</h2>
+						<div class="finder-modes" role="group" aria-label="Режим"></div>
 					</div>
+					<input type="search" class="search-input" id="search" autocomplete="off" placeholder="Название умения, профессия или № заклинания" aria-label="Поиск по умениям" />
+					<span class="finder-count" role="status"></span>
+					<span class="finder-feedback" role="status"></span>
+					<ul class="finder-list" id="results"></ul>
 				</div>
 				<div class="jobguide_flex">
 					<!-- Tank -->
@@ -379,4 +379,5 @@
 	</body>
 	<!--- Script --->
 	<script type="module" src="/Assets/js/main.js"></script>
+	<script defer src="/Assets/js/Core/CoreJob.js"></script>
 </html>

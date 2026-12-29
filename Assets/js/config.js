@@ -23,7 +23,6 @@ const CONFIG = {
 		UPDATE_FLAGS: "data/UpdateFlags.json",
 	},
 	FEATURES: {
-		DEBUG: true,
 		WARNING: false,
 		SNOWFALL: false,
 		GLOBAL_SEARCH: true,

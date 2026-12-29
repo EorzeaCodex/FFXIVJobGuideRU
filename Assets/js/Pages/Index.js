@@ -65,8 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				});
 			});
 		})
-		.catch((error) => {
-			console.debug("Не удалось загрузить changelog.json:", error);
+		.catch(() => {
 			const mainNewsContainer = document.getElementById("main_news");
 			if (mainNewsContainer) {
 				mainNewsContainer.innerHTML = "";
