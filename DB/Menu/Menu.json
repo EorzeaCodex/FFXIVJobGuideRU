@@ -2,6 +2,7 @@
 	"MenuDoWDoM": [
 		{
 			"name": "Tank",
+			"icon": "/Assets/images/main/Tank.png",
 			"jobs": [
 				{"name": "Paladin", "link": "PLD"},
 				{"name": "Warrior", "link": "WAR"},
@@ -11,6 +12,7 @@
 		},
 		{
 			"name": "Healer",
+			"icon": "/Assets/images/main/Healer.png",
 			"jobs": [
 				{"name": "White Mage", "link": "WHM"},
 				{"name": "Scholar", "link": "SCH"},
@@ -20,6 +22,7 @@
 		},
 		{
 			"name": "Melee DPS",
+			"icon": "/Assets/images/main/MeleeDPS.png",
 			"jobs": [
 				{"name": "Monk", "link": "MNK"},
 				{"name": "Dragoon", "link": "DRG"},
@@ -31,6 +34,7 @@
 		},
 		{
 			"name": "Physical Ranged DPS",
+			"icon": "/Assets/images/main/PhysicalRangedDPS.png",
 			"jobs": [
 				{"name": "Bard", "link": "BRD"},
 				{"name": "Machinist", "link": "MCH"},
@@ -39,6 +43,7 @@
 		},
 		{
 			"name": "Magical Ranged DPS",
+			"icon": "/Assets/images/main/MagicalRangedDPS.png",
 			"jobs": [
 				{"name": "Black Mage", "link": "BLM"},
 				{"name": "Summoner", "link": "SMN"},
@@ -48,6 +53,7 @@
 		},
 		{
 			"name": "Limited Job",
+			"icon": "/Assets/images/main/DPS.png",
 			"jobs": [
 				{"name": "Blue Mage", "link": "BLU"},
 				{"name": "Beastmaster", "link": "BST"}
@@ -57,6 +63,7 @@
 	"MenuDoHDoL": [
 		{
 			"name": "Crafting",
+			"icon": "/Assets/images/main/Craft.png",
 			"jobs": [
 				{"name": "Carpenter", "link": "CRP"},
 				{"name": "Blacksmith", "link": "BSM"},
@@ -70,6 +77,7 @@
 		},
 		{
 			"name": "Gathering",
+			"icon": "/Assets/images/main/Gatherer.png",
 			"jobs": [
 				{"name": "Miner", "link": "MIN"},
 				{"name": "Botanist", "link": "BTN"},

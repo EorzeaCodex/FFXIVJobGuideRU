@@ -24,7 +24,7 @@ $link: #fffed1;
 $text-color: white;
 $block-width: 472px;
 
-// Синхронизировать $mobile-max с initMobileMenu в main.js.
+// Синхронизировать $mobile-max с initJobMenu в JobMenu.js.
 $mobile-max: 1023px;
 $cards-two-columns: 740px;
 $small-screen: 480px;
@@ -61,3 +61,10 @@ $bg: #1b1b1b;
 	--divider: #999;
 	--soft-divider: #b5b5b3;
 }
+
+.jobguide { --role: var(--tank-color); }
+.job_healer { --role: var(--healer-color); }
+.job_dps { --role: var(--dps-color); }
+.job_craft { --role: var(--craft-color); }
+.job_gathering { --role: #715920; }
+.job_bst_color { --role: #006971; }

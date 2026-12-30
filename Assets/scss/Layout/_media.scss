@@ -144,7 +144,6 @@ $two-columns: repeat(2, minmax(0, 1fr));
 
 	.jobguide {
 		display: block;
-		--role: var(--tank-color);
 
 		&_catch p {
 			width: 95%;
@@ -268,7 +267,7 @@ $two-columns: repeat(2, minmax(0, 1fr));
 			button:not(:only-child) svg { display: none; }
 		}
 	}
-	.jobguide_menu_wrapper > ul, .nav_floating_list.fixed {
+	.job-nav, .nav_floating_list.fixed {
 		position: fixed;
 		inset: $menu-height 0 auto;
 		box-sizing: border-box;
@@ -287,7 +286,7 @@ $two-columns: repeat(2, minmax(0, 1fr));
 		z-index: 105;
 	}
 
-	.jobguide_menu_list > li > span, .job_nav_title a {
+	.job-nav-heading, .job_nav_title a {
 		display: flex;
 		align-items: center;
 		gap: 8px;
@@ -300,73 +299,34 @@ $two-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
-	.jobguide_menu {
-		&_wrapper {
-			height: $menu-height;
-			z-index: 110;
-
-			> ul {
-				display: none;
-			}
-			&.mobile-open > ul {
-				display: grid;
-				gap: 12px;
-			}
-		}
-
-		&_list > li {
-			> span {
-				width: auto;
-				padding: 0 4px 4px;
-				line-height: 22px;
-				color: var(--role);
-				background: transparent;
-				cursor: default;
-			}
-			&.jobguide_menu_list {
-				width: 100%;
-				height: auto;
-
-				> .jobguide_sub_menu {
-					display: grid;
-					grid-template-columns: $two-columns;
-					gap: 4px;
-					position: static;
-					opacity: 1;
-					visibility: visible;
-					width: auto;
-					padding: 0;
-					background: transparent;
-					transition: none;
-				}
-			}
-		}
+	.jobguide_menu_wrapper {
+		z-index: 110;
+		&.mobile-open .job-nav { display: grid; }
 	}
-	.jobguide_sub_menu li:hover { background: transparent; }
-	.jobguide .jobguide_sub_menu li a {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-		min-height: 44px;
-		padding: 0 8px;
-		border-radius: 10px;
-		color: var(--role);
-		background: var(--raised, #fff);
-		&.job-link::before {
-			content: "";
-			flex: none;
-			width: 26px;
-			height: 26px;
-			background: var(--job-icon) center / contain no-repeat;
+	.job-nav {
+		display: none;
+		gap: 12px;
+		background: var(--nav-surface, #f4f5f2);
+
+		button { display: none; }
+		&-heading {
+			padding: 0 4px 4px;
+			line-height: 22px;
 		}
-		&[aria-current="page"], &:active {
-			box-shadow: inset 0 0 0 1px var(--accent, var(--role));
-			background: color-mix(in srgb, var(--accent, var(--role)) 14%, transparent);
-		}
-		p {
-			padding: 0;
-			font-size: 13px;
-			text-align: left;
+		&-list {
+			display: grid;
+			grid-template-columns: $two-columns;
+			gap: 4px;
+
+			a {
+				gap: 6px;
+				min-height: 44px;
+				padding: 0 8px;
+				border-radius: 10px;
+				color: var(--nav-accent);
+				background: var(--raised, #fff);
+				&:active { box-shadow: inset 0 0 0 1px var(--nav-accent); }
+			}
 		}
 	}
 
@@ -415,22 +375,6 @@ $two-columns: repeat(2, minmax(0, 1fr));
 
 @mixin profession {
 	.job {
-		&_healer {
-			--role: var(--healer-color);
-		}
-		&_dps {
-			--role: var(--dps-color);
-		}
-		&_craft {
-			--role: var(--craft-color);
-		}
-		&_gathering {
-			--role: #715920;
-		}
-		&_bst_color {
-			--role: #006971;
-		}
-
 		&_header {
 			background-position: 64% top;
 			padding-bottom: 14px;

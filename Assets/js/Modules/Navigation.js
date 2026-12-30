@@ -1,3 +1,5 @@
+import {initJobMenu} from "./JobMenu.js";
+
 export function activateTab(id) {
 	document.querySelectorAll(".js-tab-trigger").forEach((el) => {
 		el.classList.toggle("active", el.dataset.tab === id);
@@ -8,49 +10,6 @@ export function activateTab(id) {
 	const url = new URL(window.location);
 	url.hash = id;
 	history.replaceState(null, null, url.toString());
-}
-
-// Mobile navigation shares the desktop lists, including dynamically loaded skills.
-function initMobileMenu(menu, skills) {
-	const mobile = window.matchMedia(`(max-width: ${CONFIG.UI.MOBILE_BREAKPOINT}px)`);
-	const bar = document.createElement("div");
-	bar.className = "mobile-menu";
-	const panels = new Map();
-	function addPanel(label, panel, icon) {
-		const button = document.createElement("button");
-		button.type = "button";
-		button.innerHTML = `<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"
-			fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-			<path d="${icon}"/></svg>${label}`;
-		button.setAttribute("aria-expanded", "false");
-		button.addEventListener("click", () => toggle(panel.classList.contains("mobile-open") ? null : panel));
-		bar.append(button);
-		panels.set(panel, button);
-	}
-	function toggle(active) {
-		for (const [panel, button] of panels) {
-			panel.classList.toggle("mobile-open", panel === active);
-			button.setAttribute("aria-expanded", String(panel === active));
-		}
-	}
-	addPanel("Профессии", menu, "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z");
-	if (skills) addPanel("Умения", skills, "M14 2 4 14h7l-1 8 10-12h-7z");
-	function sync() {
-		toggle(null);
-		if (mobile.matches) menu.prepend(bar);
-		else bar.remove();
-	}
-	sync();
-	mobile.addEventListener("change", sync);
-	document.addEventListener("click", (event) => {
-		if (!mobile.matches || bar.contains(event.target)) return;
-		if (event.target.closest("a, .page-tools") || (!menu.contains(event.target) && !skills?.contains(event.target))) toggle(null);
-	});
-	document.addEventListener("keydown", (event) => {
-		if (event.key !== "Escape" || !mobile.matches) return;
-		bar.querySelector('[aria-expanded="true"]')?.focus();
-		toggle(null);
-	});
 }
 
 export function initNavigation() {
@@ -92,42 +51,8 @@ export function initNavigation() {
 		});
 	});
 
-	// Dynamic Job Menu
-	const menuContainer = document.querySelector("[data-menu-type]");
-
-	if (menuContainer) {
-		initMobileMenu(menuContainer, navFloatingList);
-		const menuType = menuContainer.dataset.menuType;
-		if (menuType === "MenuDoWDoM" || menuType === "MenuDoHDoL") {
-			fetch(dbUrl(CONFIG.DB.MENU))
-				.then((res) => res.json())
-				.then((menuData) => {
-					let menuArray = menuData[menuType];
-					if (!menuArray) return console.error(`Меню для типа "${menuType}" не найдено.`);
-					if (menuData.Links && Array.isArray(menuData.Links)) menuArray = [...menuArray, ...menuData.Links];
-
-					let menuHTML = `<ul class="jobguide_menu_list">`;
-					menuArray.forEach((category) => {
-						menuHTML += `
-											<li class="jobguide_menu_list">
-											<span class="job_name_menu">${category.name}</span>
-											<ul class="jobguide_sub_menu">
-                        `;
-						category.jobs.forEach((job) => {
-							const icon = /^[A-Z]{3}$/.test(job.link)
-								? ` class="job-link" style="--job-icon: url('/Assets/images/DoWDoM/Job/${job.link}.png')"` : "";
-							const current = currentPath === job.link ? ' aria-current="page"' : "";
-							menuHTML += `<li${job.hidden ? " hidden" : ""}><a href="${job.link}"${icon}${current}><p>${job.name}</p></a></li>`;
-						});
-						menuHTML += `</ul></li>`;
-					});
-					menuHTML += `</ul>`;
-
-					menuContainer.insertAdjacentHTML("beforeend", menuHTML);
-				})
-				.catch(() => console.error("Ошибка: Menu.json не был загружен."));
-		}
-	}
+	const menu = document.querySelector("[data-menu-type]");
+	if (menu) initJobMenu(menu, navFloatingList, currentPath);
 }
 
 // Gold Saucer Menu

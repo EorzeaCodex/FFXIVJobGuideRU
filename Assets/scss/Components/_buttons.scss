@@ -99,10 +99,6 @@
 }
 
 @media ($mobile-max < width < 1160px) {
-	.jobguide_menu_wrapper[data-menu-type="MenuDoWDoM"] {
-		.jobguide_menu_list > li > span,
-		.jobguide_sub_menu { width: calc((100vw - 24px) / 7); }
-	}
 	.page-tools { right: 6px; }
 }
 

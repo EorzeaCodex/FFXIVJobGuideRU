@@ -1,5 +1,5 @@
 FFXIV JOB GUIDE RU - PROJECT LICENSE
-https://github.com/Murakumo-JP/FFXIVJobGuideRU
+https://github.com/EorzeaCodex/FFXIVJobGuideRU
 
 Copyright (c) 2024 Murakumo-JP, Morriganna Latrial
 
@@ -74,7 +74,7 @@ and cannot grant any right in the original Square Enix text.
 Attribution. If you reuse our translations or documentation as permitted by
 the license, you must:
   - credit "Murakumo-JP, Morriganna Latrial" and the project "FFXIV Job Guide RU";
-  - provide a link to https://github.com/Murakumo-JP/FFXIVJobGuideRU;
+  - provide a link to https://github.com/EorzeaCodex/FFXIVJobGuideRU;
   - provide a link to the CC BY-NC-SA 4.0 license;
   - indicate if you made changes.
 
@@ -91,8 +91,7 @@ The summary above is for convenience only; the full license text prevails.
 PART 3: SQUARE ENIX AND OTHER THIRD-PARTY MATERIALS (NOT LICENSED BY US)
 -------------------------------------------------------------------------------
 FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.
-FINAL FANTASY XIV (c) SQUARE ENIX CO., LTD. All Rights Reserved.
-(c) SQUARE ENIX
+FINAL FANTASY XIV © SQUARE ENIX
 
 This project is an unofficial, fan-made initiative. It is not affiliated with,
 endorsed by, or sponsored by Square Enix.
@@ -109,13 +108,12 @@ work:
       https://eu.finalfantasyxiv.com/crafting_gathering_guide
 
 Square Enix materials are used in this project under the permission granted
-by Square Enix in its FINAL FANTASY XIV Materials Usage Policy:
-https://support.na.square-enix.com/rule.php?id=5382&tag=authc
+by Square Enix in its European FINAL FANTASY XIV Materials Usage Policy:
+https://support.eu.square-enix.com/rule.php?id=5383&la=2&tag=authc
 (see also the policies for other regions published by Square Enix).
 That permission is limited, non-commercial, and revocable by Square Enix at
-any time. Square Enix policy terms, including the requirement to keep the
-copyright notice and not to make excessive edits to the materials, apply to
-those materials independently of this license.
+any time. The policy applies independently of this license and requires
+a clear, prominent © SQUARE ENIX notice with every use of the materials.
 
 If you copy, fork, or redistribute this project or any part of it, you are
 responsible for complying with the Square Enix policy applicable to you for
@@ -164,4 +162,4 @@ PART 7: GENERAL
   another rights holder in their own material, their rights prevail for that material.
 - Severability. If a provision is held unenforceable, the remaining provisions stay in effect.
 - Contact. Questions, rights notices, and removal requests: please open an issue at 
-  https://github.com/Murakumo-JP/FFXIVJobGuideRU/issues
+  https://github.com/EorzeaCodex/FFXIVJobGuideRU/issues

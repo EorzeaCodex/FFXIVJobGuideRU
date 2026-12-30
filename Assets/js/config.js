@@ -1,6 +1,6 @@
 const CONFIG = {
 	SITE: {
-		NAME: "FFXIV JobGuide RU",
+		NAME: "FFXIV Job Guide RU",
 		URL: location.origin,
 		CDN: "https://cdn.ff14jobguide.ru",
 	},

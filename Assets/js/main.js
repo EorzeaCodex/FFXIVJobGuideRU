@@ -45,13 +45,13 @@ function initGlobal() {
 	const footerInfo = document.querySelector(".footer_info");
 	if (footerInfo) {
 		footerInfo.innerHTML = `
-			<span>FINAL FANTASY XIV © 2010–${year} SQUARE ENIX CO., LTD. All Rights Reserved.</span>
-			<span>${CONFIG.SITE.NAME} © 2024–${year} · <a href="https://github.com/Murakumo-JP/FFXIVJobGuideRU/blob/main/LICENSE">MIT License and CC BY-NC-SA 4.0</a></span>
+			<span>FINAL FANTASY XIV © SQUARE ENIX · <a href="https://support.eu.square-enix.com/rule.php?id=5383&amp;la=2&amp;tag=authc">Materials Usage Policy (Europe)</a></span>
+			<span><a href="https://github.com/EorzeaCodex/FFXIVJobGuideRU">${CONFIG.SITE.NAME}</a> © 2024–${year} Murakumo-JP and Morriganna Latrial</span>
 			<span>
-				All images on the site are the property of SQUARE ENIX© and are used under the
-				<a href="https://support.na.square-enix.com/rule.php?id=5382&tag=authc">Materials Usage License.</a>
+				Code — <a href="https://github.com/EorzeaCodex/FFXIVJobGuideRU/blob/main/LICENSE">MIT</a> ·
+				Translation and documentation — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
 			</span>
-        `;
+		`;
 	}
 }
 
