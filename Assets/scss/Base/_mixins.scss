@@ -28,9 +28,7 @@ $images-path: "/Assets/images/";
 			background: var(--#{$type}-AltColor);
 		}
 
-		.nav_floating_icon,
-		~ .nome_app_top .app_top,
-		~ #floatingSearchBtn {
+		.nav_floating_icon {
 			background-color: var(--#{$type}-color);
 			box-shadow: 1px 1px 5px var(--#{$type}-color);
 

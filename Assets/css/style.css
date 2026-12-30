@@ -22,6 +22,13 @@
   --link: #fffed1;
   --text-color: white;
   --block-width: 472px;
+  --body-text: #585858;
+  --guide-link: #2556b8;
+  --notice-bg: #fffceb;
+  --quest-text: #b36b24;
+  --note-text: #b2122d;
+  --divider: #999;
+  --soft-divider: #b5b5b3;
 }
 
 .preloader {
@@ -583,13 +590,6 @@
   --finder-footer: color-mix(in srgb, var(--finder-base) 20%, #0c0f18);
 }
 
-#floatingSearchBtn[data-finder-role] {
-  background-color: var(--finder-base, #333);
-}
-#floatingSearchBtn[data-finder-role]:hover {
-  background-color: var(--finder-border, #575757);
-}
-
 .finder {
   position: fixed;
   inset: 12vh 0 auto;
@@ -649,6 +649,9 @@
   gap: 12px;
   padding: 17px 20px 13px;
   background: linear-gradient(110deg, var(--finder-base, #263752), var(--finder-bar, #1a253a));
+}
+.finder-field #searchPopupInput:focus {
+  outline: none;
 }
 .finder-field input {
   -webkit-box-flex: 1;
@@ -1128,36 +1131,8 @@
     padding-inline: 12px;
   }
 }
-#floatingSearchBtn {
-  display: block;
-  width: 30px;
-  cursor: pointer;
-  background-color: #333;
-  -webkit-box-shadow: 1px 1px 5px #333;
-          box-shadow: 1px 1px 5px #333;
-  padding: 10px;
-  border-radius: 50%;
-  -webkit-transition: all 0.4s;
-  transition: all 0.4s;
-  bottom: 20px;
-  right: 20px;
-  position: fixed;
-}
-#floatingSearchBtn .icon {
-  width: 30px;
-}
-#floatingSearchBtn:hover {
-  background-color: #575757;
-}
-
-#floatingSearchBtn.move-up {
-  bottom: 80px;
-  -webkit-transition: bottom 0.1s ease-out;
-  transition: bottom 0.1s ease-out;
-}
-
 .job_combo_text {
-  color: #585858;
+  color: var(--body-text);
   margin: 0 10px 32px;
   font-size: 14px;
 }
@@ -1199,7 +1174,7 @@
 .job_combo_root_skill p, .job_combo_root_skill_first p, .job_combo_root_skill_last p {
   font-size: 12px;
   font-weight: 700;
-  color: #585858;
+  color: var(--body-text);
   width: 200px;
 }
 .job_combo_root_skill_last {
@@ -1214,7 +1189,7 @@
   display: block;
   padding: 16px 12px;
   font-size: 12px;
-  color: #585858;
+  color: var(--body-text);
 }
 .job_combo_skill_icon {
   position: relative;
@@ -1255,20 +1230,20 @@
 .job_combo_reaper_02,
 .job_combo_warrior_03 {
   background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
 }
 
 .job_combo_darkknight_01,
 .job_combo_gunbreaker_01,
 .job_combo_reaper_01 {
   background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
 }
 
 .job_combo_root_dancer,
 .job_combo_root_gunbreaker,
 .job_combo_viper {
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
 }
 
 .job_combo_dragoon_04 .job_combo_root_skill,
@@ -1282,16 +1257,16 @@
 
 .job_combo_paladin_01 {
   background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
 }
 .job_combo_paladin_02 {
   background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
 }
 .job_combo_paladin_03 {
   background: url("/Assets/images/combo/arrow-short.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-short.png") no-repeat 295px 0, url("/Assets/images/combo/arrow-short.png") no-repeat 442px 0;
   margin-bottom: 8px;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
 }
 .job_combo_paladin_03 .job_combo_root_skill_first {
   width: 120px;
@@ -1323,7 +1298,7 @@
 }
 .job_combo_warrior_02 {
   background: url("/Assets/images/combo/branch-low-right.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
 }
 
 .job_combo_gunbreaker {
@@ -1424,7 +1399,7 @@
   display: grid;
   grid-template: "start combo01 end combo01_effect" "start . end combo01_effect" 62px "start . end combo02_effect" 62px "start combo02 end combo02_effect";
   height: 372px;
-  border-bottom: 1px solid #999999;
+  border-bottom: 1px solid var(--divider);
 }
 .job_combo_dragoon_04 .job_combo_root_skill,
 .job_combo_dragoon_04 .job_combo_root_skill_last {
@@ -1556,7 +1531,7 @@
 
 .job_combo_dragoon_03 {
   background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999999;
+  border-bottom: 1px solid var(--divider);
   margin-bottom: 8px;
 }
 
@@ -1565,7 +1540,7 @@
 }
 .job_combo_ninja_02 {
   background: url("/Assets/images/combo/branch-low-right.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999999;
+  border-bottom: 1px solid var(--divider);
 }
 
 .job_combo_samurai_01 {
@@ -1576,20 +1551,20 @@
 }
 .job_combo_samurai_03 {
   background: url("/Assets/images/combo/branch-low-right.png") no-repeat 150px 0;
-  border-bottom: 1px solid #999999;
+  border-bottom: 1px solid var(--divider);
 }
 .job_combo_samurai_04 {
   background: url("/Assets/images/combo/branch-right.png") no-repeat 150px 0;
 }
 .job_combo_samurai_05 {
   background: url("/Assets/images/combo/branch-low-right.png") no-repeat 150px 0;
-  border-bottom: 1px solid #999999;
+  border-bottom: 1px solid var(--divider);
   margin-bottom: 8px;
 }
 
 .job_combo_machinist_01 {
   background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999999;
+  border-bottom: 1px solid var(--divider);
   margin-bottom: 8px;
 }
 
@@ -1641,7 +1616,7 @@
 
 .job_combo_redmage_01 {
   background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999999;
+  border-bottom: 1px solid var(--divider);
 }
 
 .jobguide_menu_wrapper {
@@ -1737,13 +1712,13 @@
 .bluemage-text,
 .beastmaster-text {
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   margin: 0 10px;
   padding-bottom: 32px;
 }
 .bluemage-text .eorzeadb_link,
 .beastmaster-text .eorzeadb_link {
-  color: #2556b8;
+  color: var(--guide-link);
 }
 .bluemage-quest,
 .beastmaster-quest {
@@ -1783,7 +1758,7 @@
 .beastmaster-quest_title a {
   position: relative;
   top: 3px;
-  color: #2556b8;
+  color: var(--guide-link);
   font-size: 16px;
   font-weight: 700;
 }
@@ -1804,7 +1779,7 @@
 .bluemage-quest li,
 .beastmaster-quest li {
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   padding: 0 0 8px 24px;
 }
 .bluemage-quest li.level,
@@ -1829,7 +1804,7 @@
 }
 .bluemage-quest li a,
 .beastmaster-quest li a {
-  color: #2556b8;
+  color: var(--guide-link);
   font-weight: 700;
 }
 .bluemage-list,
@@ -1855,7 +1830,7 @@
 .bluemage-notes,
 .beastmaster-notes {
   font-size: inherit;
-  color: #b2122d;
+  color: var(--note-text);
 }
 .bluemage-image,
 .beastmaster-image {
@@ -1895,7 +1870,7 @@
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
   margin: 0 10px 32px;
-  border-top: 1px solid #b5b5b3;
+  border-top: 1px solid var(--soft-divider);
 }
 .bluemage-table dt,
 .bluemage-table dd,
@@ -1912,7 +1887,7 @@
   padding: 6px 12px;
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
-  border-bottom: 1px solid #b5b5b3;
+  border-bottom: 1px solid var(--soft-divider);
   font-size: 14px;
   overflow-wrap: anywhere;
   word-break: normal;
@@ -2043,32 +2018,188 @@ input::placeholder {
   color: white;
 }
 
-.nome_app_top {
+.nome_app_top, body > #floatingSearchBtn {
   display: none;
-  bottom: 20px;
-  right: 20px;
+}
+
+.job_tank .page-tools {
+  --tools-color: var(--tank-color);
+}
+
+.job_healer .page-tools {
+  --tools-color: var(--healer-color);
+}
+
+.job_dps .page-tools {
+  --tools-color: var(--dps-color);
+}
+
+.job_craft .page-tools {
+  --tools-color: var(--craft-color);
+}
+
+.job_gathering .page-tools {
+  --tools-color: var(--gathering-color);
+}
+
+.job_bst_color .page-tools {
+  --tools-color: var(--bst_color-color);
+}
+
+.page-tools {
+  --tools-color: #394356;
   position: fixed;
+  right: 20px;
+  bottom: calc(20px + var(--footer-offset, 0px) + env(safe-area-inset-bottom, 0px));
   z-index: 99;
-  -webkit-transition: bottom 0.1s ease-out;
-  transition: bottom 0.1s ease-out;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  overflow: hidden;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1490196078);
+  border-radius: 26px;
+  background: var(--tools-color);
+  background: linear-gradient(150deg, var(--tools-color), color-mix(in srgb, var(--tools-color) 60%, #121925));
+  -webkit-box-shadow: 0 4px 14px rgba(5, 9, 19, 0.2196078431), inset 0 1px rgba(255, 255, 255, 0.0705882353);
+          box-shadow: 0 4px 14px rgba(5, 9, 19, 0.2196078431), inset 0 1px rgba(255, 255, 255, 0.0705882353);
 }
-
-.app_top {
-  display: block;
-  width: 30px;
-  cursor: pointer;
-  background-color: #333333;
-  -webkit-box-shadow: 1px 1px 5px #333333;
-          box-shadow: 1px 1px 5px #333333;
-  padding: 10px;
+.page-tools button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
   border-radius: 50%;
-  -webkit-transition: all 0.4s;
-  transition: all 0.4s;
+  color: #fff;
+  cursor: pointer;
+  -webkit-transition: background-color 140ms;
+  transition: background-color 140ms;
 }
-.app_top:hover {
-  background-color: #575757;
+.page-tools button:hover {
+  background-color: rgba(255, 255, 255, 0.1294117647);
+}
+.page-tools button:active {
+  background-color: rgba(0, 0, 0, 0.1333333333);
+}
+.page-tools button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.page-tools button img {
+  width: 24px;
+  height: 24px;
+}
+.page-tools button:not(:last-child) {
+  margin-bottom: 5px;
+}
+.page-tools button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 22px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2196078431);
+}
+.page-tools .page-tools-top {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 40px;
+          flex: 0 0 40px;
+  min-width: 0;
+  min-height: 0;
+  -webkit-transition: margin 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out 60ms, background-color 140ms, -webkit-flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 220ms ease-out;
+  transition: margin 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out 60ms, background-color 140ms, -webkit-flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 220ms ease-out;
+  transition: flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), margin 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out 60ms, transform 220ms ease-out, background-color 140ms;
+  transition: flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), margin 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out 60ms, transform 220ms ease-out, background-color 140ms, -webkit-flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), -ms-flex-preferred-size 240ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 220ms ease-out;
+}
+.page-tools .page-tools-top[inert] {
+  -ms-flex-preferred-size: 0;
+      flex-basis: 0;
+  margin: 0;
+  opacity: 0;
+  -webkit-transform: scale(0.7);
+          transform: scale(0.7);
+  pointer-events: none;
+  -webkit-transition-delay: 0s;
+          transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-tools .page-tools-top {
+    -webkit-transition: none;
+    transition: none;
+  }
+}
+.page-tools .theme-toggle .sun {
+  display: none;
+}
+.page-tools .theme-toggle[aria-pressed=true] {
+  color: #ffda95;
+}
+.page-tools .theme-toggle[aria-pressed=true] .moon {
+  display: none;
+}
+.page-tools .theme-toggle[aria-pressed=true] .sun {
+  display: block;
 }
 
+@media (1023px < width < 1160px) {
+  .jobguide_menu_wrapper[data-menu-type=MenuDoWDoM] .jobguide_menu_list > li > span,
+  .jobguide_menu_wrapper[data-menu-type=MenuDoWDoM] .jobguide_sub_menu {
+    width: calc((100vw - 24px) / 7);
+  }
+  .page-tools {
+    right: 6px;
+  }
+}
+@media (max-width: 1023px) {
+  body > .footer_info:has(~ .page-tools) {
+    margin-top: calc(44px + env(safe-area-inset-bottom, 0px));
+  }
+  .jobguide ~ .page-tools {
+    right: max(3%, (100% - 800px) / 2);
+  }
+  .page-tools {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    padding: 1px;
+    right: 10px;
+    bottom: calc(10px + var(--footer-offset, 0px) + env(safe-area-inset-bottom, 0px));
+  }
+  .page-tools button:not(:last-child) {
+    margin: 0 5px 0 0;
+  }
+  .page-tools button:not(:last-child)::after {
+    top: 9px;
+    bottom: auto;
+    right: -3px;
+    width: 1px;
+    height: 22px;
+  }
+  .jobguide_menu_wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+  .jobguide_menu_wrapper .page-tools {
+    position: static;
+    -webkit-box-flex: 0;
+        -ms-flex: none;
+            flex: none;
+    margin-right: 4px;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+  }
+}
 ::-webkit-scrollbar {
   width: 15px;
   height: 10px;
@@ -2187,7 +2318,7 @@ input::placeholder {
 .jobguide_text {
   margin-bottom: 32px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
 }
 .jobguide_flex {
   margin-bottom: 30px;
@@ -2267,7 +2398,7 @@ input::placeholder {
   border-bottom: 1px solid #ccc;
   font-size: 16px;
   font-weight: 900;
-  color: #585858;
+  color: var(--body-text);
   padding-bottom: 4px;
   line-height: 32px;
   padding-top: 16px;
@@ -2306,7 +2437,7 @@ input::placeholder {
 .jobguide_tank_list p, .jobguide_healer_list p, .jobguide_dps_list p {
   padding: 5px 16px 10px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
 }
 .jobguide_tank_list ul li a {
   color: var(--tank-color);
@@ -2589,18 +2720,18 @@ input::placeholder {
   text-align: right;
   font-size: 14px;
   font-weight: 700;
-  color: #585858;
+  color: var(--body-text);
   font-family: "Noto Sans", sans-serif;
 }
 
 .job_notes_lvl {
-  background: #fffceb;
+  background: var(--notice-bg);
   border-radius: 6px;
   margin: 10px 0;
   padding: 6px;
   font-size: 14px;
   font-weight: 700;
-  color: #b36b24;
+  color: var(--quest-text);
   text-align: center;
 }
 
@@ -2675,11 +2806,11 @@ input::placeholder {
 
 .job_tbody td {
   padding: 3px;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
   vertical-align: middle;
   text-align: left;
   font-size: 12px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.4;
 }
 .job_tbody td p {
@@ -2732,14 +2863,14 @@ input::placeholder {
   padding-right: 8px;
 }
 .job_tbody td .class_quest {
-  color: #b36b24;
+  color: var(--quest-text);
   display: inline-block;
   font-weight: 700;
   font-size: 10px;
 }
 
 .job_text {
-  color: #585858;
+  color: var(--body-text);
   margin: 0 10px 16px;
   font-size: 14px;
 }
@@ -2747,7 +2878,7 @@ input::placeholder {
 .job_notes {
   margin: 0 10px;
   font-size: 12px;
-  color: #b2122d;
+  color: var(--note-text);
 }
 
 .job_list {
@@ -2843,7 +2974,7 @@ input::placeholder {
 }
 .content_text {
   font-size: 16px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.5;
   margin-bottom: 64px;
 }
@@ -3000,11 +3131,11 @@ input::placeholder {
 }
 .guide-tbody td {
   padding: 6px 4px;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
   vertical-align: middle;
   text-align: left;
   font-size: 12px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.4;
 }
 .guide-tbody td.jobclass .jobclass_wrapper,
@@ -3038,7 +3169,7 @@ input::placeholder {
   height: 40px;
 }
 .guide-tbody td .class_quest {
-  color: #b36b24;
+  color: var(--quest-text);
   font-weight: 700;
   font-size: 10px;
 }
@@ -3114,17 +3245,17 @@ input::placeholder {
 }
 .guide-about_map p {
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.5;
   margin-bottom: 1em;
 }
 .guide-about_map p.notes {
-  color: #b2122d;
+  color: var(--note-text);
 }
 .guide-about_text {
   width: 900px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.5;
   margin: 0 auto 32px;
 }
@@ -3160,13 +3291,13 @@ input::placeholder {
 }
 .guide-about_box p {
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.5;
   margin-bottom: 1em;
 }
 .guide-about_box p a {
   font-weight: 700;
-  color: #2556b8;
+  color: var(--guide-link);
   -webkit-transition: -webkit-text-decoration 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition: -webkit-text-decoration 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition: text-decoration 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -3217,19 +3348,19 @@ input::placeholder {
   margin-bottom: 32px;
   font-size: 14px;
   font-weight: bold;
-  color: #585858;
+  color: var(--body-text);
   text-align: center;
 }
 .guide-about_column li p.notes {
   margin-bottom: 16px;
   font-weight: normal;
-  color: #b2122d;
+  color: var(--note-text);
   text-align: left;
 }
 .guide-notes {
   margin: 0 10px;
   font-size: 12px;
-  color: #b2122d;
+  color: var(--note-text);
 }
 
 .jobclass_wrapper .jobclass_wrapper_icon img {
@@ -3238,13 +3369,13 @@ input::placeholder {
 }
 
 .info_pop {
-  background: #fffceb;
+  background: var(--notice-bg);
   border-radius: 6px;
   margin: 10px 0;
   padding: 6px;
   font-size: 13px;
   font-weight: bold;
-  color: #b36b24;
+  color: var(--quest-text);
   text-align: center;
 }
 
@@ -3535,16 +3666,12 @@ table {
 .job_tank .job_combo_title_effect {
   background: var(--tank-AltColor);
 }
-.job_tank .nav_floating_icon,
-.job_tank ~ .nome_app_top .app_top,
-.job_tank ~ #floatingSearchBtn {
+.job_tank .nav_floating_icon {
   background-color: var(--tank-color);
   -webkit-box-shadow: 1px 1px 5px var(--tank-color);
           box-shadow: 1px 1px 5px var(--tank-color);
 }
-.job_tank .nav_floating_icon:hover,
-.job_tank ~ .nome_app_top .app_top:hover,
-.job_tank ~ #floatingSearchBtn:hover {
+.job_tank .nav_floating_icon:hover {
   background-color: var(--tank-AltColor);
 }
 .job_tank .job_header_role {
@@ -3576,16 +3703,12 @@ table {
 .job_healer .job_combo_title_effect {
   background: var(--healer-AltColor);
 }
-.job_healer .nav_floating_icon,
-.job_healer ~ .nome_app_top .app_top,
-.job_healer ~ #floatingSearchBtn {
+.job_healer .nav_floating_icon {
   background-color: var(--healer-color);
   -webkit-box-shadow: 1px 1px 5px var(--healer-color);
           box-shadow: 1px 1px 5px var(--healer-color);
 }
-.job_healer .nav_floating_icon:hover,
-.job_healer ~ .nome_app_top .app_top:hover,
-.job_healer ~ #floatingSearchBtn:hover {
+.job_healer .nav_floating_icon:hover {
   background-color: var(--healer-AltColor);
 }
 .job_healer .job_header_role {
@@ -3617,16 +3740,12 @@ table {
 .job_dps .job_combo_title_effect {
   background: var(--dps-AltColor);
 }
-.job_dps .nav_floating_icon,
-.job_dps ~ .nome_app_top .app_top,
-.job_dps ~ #floatingSearchBtn {
+.job_dps .nav_floating_icon {
   background-color: var(--dps-color);
   -webkit-box-shadow: 1px 1px 5px var(--dps-color);
           box-shadow: 1px 1px 5px var(--dps-color);
 }
-.job_dps .nav_floating_icon:hover,
-.job_dps ~ .nome_app_top .app_top:hover,
-.job_dps ~ #floatingSearchBtn:hover {
+.job_dps .nav_floating_icon:hover {
   background-color: var(--dps-AltColor);
 }
 .job_dps .job_header_role {
@@ -3658,16 +3777,12 @@ table {
 .job_bst_color .job_combo_title_effect {
   background: var(--bst_color-AltColor);
 }
-.job_bst_color .nav_floating_icon,
-.job_bst_color ~ .nome_app_top .app_top,
-.job_bst_color ~ #floatingSearchBtn {
+.job_bst_color .nav_floating_icon {
   background-color: var(--bst_color-color);
   -webkit-box-shadow: 1px 1px 5px var(--bst_color-color);
           box-shadow: 1px 1px 5px var(--bst_color-color);
 }
-.job_bst_color .nav_floating_icon:hover,
-.job_bst_color ~ .nome_app_top .app_top:hover,
-.job_bst_color ~ #floatingSearchBtn:hover {
+.job_bst_color .nav_floating_icon:hover {
   background-color: var(--bst_color-AltColor);
 }
 .job_bst_color .job_header_role {
@@ -3699,14 +3814,6 @@ table {
 .job_craft .nav_floating_icon:hover {
   background-color: var(--craft-AltColor);
 }
-.job_craft ~ .nome_app_top .app_top {
-  background: var(--craft-color);
-  -webkit-box-shadow: 1px 1px 5px var(--craft-color);
-          box-shadow: 1px 1px 5px var(--craft-color);
-}
-.job_craft ~ .nome_app_top .app_top:hover {
-  background-color: var(--craft-AltColor);
-}
 .job_craft .guide-about_subtitle {
   background: -webkit-gradient(linear, left top, right top, from(var(--craft-color)), to(rgba(78, 50, 143, 0)));
   background: linear-gradient(to right, var(--craft-color) 0%, rgba(78, 50, 143, 0) 100%);
@@ -3729,14 +3836,6 @@ table {
 .job_gathering .nav_floating_icon:hover {
   background-color: var(--gathering-AltColor);
 }
-.job_gathering ~ .nome_app_top .app_top {
-  background: var(--gathering-color);
-  -webkit-box-shadow: 1px 1px 5px var(--gathering-color);
-          box-shadow: 1px 1px 5px var(--gathering-color);
-}
-.job_gathering ~ .nome_app_top .app_top:hover {
-  background-color: var(--gathering-AltColor);
-}
 .job_gathering .guide-about_subtitle {
   background: -webkit-gradient(linear, left top, right top, from(#8f7832), to(rgba(143, 120, 50, 0)));
   background: linear-gradient(to right, #8f7832 0%, rgba(143, 120, 50, 0) 100%);
@@ -3750,12 +3849,12 @@ table {
 .job_hud_text {
   margin: 0 10px 16px 10px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
 }
 .job_hud_text .txt_red {
   font-size: 14px;
   font-weight: 400;
-  color: #b2122d !important;
+  color: var(--note-text) !important;
 }
 .job_hud_layout--pve, .job_hud_layout--pvp {
   text-align: center;
@@ -3768,7 +3867,7 @@ table {
 .job_hud_layout--pve td, .job_hud_layout--pvp td {
   padding: 6px 20px 16px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   vertical-align: top;
 }
 .job_hud_layout--pve.column03 th, .job_hud_layout--pvp.column03 th {
@@ -3779,17 +3878,17 @@ table {
 }
 .job_hud_layout--pve_simple, .job_hud_layout--pvp_simple {
   padding-top: 32px;
-  border-top: 1px solid #999;
+  border-top: 1px solid var(--divider);
 }
 .job_hud_layout--pve_simple_caption, .job_hud_layout--pvp_simple_caption {
   font-size: 12px;
-  color: #585858;
+  color: var(--body-text);
   text-align: center;
   padding-top: 0;
 }
 .job_hud_layout--pve_simple_title, .job_hud_layout--pvp_simple_title {
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   font-weight: 700;
   text-align: left;
   margin-bottom: 5px;
@@ -3797,7 +3896,7 @@ table {
 .job_hud_layout--pve_simple_text, .job_hud_layout--pvp_simple_text {
   margin-bottom: 16px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   text-align: left;
 }
 .job_hud_layout--pve_simple img, .job_hud_layout--pvp_simple img {
@@ -3909,15 +4008,6 @@ table {
   .footer_info {
     text-align: center;
     line-height: 1.6;
-  }
-  .nome_app_top {
-    right: 10px;
-  }
-  .app_top {
-    width: 24px;
-  }
-  .app_top img {
-    max-width: 100%;
   }
   .main_header, .jobguide_header, .job_header {
     height: auto;
@@ -4056,30 +4146,84 @@ table {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    padding-right: 52px;
-    max-width: 540px;
-    margin: auto;
-  }
-  .mobile-menu button {
     -webkit-box-flex: 1;
         -ms-flex: 1;
             flex: 1;
-    height: 48px;
-    background: transparent;
-    color: var(--role);
-    font: 700 15px "Noto Sans", sans-serif;
+    min-width: 0;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 0 4px;
+    gap: 4px;
+    color: var(--accent, var(--role));
+  }
+  .mobile-menu button {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 6px;
+    height: 40px;
+    border-radius: 20px;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    -webkit-box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent);
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent);
+    color: inherit;
+    font: 700 clamp(12px, 3.45vw, 15px) "Noto Sans", sans-serif;
+    white-space: nowrap;
     cursor: pointer;
   }
   .mobile-menu button::after {
-    content: " ▾";
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    -webkit-transform: translateY(-2px) rotate(45deg);
+            transform: translateY(-2px) rotate(45deg);
   }
   .mobile-menu button[aria-expanded=true] {
-    background: var(--role);
+    background: var(--role-base, var(--role));
     color: white;
   }
   .mobile-menu button[aria-expanded=true]::after {
-    content: " ▴";
+    -webkit-transform: translateY(2px) rotate(225deg);
+            transform: translateY(2px) rotate(225deg);
   }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .mobile-menu button {
+    -webkit-transition: color 160ms, background-color 160ms;
+    transition: color 160ms, background-color 160ms;
+  }
+  .mobile-menu button::after {
+    -webkit-transition: -webkit-transform 160ms;
+    transition: -webkit-transform 160ms;
+    transition: transform 160ms;
+    transition: transform 160ms, -webkit-transform 160ms;
+  }
+}
+@media (max-width: 1023px) and (max-width: 430px) {
+  .mobile-menu button:not(:only-child) {
+    gap: 4px;
+  }
+  .mobile-menu button:not(:only-child)::after {
+    display: none;
+  }
+}
+@media (max-width: 1023px) and (max-width: 345px) {
+  .mobile-menu button:not(:only-child) svg {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
   .jobguide_menu_wrapper > ul, .nav_floating_list.fixed {
     position: fixed;
     inset: 48px 0 auto;
@@ -4101,6 +4245,24 @@ table {
             box-shadow: 0 12px 22px rgba(21, 21, 36, 0.2666666667);
     z-index: 105;
   }
+  .jobguide_menu_list > li > span, .job_nav_title a {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 8px;
+  }
+  .jobguide_menu_list > li > span::after, .job_nav_title a::after {
+    content: "";
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.25;
+  }
   .jobguide_menu_wrapper {
     height: 48px;
     z-index: 110;
@@ -4114,9 +4276,11 @@ table {
   }
   .jobguide_menu_list > li > span {
     width: auto;
-    line-height: 32px;
+    padding: 0 4px 4px;
+    line-height: 22px;
     color: var(--role);
-    border-radius: 6px;
+    background: transparent;
+    cursor: default;
   }
   .jobguide_menu_list > li.jobguide_menu_list {
     width: 100%;
@@ -4125,18 +4289,51 @@ table {
   .jobguide_menu_list > li.jobguide_menu_list > .jobguide_sub_menu {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
     position: static;
     opacity: 1;
     visibility: visible;
     width: auto;
     padding: 0;
+    background: transparent;
+    -webkit-transition: none;
+    transition: none;
   }
-  .jobguide_sub_menu li a p {
-    padding: 0 4px;
+  .jobguide_sub_menu li:hover {
+    background: transparent;
+  }
+  .jobguide .jobguide_sub_menu li a {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 6px;
     min-height: 44px;
-    display: grid;
-    place-items: center;
-    font-size: 14px;
+    padding: 0 8px;
+    border-radius: 10px;
+    color: var(--role);
+    background: var(--raised, #fff);
+  }
+  .jobguide .jobguide_sub_menu li a.job-link::before {
+    content: "";
+    -webkit-box-flex: 0;
+        -ms-flex: none;
+            flex: none;
+    width: 26px;
+    height: 26px;
+    background: var(--job-icon) center/contain no-repeat;
+  }
+  .jobguide .jobguide_sub_menu li a[aria-current=page], .jobguide .jobguide_sub_menu li a:active {
+    -webkit-box-shadow: inset 0 0 0 1px var(--accent, var(--role));
+            box-shadow: inset 0 0 0 1px var(--accent, var(--role));
+    background: color-mix(in srgb, var(--accent, var(--role)) 14%, transparent);
+  }
+  .jobguide .jobguide_sub_menu li a p {
+    padding: 0;
+    font-size: 13px;
+    text-align: left;
   }
   .nav_floating_icon.fixed {
     display: none;
@@ -4164,23 +4361,7 @@ table {
     gap: 4px;
   }
   .job_nav_title a {
-    display: block;
     padding: 8px 0;
-  }
-  #floatingSearchBtn, #floatingSearchBtn.move-up {
-    top: 2px;
-    right: 6px;
-    bottom: auto;
-    padding: 10px;
-    width: 24px;
-    height: 24px;
-    z-index: 120;
-    background: var(--tank-color);
-    -webkit-box-shadow: none;
-            box-shadow: none;
-  }
-  #floatingSearchBtn .icon {
-    width: 24px;
   }
   .search #searchInput {
     width: 100%;
@@ -4299,6 +4480,14 @@ table {
   }
   .job_content_wrapper {
     margin-bottom: 28px;
+  }
+  .job_title {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
   }
   .job_title, .guide-title, .guide-about_subtitle, .guide-about_title {
     height: auto;
@@ -4571,5 +4760,415 @@ table {
   }
   .crafting_gathering_guide > .content {
     padding-inline: 8px;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --color-set-1: #11161e;
+  --color-set-3: #10141c;
+  --color-error: #ff9a9f;
+  --link: #f2d399;
+  --heading: #f3f5fa;
+  --body-text: #ccd3de;
+  --secondary: #aab6c9;
+  --guide-link: #a2c6ff;
+  --notice-bg: #302b24;
+  --quest-text: #f2cd88;
+  --note-text: #ff9da5;
+  --panel: #1a202b;
+  --raised: #232b38;
+  --divider: #353e4d;
+  --soft-divider: #303947;
+  --accent: var(--link);
+  --tank-color: #334e80;
+  --tank-accent: #adcaff;
+  --tank-AltColor: #2a3c5b;
+}
+:root[data-theme=dark] .job_tank {
+  --accent: var(--tank-accent);
+  --role-base: var(--tank-color);
+  --role-bar: var(--tank-AltColor);
+}
+:root[data-theme=dark] {
+  --healer-color: #265642;
+  --healer-accent: #92dfb2;
+  --healer-AltColor: #233f37;
+}
+:root[data-theme=dark] .job_healer {
+  --accent: var(--healer-accent);
+  --role-base: var(--healer-color);
+  --role-bar: var(--healer-AltColor);
+}
+:root[data-theme=dark] {
+  --dps-color: #723947;
+  --dps-accent: #ffafb2;
+  --dps-AltColor: #4a2e3a;
+}
+:root[data-theme=dark] .job_dps {
+  --accent: var(--dps-accent);
+  --role-base: var(--dps-color);
+  --role-bar: var(--dps-AltColor);
+}
+:root[data-theme=dark] {
+  --craft-color: #574283;
+  --craft-accent: #cdb5ff;
+  --craft-AltColor: #3c3258;
+}
+:root[data-theme=dark] .job_craft {
+  --accent: var(--craft-accent);
+  --role-base: var(--craft-color);
+  --role-bar: var(--craft-AltColor);
+}
+:root[data-theme=dark] {
+  --gathering-color: #66502d;
+  --gathering-accent: #f3cf86;
+  --gathering-AltColor: #473b2b;
+}
+:root[data-theme=dark] .job_gathering {
+  --accent: var(--gathering-accent);
+  --role-base: var(--gathering-color);
+  --role-bar: var(--gathering-AltColor);
+}
+:root[data-theme=dark] {
+  --bst_color-color: #205962;
+  --bst_color-accent: #83dfdf;
+  --bst_color-AltColor: #203f47;
+}
+:root[data-theme=dark] .job_bst_color {
+  --accent: var(--bst_color-accent);
+  --role-base: var(--bst_color-color);
+  --role-bar: var(--bst_color-AltColor);
+}
+:root[data-theme=dark] body, :root[data-theme=dark] .jobguide {
+  background-color: var(--color-set-3);
+  color: var(--body-text);
+}
+:root[data-theme=dark] :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:root[data-theme=dark] ::-webkit-scrollbar {
+  background-color: var(--color-set-1);
+  border-color: var(--color-set-1);
+}
+:root[data-theme=dark] ::-webkit-scrollbar-thumb {
+  background-color: #647289;
+}
+:root[data-theme=dark] .footer_info {
+  color: var(--secondary);
+}
+:root[data-theme=dark] .preloader {
+  background-color: var(--color-set-3);
+}
+:root[data-theme=dark] .error_info {
+  background-color: #321f28;
+}
+:root[data-theme=dark] .warning_info {
+  background: #723947;
+}
+:root[data-theme=dark] .main_header {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(16, 20, 28, 0.1490196078)), to(rgba(16, 20, 28, 0.4392156863))), url("/Assets/images/interface/header_7_5.jpg");
+  background-image: linear-gradient(rgba(16, 20, 28, 0.1490196078), rgba(16, 20, 28, 0.4392156863)), url("/Assets/images/interface/header_7_5.jpg");
+}
+:root[data-theme=dark] .main_header_text, :root[data-theme=dark] .link_btn {
+  background-color: rgba(16, 22, 33, 0.8588235294);
+}
+:root[data-theme=dark] .link_btn:hover {
+  background-color: #191f2a;
+}
+:root[data-theme=dark] .news {
+  background: var(--panel);
+}
+:root[data-theme=dark] #main_news {
+  border-color: var(--link);
+}
+:root[data-theme=dark] #main_news span {
+  color: var(--secondary);
+}
+:root[data-theme=dark] #newsPopup {
+  background: rgba(21, 27, 38, 0.9803921569);
+}
+:root[data-theme=dark] .app_page a:hover {
+  -webkit-filter: drop-shadow(0 0 6px rgba(242, 211, 153, 0.2666666667));
+          filter: drop-shadow(0 0 6px rgba(242, 211, 153, 0.2666666667));
+}
+:root[data-theme=dark] .jobguide_catch {
+  background: #492832;
+}
+:root[data-theme=dark] .job--DoHDoL ~ .jobguide_catch {
+  background: #213e34;
+}
+:root[data-theme=dark] .jobguide_text a, :root[data-theme=dark] .content_text a, :root[data-theme=dark] .job_notes_lvl a {
+  color: var(--guide-link);
+}
+:root[data-theme=dark] .jobguide_tank {
+  --card-color: var(--tank-color);
+  --card-accent: var(--tank-accent);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(130deg, var(--panel) 30%, color-mix(in srgb, var(--card-color) 30%, var(--panel)));
+  -webkit-box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+          box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+}
+:root[data-theme=dark] .jobguide_tank::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/Assets/images/DoWDoM/Dark/Tank.png") no-repeat right bottom;
+  opacity: 0.14;
+}
+:root[data-theme=dark] .jobguide_tank h2 {
+  background: linear-gradient(100deg, var(--card-color), color-mix(in srgb, var(--card-color) 50%, var(--panel)));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.0705882353);
+}
+:root[data-theme=dark] .jobguide_tank h3 {
+  color: var(--heading);
+  border-color: var(--divider);
+}
+:root[data-theme=dark] .jobguide_tank ul li a {
+  color: var(--card-accent);
+}
+:root[data-theme=dark] .jobguide_tank ul li a:hover, :root[data-theme=dark] .jobguide_tank ul li a:focus-visible {
+  background: rgba(255, 255, 255, 0.0509803922);
+}
+:root[data-theme=dark] .jobguide_healer {
+  --card-color: var(--healer-color);
+  --card-accent: var(--healer-accent);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(130deg, var(--panel) 30%, color-mix(in srgb, var(--card-color) 30%, var(--panel)));
+  -webkit-box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+          box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+}
+:root[data-theme=dark] .jobguide_healer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/Assets/images/DoWDoM/Dark/Healer.png") no-repeat right bottom;
+  opacity: 0.14;
+}
+:root[data-theme=dark] .jobguide_healer h2 {
+  background: linear-gradient(100deg, var(--card-color), color-mix(in srgb, var(--card-color) 50%, var(--panel)));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.0705882353);
+}
+:root[data-theme=dark] .jobguide_healer h3 {
+  color: var(--heading);
+  border-color: var(--divider);
+}
+:root[data-theme=dark] .jobguide_healer ul li a {
+  color: var(--card-accent);
+}
+:root[data-theme=dark] .jobguide_healer ul li a:hover, :root[data-theme=dark] .jobguide_healer ul li a:focus-visible {
+  background: rgba(255, 255, 255, 0.0509803922);
+}
+:root[data-theme=dark] .jobguide__dps {
+  --card-color: var(--dps-color);
+  --card-accent: var(--dps-accent);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(130deg, var(--panel) 30%, color-mix(in srgb, var(--card-color) 30%, var(--panel)));
+  -webkit-box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+          box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+}
+:root[data-theme=dark] .jobguide__dps::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/Assets/images/DoWDoM/Dark/DPS.png") no-repeat right bottom;
+  opacity: 0.14;
+}
+:root[data-theme=dark] .jobguide__dps h2 {
+  background: linear-gradient(100deg, var(--card-color), color-mix(in srgb, var(--card-color) 50%, var(--panel)));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.0705882353);
+}
+:root[data-theme=dark] .jobguide__dps h3 {
+  color: var(--heading);
+  border-color: var(--divider);
+}
+:root[data-theme=dark] .jobguide__dps ul li a {
+  color: var(--card-accent);
+}
+:root[data-theme=dark] .jobguide__dps ul li a:hover, :root[data-theme=dark] .jobguide__dps ul li a:focus-visible {
+  background: rgba(255, 255, 255, 0.0509803922);
+}
+:root[data-theme=dark] .jobguide__dps::before {
+  background-position: 72px bottom;
+}
+:root[data-theme=dark] .job_list.crafter {
+  --accent: var(--craft-accent);
+}
+:root[data-theme=dark] .job_list.gatherer {
+  --accent: var(--gathering-accent);
+}
+:root[data-theme=dark] .job_list li a {
+  background: linear-gradient(160deg, var(--raised), var(--panel));
+  -webkit-box-shadow: inset 0 0 0 1px var(--divider);
+          box-shadow: inset 0 0 0 1px var(--divider);
+}
+:root[data-theme=dark] .job_list li a:hover {
+  -webkit-box-shadow: inset 0 0 0 1px var(--accent);
+          box-shadow: inset 0 0 0 1px var(--accent);
+}
+:root[data-theme=dark] .job_list li a p {
+  color: var(--accent);
+  text-shadow: 0 1px 5px #0e111a;
+}
+:root[data-theme=dark] .jobguide_menu_wrapper, :root[data-theme=dark] .jobguide_menu_list > li > span,
+:root[data-theme=dark] .jobguide_menu_wrapper > ul, :root[data-theme=dark] .jobguide_sub_menu, :root[data-theme=dark] .nav_floating_list {
+  background-color: var(--color-set-1);
+}
+:root[data-theme=dark] .jobguide_sub_menu, :root[data-theme=dark] .nav_floating_list {
+  background-color: var(--raised);
+  -webkit-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3333333333);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3333333333);
+}
+:root[data-theme=dark] .jobguide_menu_list > li > span,
+:root[data-theme=dark] .job_nav_title a, :root[data-theme=dark] .job_sub_title, :root[data-theme=dark] .job_hud_title,
+:root[data-theme=dark] .guide-sub_title, :root[data-theme=dark] .guide-about_title, :root[data-theme=dark] .guide-about_lead,
+:root[data-theme=dark] .job_combo_text::after {
+  color: var(--accent);
+}
+:root[data-theme=dark] .jobguide_sub_menu li a {
+  color: var(--body-text);
+}
+:root[data-theme=dark] .jobguide_menu_list > li:hover > span, :root[data-theme=dark] .jobguide_sub_menu li:hover {
+  background: var(--raised);
+}
+:root[data-theme=dark] .jobguide_sub_menu li a:hover p {
+  color: var(--accent);
+}
+@media (max-width: 1023px) {
+  :root[data-theme=dark] .jobguide_sub_menu, :root[data-theme=dark] .jobguide_menu_list > li:hover > span, :root[data-theme=dark] .jobguide_sub_menu li:hover {
+    background: transparent;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+  }
+}
+:root[data-theme=dark] .job_db span {
+  background: rgba(16, 22, 33, 0.9215686275);
+}
+:root[data-theme=dark] .job_tab li.js-tab-trigger {
+  background: #141924;
+  color: var(--secondary);
+  -webkit-box-shadow: inset 0 0 0 1px var(--soft-divider);
+          box-shadow: inset 0 0 0 1px var(--soft-divider);
+}
+:root[data-theme=dark] .job_tab li.js-tab-trigger:hover {
+  background: var(--raised);
+}
+:root[data-theme=dark] .job_tab li.js-tab-trigger.active {
+  color: var(--accent);
+  background: var(--panel);
+  -webkit-box-shadow: inset 0 3px var(--accent);
+          box-shadow: inset 0 3px var(--accent);
+}
+:root[data-theme=dark] .tab_craft li.js-tab-trigger.active, :root[data-theme=dark] .tab_gatherer li.js-tab-trigger.active {
+  background: var(--role-bar);
+}
+:root[data-theme=dark] .job_skill_db-pve, :root[data-theme=dark] .job_skill_db-pvp {
+  background: var(--panel);
+  -webkit-box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1333333333);
+          box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1333333333);
+}
+:root[data-theme=dark] .job_update {
+  color: var(--secondary);
+}
+:root[data-theme=dark] .job_notes_lvl, :root[data-theme=dark] .info_pop {
+  -webkit-box-shadow: inset 0 0 0 1px rgba(242, 205, 136, 0.1490196078);
+          box-shadow: inset 0 0 0 1px rgba(242, 205, 136, 0.1490196078);
+}
+:root[data-theme=dark] .job_notes_lvl a, :root[data-theme=dark] .info_pop a {
+  color: var(--link);
+  text-decoration: underline;
+}
+:root[data-theme=dark] .job_title, :root[data-theme=dark] .guide-title {
+  background: linear-gradient(100deg, var(--role-base), var(--role-bar));
+  -webkit-box-shadow: inset 3px 0 var(--accent);
+          box-shadow: inset 3px 0 var(--accent);
+}
+:root[data-theme=dark] .job_thead p, :root[data-theme=dark] .guide-thead p {
+  color: var(--heading);
+}
+:root[data-theme=dark] .job_thead hr {
+  background-color: var(--panel);
+}
+:root[data-theme=dark] .job_monkcombo_action {
+  background-color: var(--raised);
+  -webkit-box-shadow: inset 0 0 0 1px var(--role-base);
+          box-shadow: inset 0 0 0 1px var(--role-base);
+}
+:root[data-theme=dark] .job_monkcombo_action_title {
+  background: var(--role-base);
+}
+:root[data-theme=dark] .job_monkcombo_action_effect_title {
+  background: var(--role-bar);
+  color: var(--accent);
+}
+:root[data-theme=dark] .bluemage-quest_detail, :root[data-theme=dark] .beastmaster-quest_detail {
+  background: var(--raised);
+}
+:root[data-theme=dark] .bluemage-quest_title, :root[data-theme=dark] .beastmaster-quest_title {
+  background: var(--notice-bg);
+}
+:root[data-theme=dark] .blu_number, :root[data-theme=dark] .bst_number {
+  color: #ffda95;
+  background-color: #583d22;
+}
+:root[data-theme=dark] .search {
+  background: var(--role-base);
+}
+:root[data-theme=dark] .search #searchInput {
+  background: var(--role-bar);
+}
+:root[data-theme=dark] .guide-about_subtitle {
+  background: -webkit-gradient(linear, left top, right top, from(var(--role-base)), to(transparent));
+  background: linear-gradient(to right, var(--role-base), transparent);
+}
+:root[data-theme=dark] .skill_update td {
+  background: #393126;
+}
+:root[data-theme=dark] .skill_new td {
+  background: #3e2833;
+}
+@media (width > 1023px) {
+  :root[data-theme=dark] .job_tbody tr:nth-child(even), :root[data-theme=dark] .guide-tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.0117647059);
+  }
+  :root[data-theme=dark] .job_tbody tr:hover, :root[data-theme=dark] .job_tbody tr:focus-within, :root[data-theme=dark] .guide-tbody tr:hover, :root[data-theme=dark] .guide-tbody tr:focus-within {
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+    -webkit-box-shadow: inset 2px 0 var(--accent);
+            box-shadow: inset 2px 0 var(--accent);
+  }
+  :root[data-theme=dark] .job_tbody td.skill strong, :root[data-theme=dark] .guide-tbody td.skill strong {
+    color: var(--heading);
+  }
+  :root[data-theme=dark] .job_tbody td.content, :root[data-theme=dark] .guide-tbody td.content {
+    color: #d7dce5;
+  }
+}
+@media (max-width: 1023px) {
+  :root[data-theme=dark] .job_tbody > tr, :root[data-theme=dark] .guide-tbody > tr {
+    background: var(--raised);
+    -webkit-box-shadow: inset 0 0 0 1px var(--divider);
+            box-shadow: inset 0 0 0 1px var(--divider);
+  }
+  :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td {
+    color: var(--body-text);
+    border-color: var(--divider);
+  }
+  :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.skill {
+    color: var(--heading);
+    background: var(--role-base);
+  }
+  :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.classification, :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.jobclass {
+    color: var(--body-text);
+    background: var(--panel);
+    border-color: var(--divider);
+  }
+  :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td::before, :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.distant_range > div::before {
+    color: var(--accent);
   }
 }/*# sourceMappingURL=style.css.map */

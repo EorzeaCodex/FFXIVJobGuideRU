@@ -1,4 +1,5 @@
 import "./config.js";
+import "./Modules/PageTools.js";
 import {activateTab, initNavigation, initGSMenu} from "./Modules/Navigation.js";
 import {initMenuSearch} from "./Modules/Search.js";
 import {initPreloader} from "./Modules/Preloader.js";
@@ -16,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	initGlobal();
 	initNavigation();
 	initMenuSearch();
-	initFooterOverlap();
 	initWARNING();
 	initGSMenu();
 	if (CONFIG.FEATURES.SNOWFALL) Snowfall();
@@ -53,34 +53,6 @@ function initGlobal() {
 			</span>
         `;
 	}
-}
-
-// Footer Overlap
-function initFooterOverlap() {
-	const topButton = document.querySelector(".nome_app_top");
-	const footer = document.querySelector(".footer_info");
-
-	function preventFooterOverlap() {
-		if (!footer) return;
-
-		const footerRect = footer.getBoundingClientRect();
-		const windowHeight = window.innerHeight;
-		const moveUpButton = document.querySelector(".move-up");
-		const topBtnBase = 20;
-		const moveUpBase = 80;
-
-		if (footerRect.top < windowHeight) {
-			const overlap = windowHeight - footerRect.top;
-			if (topButton) topButton.style.bottom = `${overlap + topBtnBase}px`;
-			if (moveUpButton) moveUpButton.style.bottom = `${overlap + moveUpBase}px`;
-		} else {
-			if (topButton) topButton.style.bottom = "";
-			if (moveUpButton) moveUpButton.style.bottom = "";
-		}
-	}
-
-	window.addEventListener("scroll", preventFooterOverlap);
-	window.addEventListener("resize", preventFooterOverlap);
 }
 
 // WARNING

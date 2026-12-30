@@ -24,11 +24,11 @@
 
 	&-text {
 		font-size: 14px;
-		color: #585858;
+		color: var(--body-text);
 		margin: 0 10px;
 		padding-bottom: 32px;
 		.eorzeadb_link {
-			color: #2556b8;
+			color: var(--guide-link);
 		}
 	}
 
@@ -62,7 +62,7 @@
 			a {
 				position: relative;
 				top: 3px;
-				color: #2556b8;
+				color: var(--guide-link);
 				font-size: 16px;
 				font-weight: 700;
 			}
@@ -83,7 +83,7 @@
 
 		li {
 			font-size: 14px;
-			color: #585858;
+			color: var(--body-text);
 			padding: 0 0 8px 24px;
 
 			&.level {
@@ -107,7 +107,7 @@
 			}
 
 			a {
-				color: #2556b8;
+				color: var(--guide-link);
 				font-weight: 700;
 			}
 		}
@@ -135,7 +135,7 @@
 
 	&-notes {
 		font-size: inherit;
-		color: #b2122d;
+		color: var(--note-text);
 	}
 
 	&-image {
@@ -170,7 +170,7 @@
 		justify-content: space-between;
 		flex-wrap: wrap;
 		margin: 0 10px 32px;
-		border-top: 1px solid #b5b5b3;
+		border-top: 1px solid var(--soft-divider);
 
 		dt,
 		dd {
@@ -180,7 +180,7 @@
 			min-height: 50px;
 			padding: 6px 12px;
 			box-sizing: border-box;
-			border-bottom: 1px solid #b5b5b3;
+			border-bottom: 1px solid var(--soft-divider);
 			font-size: 14px;
 			overflow-wrap: anywhere;
 			word-break: normal;

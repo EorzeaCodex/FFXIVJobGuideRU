@@ -47,14 +47,6 @@ table {
 		background-color: var(--craft-AltColor);
 	}
 
-	~ .nome_app_top .app_top {
-		background: var(--craft-color);
-		box-shadow: 1px 1px 5px var(--craft-color);
-
-		&:hover {
-			background-color: var(--craft-AltColor);
-		}
-	}
 
 	.guide-about_subtitle {
 		background: linear-gradient(to right, var(--craft-color) 0%, rgba(78, 50, 143, 0) 100%);
@@ -83,14 +75,6 @@ table {
 		background-color: var(--gathering-AltColor);
 	}
 
-	~ .nome_app_top .app_top {
-		background: var(--gathering-color);
-		box-shadow: 1px 1px 5px var(--gathering-color);
-
-		&:hover {
-			background-color: var(--gathering-AltColor);
-		}
-	}
 
 	.guide-about_subtitle {
 		background: linear-gradient(to right, #8f7832 0%, rgba(143, 120, 50, 0) 100%);

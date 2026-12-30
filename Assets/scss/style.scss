@@ -29,5 +29,7 @@
 @use "Components/alerts";
 @use "Components/skill-layout";
 @use "Components/fade";
+@use "Base/theme";
 
 @include media.responsive;
+@include theme.styles;

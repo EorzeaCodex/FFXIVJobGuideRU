@@ -16,10 +16,12 @@ function initMobileMenu(menu, skills) {
 	const bar = document.createElement("div");
 	bar.className = "mobile-menu";
 	const panels = new Map();
-	function addPanel(label, panel) {
+	function addPanel(label, panel, icon) {
 		const button = document.createElement("button");
 		button.type = "button";
-		button.textContent = label;
+		button.innerHTML = `<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"
+			fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+			<path d="${icon}"/></svg>${label}`;
 		button.setAttribute("aria-expanded", "false");
 		button.addEventListener("click", () => toggle(panel.classList.contains("mobile-open") ? null : panel));
 		bar.append(button);
@@ -31,8 +33,8 @@ function initMobileMenu(menu, skills) {
 			button.setAttribute("aria-expanded", String(panel === active));
 		}
 	}
-	addPanel("Профессии", menu);
-	if (skills) addPanel("Умения", skills);
+	addPanel("Профессии", menu, "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z");
+	if (skills) addPanel("Умения", skills, "M14 2 4 14h7l-1 8 10-12h-7z");
 	function sync() {
 		toggle(null);
 		if (mobile.matches) menu.prepend(bar);
@@ -42,7 +44,7 @@ function initMobileMenu(menu, skills) {
 	mobile.addEventListener("change", sync);
 	document.addEventListener("click", (event) => {
 		if (!mobile.matches || bar.contains(event.target)) return;
-		if (event.target.closest("a") || (!menu.contains(event.target) && !skills?.contains(event.target))) toggle(null);
+		if (event.target.closest("a, .page-tools") || (!menu.contains(event.target) && !skills?.contains(event.target))) toggle(null);
 	});
 	document.addEventListener("keydown", (event) => {
 		if (event.key !== "Escape" || !mobile.matches) return;
@@ -60,18 +62,6 @@ export function initNavigation() {
 			const animation = el.animate([{opacity: 1}, {opacity: 0}], {duration: duration, fill: "forwards"});
 			animation.onfinish = () => (el.style.display = "none");
 		}
-	};
-	const jsFadeIn = (el, duration = 300) => {
-		if (window.getComputedStyle(el).display !== "none") return;
-
-		el.style.display = "block";
-		el.animate([{opacity: 0}, {opacity: 1}], {duration: duration, fill: "forwards"});
-	};
-	const jsFadeOut = (el, duration = 300) => {
-		if (window.getComputedStyle(el).display === "none") return;
-
-		const animation = el.animate([{opacity: 1}, {opacity: 0}], {duration: duration, fill: "forwards"});
-		animation.onfinish = () => (el.style.display = "none");
 	};
 
 	const currentPath = window.location.pathname.split("/").pop().replace(".html", "") || "index";
@@ -91,28 +81,6 @@ export function initNavigation() {
 	if (navFloatingIcon && navFloatingList) {
 		navFloatingIcon.addEventListener("click", () => {
 			jsFadeToggle(navFloatingList, 250);
-		});
-	}
-
-	const topBtn = document.querySelector(".nome_app_top");
-	const searchBtn = document.getElementById("floatingSearchBtn");
-
-	window.addEventListener("scroll", () => {
-		const showTop = window.scrollY >= 200;
-		if (topBtn) {
-			if (showTop) {
-				jsFadeIn(topBtn, 250);
-			} else {
-				jsFadeOut(topBtn, 250);
-			}
-		}
-		if (searchBtn) searchBtn.classList.toggle("move-up", showTop);
-	});
-
-	if (topBtn) {
-		topBtn.addEventListener("click", (e) => {
-			e.preventDefault();
-			window.scrollTo({top: 0, behavior: "smooth"});
 		});
 	}
 
@@ -146,7 +114,10 @@ export function initNavigation() {
 											<ul class="jobguide_sub_menu">
                         `;
 						category.jobs.forEach((job) => {
-							menuHTML += `<li${job.hidden ? " hidden" : ""}><a href="${job.link}"><p>${job.name}</p></a></li>`;
+							const icon = /^[A-Z]{3}$/.test(job.link)
+								? ` class="job-link" style="--job-icon: url('/Assets/images/DoWDoM/Job/${job.link}.png')"` : "";
+							const current = currentPath === job.link ? ' aria-current="page"' : "";
+							menuHTML += `<li${job.hidden ? " hidden" : ""}><a href="${job.link}"${icon}${current}><p>${job.name}</p></a></li>`;
 						});
 						menuHTML += `</ul></li>`;
 					});

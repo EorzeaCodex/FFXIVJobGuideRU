@@ -1,0 +1,257 @@
+@use "variables" as *;
+@use "image" as art;
+
+// Основной цвет, фон заголовков таблиц и светлый акцент каждой роли.
+$palettes: (
+	(tank, #334e80, #2a3c5b, #adcaff),
+	(healer, #265642, #233f37, #92dfb2),
+	(dps, #723947, #4a2e3a, #ffafb2),
+	(craft, #574283, #3c3258, #cdb5ff),
+	(gathering, #66502d, #473b2b, #f3cf86),
+	(bst_color, #205962, #203f47, #83dfdf),
+);
+
+@mixin palette {
+	color-scheme: dark;
+	--color-set-1: #11161e;
+	--color-set-3: #10141c;
+	--color-error: #ff9a9f;
+	--link: #f2d399;
+	--heading: #f3f5fa;
+	--body-text: #ccd3de;
+	--secondary: #aab6c9;
+	--guide-link: #a2c6ff;
+	--notice-bg: #302b24;
+	--quest-text: #f2cd88;
+	--note-text: #ff9da5;
+	--panel: #1a202b;
+	--raised: #232b38;
+	--divider: #353e4d;
+	--soft-divider: #303947;
+	--accent: var(--link);
+
+	@each $role, $base, $bar, $accent in $palettes {
+		--#{$role}-color: #{$base};
+		--#{$role}-accent: #{$accent};
+		--#{$role}-AltColor: #{$bar};
+
+		.job_#{$role} {
+			--accent: var(--#{$role}-accent);
+			--role-base: var(--#{$role}-color);
+			--role-bar: var(--#{$role}-AltColor);
+		}
+	}
+
+	body, .jobguide {
+		background-color: var(--color-set-3);
+		color: var(--body-text);
+	}
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	::-webkit-scrollbar {
+		background-color: var(--color-set-1);
+		border-color: var(--color-set-1);
+	}
+	::-webkit-scrollbar-thumb { background-color: #647289; }
+	.footer_info { color: var(--secondary); }
+	.preloader { background-color: var(--color-set-3); }
+	.error_info { background-color: #321f28; }
+	.warning_info { background: #723947; }
+}
+
+@mixin directories {
+	.main_header {
+		background-image: linear-gradient(#10141c26, #10141c70), url(art.$header);
+	}
+	.main_header_text, .link_btn { background-color: #101621db; }
+	.link_btn:hover { background-color: #191f2a; }
+	.news { background: var(--panel); }
+	#main_news {
+		border-color: var(--link);
+		span { color: var(--secondary); }
+	}
+	#newsPopup { background: #151b26fa; }
+	.app_page a:hover { filter: drop-shadow(0 0 6px #f2d39944); }
+	.jobguide_catch { background: #492832; }
+	.job--DoHDoL ~ .jobguide_catch { background: #213e34; }
+	.jobguide_text a, .content_text a, .job_notes_lvl a { color: var(--guide-link); }
+
+	// Прозрачность фона не влияет на текст и иконки профессий.
+	@each $role, $selector, $art in (
+		(tank, tank, art.$jobguide-tank-dark),
+		(healer, healer, art.$jobguide-healer-dark),
+		(dps, _dps, art.$jobguide-dps-dark)
+	) {
+		.jobguide_#{$selector} {
+			--card-color: var(--#{$role}-color);
+			--card-accent: var(--#{$role}-accent);
+			position: relative;
+			isolation: isolate;
+			background: linear-gradient(130deg, var(--panel) 30%, color-mix(in srgb, var(--card-color) 30%, var(--panel)));
+			box-shadow: 0 0 0 1px var(--divider), 0 8px 18px #0002;
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				background: url($art) no-repeat right bottom;
+				opacity: 0.14;
+			}
+			h2 {
+				background: linear-gradient(100deg, var(--card-color), color-mix(in srgb, var(--card-color) 50%, var(--panel)));
+				border-bottom: 1px solid #ffffff12;
+			}
+			h3 {
+				color: var(--heading);
+				border-color: var(--divider);
+			}
+			ul li a {
+				color: var(--card-accent);
+				&:hover, &:focus-visible { background: #ffffff0d; }
+			}
+		}
+	}
+	.jobguide__dps::before { background-position: 72px bottom; }
+
+	.job_list {
+		&.crafter { --accent: var(--craft-accent); }
+		&.gatherer { --accent: var(--gathering-accent); }
+		li a {
+			background: linear-gradient(160deg, var(--raised), var(--panel));
+			box-shadow: inset 0 0 0 1px var(--divider);
+			&:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+			p {
+				color: var(--accent);
+				text-shadow: 0 1px 5px #0e111a;
+			}
+		}
+	}
+}
+
+@mixin professions {
+	.jobguide_menu_wrapper, .jobguide_menu_list > li > span,
+	.jobguide_menu_wrapper > ul, .jobguide_sub_menu, .nav_floating_list {
+		background-color: var(--color-set-1);
+	}
+	.jobguide_sub_menu, .nav_floating_list {
+		background-color: var(--raised);
+		box-shadow: 0 8px 24px #0005;
+	}
+	.jobguide_menu_list > li > span,
+	.job_nav_title a, .job_sub_title, .job_hud_title,
+	.guide-sub_title, .guide-about_title, .guide-about_lead,
+	.job_combo_text::after {
+		color: var(--accent);
+	}
+	.jobguide_sub_menu li a { color: var(--body-text); }
+	.jobguide_menu_list > li:hover > span, .jobguide_sub_menu li:hover {
+		background: var(--raised);
+	}
+	.jobguide_sub_menu li a:hover p { color: var(--accent); }
+	@media (max-width: $mobile-max) {
+		.jobguide_sub_menu, .jobguide_menu_list > li:hover > span, .jobguide_sub_menu li:hover {
+			background: transparent;
+			box-shadow: none;
+		}
+	}
+	.job_db span { background: #101621eb; }
+
+	.job_tab li.js-tab-trigger {
+		background: #141924;
+		color: var(--secondary);
+		box-shadow: inset 0 0 0 1px var(--soft-divider);
+		&:hover { background: var(--raised); }
+		&.active {
+			color: var(--accent);
+			background: var(--panel);
+			box-shadow: inset 0 3px var(--accent);
+		}
+	}
+	.tab_craft, .tab_gatherer {
+		li.js-tab-trigger.active { background: var(--role-bar); }
+	}
+	.job_skill_db-pve, .job_skill_db-pvp {
+		background: var(--panel);
+		box-shadow: 0 6px 24px #0002;
+	}
+	.job_update { color: var(--secondary); }
+	.job_notes_lvl, .info_pop {
+		box-shadow: inset 0 0 0 1px #f2cd8826;
+		a { color: var(--link); text-decoration: underline; }
+	}
+	.job_title, .guide-title {
+		background: linear-gradient(100deg, var(--role-base), var(--role-bar));
+		box-shadow: inset 3px 0 var(--accent);
+	}
+	.job_thead p, .guide-thead p { color: var(--heading); }
+	.job_thead hr { background-color: var(--panel); }
+
+	.job_monkcombo_action {
+		background-color: var(--raised);
+		box-shadow: inset 0 0 0 1px var(--role-base);
+		&_title { background: var(--role-base); }
+		&_effect_title {
+			background: var(--role-bar);
+			color: var(--accent);
+		}
+	}
+	.bluemage-quest_detail, .beastmaster-quest_detail { background: var(--raised); }
+	.bluemage-quest_title, .beastmaster-quest_title { background: var(--notice-bg); }
+	.blu_number, .bst_number {
+		color: #ffda95;
+		background-color: #583d22;
+	}
+	.search { background: var(--role-base); }
+	.search #searchInput { background: var(--role-bar); }
+	.guide-about_subtitle {
+		background: linear-gradient(to right, var(--role-base), transparent);
+	}
+}
+
+@mixin tables {
+	.skill_update td { background: #393126; }
+	.skill_new td { background: #3e2833; }
+	@media (width > $mobile-max) {
+		.job_tbody, .guide-tbody {
+			tr:nth-child(even) { background: #ffffff03; }
+			tr:hover, tr:focus-within {
+				background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+				box-shadow: inset 2px 0 var(--accent);
+			}
+			td.skill strong { color: var(--heading); }
+			td.content { color: #d7dce5; }
+		}
+	}
+	@media (max-width: $mobile-max) {
+		.job_tbody > tr, .guide-tbody > tr {
+			background: var(--raised);
+			box-shadow: inset 0 0 0 1px var(--divider);
+		}
+		.job_skill_list :is(.job_tbody, .guide-tbody) tr > td {
+			color: var(--body-text);
+			border-color: var(--divider);
+			&.skill {
+				color: var(--heading);
+				background: var(--role-base);
+			}
+			&.classification, &.jobclass {
+				color: var(--body-text);
+				background: var(--panel);
+				border-color: var(--divider);
+			}
+			&::before, &.distant_range > div::before { color: var(--accent); }
+		}
+	}
+}
+
+@mixin styles {
+	:root[data-theme="dark"] {
+		@include palette;
+		@include directories;
+		@include professions;
+		@include tables;
+	}
+}

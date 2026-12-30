@@ -19,12 +19,6 @@
 	--finder-border: color-mix(in srgb, var(--finder-base) 74%, var(--finder-accent));
 	--finder-footer: color-mix(in srgb, var(--finder-base) 20%, #0c0f18);
 }
-#floatingSearchBtn[data-finder-role] {
-	background-color: var(--finder-base, #333);
-	&:hover {
-		background-color: var(--finder-border, #575757);
-	}
-}
 .finder {
 	position: fixed;
 	inset: 12vh 0 auto;
@@ -68,6 +62,9 @@
 		gap: 12px;
 		padding: 17px 20px 13px;
 		background: linear-gradient(110deg, var(--finder-base, #263752), var(--finder-bar, #1a253a));
+		#searchPopupInput:focus {
+			outline: none;
+		}
 		input {
 			flex: 1;
 			min-width: 0;
@@ -440,28 +437,4 @@
 	.finder-list.jobs {
 		padding-inline: 12px;
 	}
-}
-#floatingSearchBtn {
-	display: block;
-	width: 30px;
-	cursor: pointer;
-	background-color: #333;
-	box-shadow: 1px 1px 5px #333;
-	padding: 10px;
-	border-radius: 50%;
-	transition: all 0.4s;
-	bottom: 20px;
-	right: 20px;
-	position: fixed;
-	.icon {
-		width: 30px;
-	}
-	&:hover {
-		background-color: #575757;
-	}
-}
-
-#floatingSearchBtn.move-up {
-	bottom: 80px;
-	transition: bottom 0.1s ease-out;
 }
