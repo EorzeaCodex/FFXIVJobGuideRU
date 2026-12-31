@@ -137,6 +137,10 @@
 			gap: 6px;
 			.categories button { font-size: 13px; padding-inline: 7px; }
 		}
+		@media (min-width: 721px) {
+			// В длинном меню SMN и SCH сначала сужаем поле поиска.
+			.categories { flex-shrink: 0; }
+		}
 		@media (width < $stack) {
 			.views { display: none; }
 		}

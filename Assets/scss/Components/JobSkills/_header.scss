@@ -7,7 +7,8 @@
 	PLD: 52%, WAR: 55%, DRK: 83%, GNB: 79%,
 	WHM: 82%, SCH: 53%, AST: 82%, SGE: 31%,
 	MNK: 38%, DRG: 57%, NIN: 36%, SAM: 55%, RPR: 47%, VPR: 36%,
-	BRD: 34%, MCH: 67%, DNC: 48%
+	BRD: 34%, MCH: 67%, DNC: 48%,
+	BLM: 78%, SMN: 66%, RDM: 65%, PCT: 83%
 ) {
 	##{$code} .hero {
 		--job-art: url("/Assets/images/JobHaider/haider_#{string.to-lower-case($code)}.jpg");

@@ -102,7 +102,7 @@ async function initJobPage(files, job) {
 	});
 	const [db, panel] = await Promise.all([
 		loadDatabase(files, CONFIG.VERSION.DB),
-		cards && import("../Modules/SkillPanel.js?v=4"),
+		cards && import("../Modules/SkillPanel.js?v=5"),
 	]);
 
 	for (const el of document.querySelectorAll("[db-value]")) {

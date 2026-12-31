@@ -352,9 +352,10 @@ body:has(> .job_dps) {
 	}
 	.dance-paths {
 		--icon-size: clamp(42px, 12vw, 56px);
+		--branch-gap: 10px;
 		display: grid;
 		align-content: center;
-		gap: 16px;
+		gap: var(--branch-gap);
 		padding-block: 16px;
 		background: var(--summary);
 		text-align: center;
@@ -390,8 +391,8 @@ body:has(> .job_dps) {
 		.dance-branch {
 			position: relative;
 			display: grid;
-			grid-auto-rows: 1fr;
-			gap: 12px;
+			align-content: space-evenly;
+			gap: 20px;
 			padding: 10px 0 10px 40%;
 			&::before {
 				content: "";
@@ -426,8 +427,7 @@ body:has(> .job_dps) {
 				grid-template-rows: subgrid;
 				gap: 0;
 			}
-			.dance-pair { margin-block: 14px; }
-			.dance-chances { align-self: center; }
+			.dance-pair { margin-block: var(--branch-gap); }
 			padding-block: 0;
 		}
 	}

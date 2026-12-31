@@ -100,6 +100,30 @@
   --image-width: 208.3333333333%;
 }
 
+#BLM .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_blm.jpg");
+  --title-width: 78%;
+  --image-width: 128.2051282051%;
+}
+
+#SMN .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_smn.jpg");
+  --title-width: 66%;
+  --image-width: 151.5151515152%;
+}
+
+#RDM .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_rdm.jpg");
+  --title-width: 65%;
+  --image-width: 153.8461538462%;
+}
+
+#PCT .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_pct.jpg");
+  --title-width: 83%;
+  --image-width: 120.4819277108%;
+}
+
 .hero {
   --gilt: #f0d39a;
   --hero-base: #101c34;
@@ -712,6 +736,11 @@ html {
   .toolbar .categories button {
     font-size: 13px;
     padding-inline: 7px;
+  }
+}
+@media (min-width: 721px) {
+  .toolbar .categories {
+    flex-shrink: 0;
   }
 }
 @media (width < 820px) {
@@ -1640,9 +1669,10 @@ body:has(> .job_dps) .job-story-dialog .story-heading {
 }
 .combo-panel .dance-paths {
   --icon-size: clamp(42px, 12vw, 56px);
+  --branch-gap: 10px;
   display: grid;
   align-content: center;
-  gap: 16px;
+  gap: var(--branch-gap);
   padding-block: 16px;
   background: var(--summary);
   text-align: center;
@@ -1684,8 +1714,8 @@ body:has(> .job_dps) .job-story-dialog .story-heading {
 .combo-panel .dance-paths .dance-branch {
   position: relative;
   display: grid;
-  grid-auto-rows: 1fr;
-  gap: 12px;
+  align-content: space-evenly;
+  gap: 20px;
   padding: 10px 0 10px 40%;
 }
 .combo-panel .dance-paths .dance-branch::before {
@@ -1723,10 +1753,7 @@ body:has(> .job_dps) .job-story-dialog .story-heading {
     gap: 0;
   }
   .combo-panel .dance-paths .dance-pair {
-    margin-block: 14px;
-  }
-  .combo-panel .dance-paths .dance-chances {
-    align-self: center;
+    margin-block: var(--branch-gap);
   }
   .combo-panel .dance-paths {
     padding-block: 0;

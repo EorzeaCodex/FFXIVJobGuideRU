@@ -4,12 +4,21 @@ const roleSkills = {
 	Healer: {prefix: "healer", pvp: ["PVP Role Action 04", "PVP Role Action 05", "PVP Role Action 06"]},
 	MeleeDPS: {prefix: "melee", pvp: ["PVP Role Action 07", "PVP Role Action 08", "PVP Role Action 09"]},
 	PhysicalDPS: {prefix: "prange", icon: "PhysicalRangedDPS", pvp: ["PVP Role Action 10", "PVP Role Action 11", "PVP Role Action 12"]},
+	MagicalDPS: {
+		prefix: "mrange", icon: "MagicalRangedDPS",
+		// В старых ссылках Swiftcast идёт перед Lucid Dreaming независимо от уровня.
+		pve: ["Role Action 23", "Role Action 24", "Role Action 11", "Role Action 10", "Role Action 12"],
+		pvp: ["PVP Role Action 13", "PVP Role Action 14", "PVP Role Action 15"],
+	},
 };
 
 export function groupSkills(db, role) {
-	const {prefix, pvp, icon = role} = roleSkills[role];
+	const {prefix, pve = [], pvp, icon = role} = roleSkills[role];
 	const keys = Object.keys(db);
 	const forRole = key => [db[key].job_class_01, db[key].job_class_02, db[key].job_class_03].includes(icon);
+	const actions = keys.filter(key => /^Role Action \d+$/.test(key) && forRole(key))
+		.sort((a, b) => Number(db[a].level) - Number(db[b].level));
+	const orderedActions = [...pve.filter(key => actions.includes(key)), ...actions.filter(key => !pve.includes(key))];
 	function group(title, anchor, id, attribute, order, {hint = "", fallback = "", heading = title + " умения", tab = title} = {}) {
 		const items = order.filter(key => db[key]).map((key, index) => ({
 			...db[key], key, anchor: id + "_" + String(index + 1).padStart(2, "0"),
@@ -25,7 +34,9 @@ export function groupSkills(db, role) {
 				keys.filter(key => /^Arcana \d+$/.test(key)), {heading: "Арканы"}),
 			group("Фея", "anchor_pet_eos", "pve_pet_action", "db-skill",
 				keys.filter(key => /^Pet Actions \d+$/.test(key)), {heading: "Умения феи"}),
-			group("Питомец", "anchor_pet_instruction", "pve_pet_command", "db-skill",
+			group("Питомец", "anchor_pet", "pve_pet_action", "db-skill",
+				["Pet Action"], {heading: "Умения питомца"}),
+			group(db["Pet Action"] ? "Команды" : "Питомец", "anchor_pet_instruction", "pve_pet_command", "db-skill",
 				keys.filter(key => /^Pet Commands \d+$/.test(key)), {heading: "Команды питомца"}),
 			group("Ninjutsu", "anchor_ninja_onlyaction", "pve_jyutsu_action", "db-skill",
 				keys.filter(key => /^Ninjutsu \d+$/.test(key)), {heading: "Ninjutsu"}),
@@ -33,9 +44,7 @@ export function groupSkills(db, role) {
 				keys.filter(key => /^Jyutsu \d+$/.test(key)), {heading: "Iaijutsu"}),
 			group("Шаги", "anchor_dancer_onlyaction", "pve_jyutsu_action", "db-skill",
 				keys.filter(key => /^Step Actions \d+$/.test(key)), {heading: "Шаги танца"}),
-			group("Ролевые", "anchor_rollcommonaction", prefix + "_action", "db-role-action",
-				keys.filter(key => /^Role Action \d+$/.test(key) && forRole(key))
-					.sort((a, b) => Number(db[a].level) - Number(db[b].level)),
+			group("Ролевые", "anchor_rollcommonaction", prefix + "_action", "db-role-action", orderedActions,
 				{hint: "Эти умения доступны всем профессиям той же роли."}),
 			group("Пассивные", "anchor_onlytrait", "trait_action", "db-skill-passive",
 				keys.filter(key => /^Trait \d+$/.test(key)), {tab: "Пассивы", fallback: "Пассивное"}),
