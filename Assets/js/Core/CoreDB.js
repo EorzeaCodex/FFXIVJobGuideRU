@@ -72,9 +72,19 @@ function renderRows(db) {
 	return registry;
 }
 
-function applyUpdates(registry, flags) {
-	for (const [key, {row}] of registry) {
-		if (flags[key] === true) row.classList.add("skill_update");
+function skillStatus(flags, key) {
+	// В старых отметках Limit Break встречается «PVP Skill LB1» вместо «PVP Skill LB 01».
+	const flag = flags[key] ?? flags[key.replace(/^PVP Skill LB 0*(\d+)$/, "PVP Skill LB$1")];
+	if (flag === "new") return "new";
+	if (flag === true || flag === "updated") return "update";
+}
+
+function applyUpdates(registry, flags, markCard) {
+	for (const [key, {row, skill}] of registry) {
+		const status = skillStatus(flags, key) || (markCard && skill.updated && "update");
+		if (!status) continue;
+		row.classList.add("skill_" + status);
+		markCard?.(row, status);
 	}
 	for (const el of document.querySelectorAll("[db-value]")) {
 		const value = flags[el.getAttribute("db-value")];
@@ -84,20 +94,31 @@ function applyUpdates(registry, flags) {
 
 async function initJobPage(files, job) {
 	const flags = loadUpdateFlags(job);
+	const cards = document.querySelector("[data-skill-cards]");
 	const menu = document.querySelector(".nav_floating_list_wrapper");
 	const config = menu && loadJSON(`${dbUrl(CONFIG.DB.SKILL_MENU)}?v=${CONFIG.VERSION.DB}`).catch((error) => {
 		console.error("Не удалось загрузить меню умений", error);
 		menu.textContent = "Меню умений недоступно. Умения можно посмотреть в таблице.";
 	});
-	const db = await loadDatabase(files, CONFIG.VERSION.DB);
-	const registry = renderRows(db);
-	const combo = document.querySelector("[data-combo]");
-	if (combo && JOB.files.combo && typeof loadCombos === "function") loadCombos(combo, registry);
+	const [db, panel] = await Promise.all([
+		loadDatabase(files, CONFIG.VERSION.DB),
+		cards && import("../Modules/SkillPanel.js"),
+	]);
 
 	for (const el of document.querySelectorAll("[db-value]")) {
 		const value = getDatabaseValue(el.getAttribute("db-value"), db);
 		if (value != null) el.textContent = value;
 	}
+	if (cards) {
+		const registry = panel.initSkillPanel(db);
+		applyUpdates(registry, await flags, panel.markCard);
+		return;
+	}
+
+	const registry = renderRows(db);
+	const combo = document.querySelector("[data-combo]");
+	if (combo && JOB.files.combo && typeof loadCombos === "function") loadCombos(combo, registry);
+
 	// Если выбор сделали до загрузки таблиц, ключ уже есть в адресе страницы.
 	document.addEventListener("jobguide:skill-selected", () => handleUrlScroll(registry));
 	handleUrlScroll(registry);
@@ -110,14 +131,19 @@ async function initJobPage(files, job) {
 	renderJobMenu(menu, tabs, registry);
 	const data = await updates;
 	for (const link of menu.querySelectorAll("[db-skill-menu]")) {
-		if (data[link.getAttribute("db-skill-menu")] === true) link.classList.add("menu_update");
+		const status = skillStatus(data, link.getAttribute("db-skill-menu"));
+		if (status) link.classList.add("menu_" + status);
 	}
 }
 
 document.addEventListener("DOMContentLoaded", () => {
 	if (!JOB) return;
 	const {skills, roleActions} = JOB.files;
-	initJobPage(roleActions ? [skills, roleActions] : [skills], JOB.code);
+	initJobPage(roleActions ? [skills, roleActions] : [skills], JOB.code).catch(error => {
+		console.error("Не удалось открыть умения", error);
+		const status = document.querySelector(".skill-panel .status");
+		if (status) status.textContent = "Не удалось загрузить умения. Обновите страницу.";
+	});
 });
 
 function renderCost(cost) {
@@ -235,19 +261,21 @@ function getDatabaseValue(key, db) {
 	return key.split(".").reduce((value, part) => value?.[part], db);
 }
 
-function handleUrlScroll(registry) {
+function getSkillKeyFromUrl() {
 	const encoded = new URLSearchParams(window.location.search).get("skill");
 	if (!encoded) return;
 
-	let key;
 	try {
 		const bytes = Uint8Array.from(atob(encoded.replaceAll(" ", "+")), (char) => char.charCodeAt(0));
-		key = new TextDecoder().decode(bytes);
+		return new TextDecoder().decode(bytes);
 	} catch (error) {
 		console.warn("Ошибка декодирования skill", error);
-		return;
 	}
+}
 
+function handleUrlScroll(registry) {
+	const key = getSkillKeyFromUrl();
+	if (!key) return;
 	const entry = registry.get(key);
 	if (!entry) {
 		console.warn("Умение не найдено на странице:", key);

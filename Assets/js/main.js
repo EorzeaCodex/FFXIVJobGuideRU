@@ -1,5 +1,5 @@
 import "./config.js";
-import "./Modules/PageTools.js";
+import "./Modules/PageTools.js?v=skills";
 import {activateTab, initNavigation, initGSMenu} from "./Modules/Navigation.js";
 import {initMenuSearch} from "./Modules/Search.js";
 import {initPreloader} from "./Modules/Preloader.js";
@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 	initPreloader();
 	initGlobal();
+	initJobStory();
 	initNavigation();
 	initMenuSearch();
 	initWARNING();
@@ -22,12 +23,60 @@ document.addEventListener("DOMContentLoaded", () => {
 	if (CONFIG.FEATURES.SNOWFALL) Snowfall();
 });
 
+function initJobStory() {
+	const story = document.querySelector(".job-intro .job-story");
+	if (!story) return;
+
+	const text = document.createElement("div");
+	text.className = "job-story-text";
+	text.append(...story.childNodes);
+	const toggle = document.createElement("button");
+	toggle.type = "button";
+	toggle.className = "job-story-toggle";
+	toggle.setAttribute("aria-haspopup", "dialog");
+	toggle.textContent = "Читать полностью";
+	story.append(text, toggle);
+
+	function updateToggle() {
+		toggle.hidden = text.scrollHeight <= text.clientHeight;
+	}
+	updateToggle();
+	new ResizeObserver(updateToggle).observe(text);
+
+	toggle.addEventListener("click", () => {
+		const dialog = document.createElement("dialog");
+		dialog.className = "job-story-dialog";
+		dialog.setAttribute("aria-labelledby", "job-story-title");
+		dialog.innerHTML = `
+			<div class="story-heading">
+				<h2 id="job-story-title"></h2>
+				<button type="button" aria-label="Закрыть">×</button>
+			</div>
+			<div class="story-body" tabindex="0"></div>`;
+		dialog.querySelector("h2").textContent = document.querySelector(".job-heading img").alt;
+		dialog.querySelector(".story-body").append(...text.cloneNode(true).childNodes);
+		dialog.querySelector("button").onclick = () => dialog.close();
+		dialog.addEventListener("click", event => {
+			if (event.target === dialog) dialog.close();
+		});
+		dialog.addEventListener("close", () => dialog.remove());
+		document.body.append(dialog);
+		dialog.showModal();
+	});
+}
+
 function initGlobal() {
 	fetch(`${dbUrl(CONFIG.DB.CHANGELOG)}?v=${Date.now()}`)
 		.then((response) => response.json())
 		.then((data) => {
 			const latestPatch = data.at(-1);
 			const linkUpdate = document.querySelector(".link_update");
+			const patchLink = document.querySelector(".skill-controls .patch");
+			if (patchLink && latestPatch) {
+				patchLink.href = latestPatch.patch_link;
+				patchLink.textContent = "Патч " + latestPatch.patch_version + " · " + latestPatch.patch_date + " ↗";
+				patchLink.hidden = false;
+			}
 			const patchInfo = document.getElementById("patch_info");
 
 			if (linkUpdate) linkUpdate.insertAdjacentHTML("afterbegin", `Обновление: ${latestPatch.patch_date} | Патч: ${latestPatch.patch_version} `);

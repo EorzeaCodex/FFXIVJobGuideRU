@@ -21,7 +21,7 @@ function takeButton(selector, title) {
 }
 
 const top = takeButton(".nome_app_top", "Наверх");
-const search = takeButton("#floatingSearchBtn", "Поиск по умениям");
+const search = takeButton("div#floatingSearchBtn", "Поиск по умениям");
 if (top) {
 	top.className = "page-tools-top";
 	top.inert = true;

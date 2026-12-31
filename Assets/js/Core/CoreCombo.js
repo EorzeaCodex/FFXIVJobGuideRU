@@ -1,21 +1,23 @@
-async function loadCombos(container, registry) {
+async function loadCombos(container, registry, skillLink) {
 	try {
 		const data = await loadJSON(`${JOB.files.combo}?v=${CONFIG.VERSION.DB}&format=2`);
 		const content = document.createDocumentFragment();
-		content.append(comboElement("h2", "job_title", data.title), comboElement("p", "job_combo_text", data.description));
+		content.append(comboElement("h2", skillLink ? "" : "job_title", data.title), comboElement("p", "job_combo_text", data.description));
 
 		if (data.forms) {
 			content.append(comboElement("h3", "job_hud_title", data.subtitle), renderForms(data, registry));
 			if (data.note) content.append(comboElement("p", "job_notes", data.note));
 		} else {
 			const diagram = comboElement("div", "job_combo");
-			const title = comboElement("div", "job_combo_title clearfix");
+			const title = comboElement("div", skillLink ? "job_combo_title" : "job_combo_title clearfix");
 			title.append(
-				comboElement("h3", "job_combo_title_sequence", data.sequenceLabel),
+				comboElement("h3", skillLink ? "" : "job_combo_title_sequence", data.sequenceLabel),
 				comboElement("h3", "job_combo_title_effect", data.effectLabel)
 			);
-			const detail = comboElement("div", "job_combo_detail");
-			for (const combo of data.combos) detail.append(renderCombo(combo, registry));
+			const detail = skillLink ? renderComboCards(data.combos, registry, skillLink) : comboElement("div", "job_combo_detail");
+			if (!skillLink) {
+				for (const combo of data.combos) detail.append(renderCombo(combo, registry));
+			}
 			diagram.append(title, detail);
 			if (data.note) diagram.append(comboElement("p", "job_notes", data.note));
 			content.append(diagram);
@@ -185,4 +187,39 @@ function renderForms({forms, arrow}, registry) {
 		root.append(panel);
 	});
 	return root;
+}
+
+function renderComboCards(combos, registry, skillLink) {
+	const detail = comboElement("div", "job_combo_detail");
+	function stepLink(step) {
+		const entry = registry.get(step.skill);
+		if (!entry) return comboElement("span", "combo-step", step.skill);
+		const label = comboElement("p", "", entry.skill.name);
+		const previous = registry.get(step.previous);
+		if (previous) label.append(comboElement("small", "", "(" + previous.skill.name + ")"));
+		return skillLink(entry.skill, "combo-step", label);
+	}
+
+	let previous = [];
+	for (const combo of combos) {
+		const row = comboElement("div", "job_combo_root");
+		const sequence = comboElement("ol", "combo-steps");
+		// В JSON у WAR пустые ячейки продолжают предыдущую ветку.
+		// У GNB нижний ряд — дополнительный удар после каждого основного.
+		const continuation = combo.layout === "root_gunbreaker";
+		const steps = continuation ? combo.rows[0].steps : combo.steps;
+		previous = steps.map((step, index) => step ?? previous[index]);
+		previous.forEach((step, index) => {
+			const item = comboElement("li");
+			if (step) item.append(stepLink(step));
+			if (continuation) {
+				const followUp = combo.rows.at(-1).steps[index];
+				if (followUp) item.append(stepLink(followUp));
+			}
+			sequence.append(item);
+		});
+		row.append(sequence, comboEffect(combo.effect));
+		detail.append(row);
+	}
+	return detail;
 }

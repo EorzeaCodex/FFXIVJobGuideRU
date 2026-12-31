@@ -3,9 +3,13 @@ document.addEventListener("DOMContentLoaded", () => {
 	for (const container of document.querySelectorAll("[data-hud]")) loadHUD(container);
 });
 
-async function loadHUD(container) {
+async function loadHUD(container, groups, skillLink) {
 	try {
 		const data = await loadJSON(`${JOB.files.hud}?v=${CONFIG.VERSION.DB}`);
+		if (skillLink) {
+			container.replaceChildren(renderGaugeCards(data, groups, skillLink));
+			return;
+		}
 		const content = document.createDocumentFragment();
 		content.append(hudElement("h2", "job_title", data.title));
 
@@ -87,4 +91,76 @@ function renderHUDBlock(block) {
 		default:
 			throw new Error(`Неизвестный тип блока шкалы: ${block.type}`);
 	}
+}
+
+// В галереях пустые ячейки задавали ширину старой таблицы. Для карточек
+// важны только сами изображения и соседние с ними описания.
+function gaugeRows(blocks) {
+	const rows = [];
+	function add(row) {
+		const last = rows.at(-1);
+		if (row.content && !row.images && last?.images?.length === 1 && !last.content) {
+			last.content = row.content;
+		} else if (row.images?.length === 1 && !row.content && last?.content && !last.images) {
+			last.images = row.images;
+		} else {
+			rows.push(row);
+		}
+	}
+
+	for (const block of blocks) {
+		if (block.type !== "gallery") {
+			add({images: block.src ? [block] : null, content: block.content});
+			continue;
+		}
+		for (const cells of block.rows) {
+			const images = cells.filter(cell => cell?.src);
+			for (const cell of cells) {
+				if (cell?.title) add({title: cell.title});
+				if (cell?.text) add({content: cell.text});
+			}
+			if (images.length) add({images});
+		}
+	}
+	return rows;
+}
+
+function renderGaugeCards(data, groups, skillLink) {
+	const skills = new Map(groups.flatMap(group => group.items.map(skill => [skill.name, skill])));
+	function text(content) {
+		const paragraph = renderHUDText(content.trim(), "gauge-text");
+		for (const name of paragraph.querySelectorAll(".txt_red")) {
+			const label = name.textContent;
+			const skill = skills.get(label.replace(/\.$/, ""));
+			if (skill) name.replaceWith(skillLink(skill, "combo-link"), label.slice(skill.name.length));
+			else name.replaceWith(hudElement("strong", "", label));
+		}
+		return paragraph;
+	}
+	function figure(block) {
+		const node = hudElement("figure");
+		node.append(hudImage(block));
+		if (block.caption) node.append(hudElement("figcaption", "", block.caption));
+		return node;
+	}
+
+	const content = document.createDocumentFragment();
+	content.append(hudElement("h2", "", data.title));
+	for (const section of data.sections) {
+		const panel = hudElement("section", "gauge");
+		panel.append(hudElement("h3", "", section.simple ? "Упрощённый режим" : section.title));
+		for (const row of gaugeRows(section.blocks)) {
+			if (row.title) panel.append(hudElement("h4", "", row.title));
+			if (row.images) {
+				const line = hudElement("div", row.content ? "gauge-row" : "gauge-images");
+				line.append(...row.images.map(figure));
+				if (row.content) line.append(text(row.content));
+				panel.append(line);
+			} else if (row.content) {
+				panel.append(text(row.content));
+			}
+		}
+		content.append(panel);
+	}
+	return content;
 }

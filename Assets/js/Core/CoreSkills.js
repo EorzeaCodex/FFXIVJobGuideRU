@@ -1,0 +1,176 @@
+// Ролевые PvP-умения в RoleActions.json не содержат поля с ролью.
+const roleSkills = {
+	Tank: {prefix: "tank", pvp: ["PVP Role Action 01", "PVP Role Action 02", "PVP Role Action 03"]},
+};
+
+export function groupSkills(db, role) {
+	const {prefix, pvp} = roleSkills[role];
+	const keys = Object.keys(db);
+	const forRole = key => [db[key].job_class_01, db[key].job_class_02, db[key].job_class_03].includes(role);
+	function group(title, anchor, id, attribute, order, hint = "", fallback = "") {
+		const items = order.filter(key => db[key]).map((key, index) => ({
+			...db[key], key, anchor: id + "_" + String(index + 1).padStart(2, "0"),
+		}));
+		return {title, anchor, attribute, items, hint, fallback};
+	}
+	return {
+		pve: [
+			group("Активные", "anchor_onlyaction", "pve_action", "db-skill",
+				keys.filter(key => /^PVE Skill \d+$/.test(key)),
+				"Описания учитывают умения и бонусы, полученные к 100 уровню."),
+			group("Ролевые", "anchor_rollcommonaction", prefix + "_action", "db-role-action",
+				keys.filter(key => /^Role Action \d+$/.test(key) && forRole(key)),
+				"Эти умения доступны всем профессиям той же роли."),
+			group("Пассивные", "anchor_onlytrait", "trait_action", "db-skill-passive",
+				keys.filter(key => /^Trait \d+$/.test(key)), "", "Пассивное"),
+			group("Ролевые пассивные", "anchor_rollcommontrait", prefix + "_trait", "db-role-traits",
+				keys.filter(key => key.startsWith("RT " + role + " ")), "", "Пассивное"),
+		],
+		pvp: [
+			group("Активные", "anchor_pvp_onlyaction", "pvp_action", "db-skill-pvp",
+				keys.filter(key => /^PVP Skill \d+$/.test(key))),
+			group("Limit Break", "anchor_pvp_limitbreak", "pvplimitbreakaction", "db-skill-pvp",
+				keys.filter(key => /^PVP Skill LB \d+$/.test(key)),
+				"Limit Break доступен при полной шкале. Она заполняется в бою и при выполнении задач арены.", "Limit Break"),
+			group("Общие", "anchor_pvp_commononlyaction", "pvpcommmononlyaction", "db-pvp-actions",
+				keys.filter(key => /^PVP Actions \d+$/.test(key)), "Эти умения доступны всем профессиям в PvP."),
+			group("Ролевые", "anchor_pvp_roleaction", "pvproleaction", "db-role-action", pvp,
+				"Для Frontline и Rival Wings можно выбрать одно ролевое умение."),
+		],
+	};
+}
+
+// В сетке одна строка равна 1px. Высота карточки определяется только её содержимым.
+export const sizes = new ResizeObserver(entries => {
+	// Изменение сетки влияет на высоту страницы, за которой следит PageTools.
+	requestAnimationFrame(() => {
+		for (const {target, borderBoxSize} of entries) {
+			if (target.isConnected) setHeight(target, borderBoxSize[0].blockSize);
+		}
+	});
+});
+
+function setHeight(target, size) {
+	const height = Math.ceil(size);
+	if (height && target.style.getPropertyValue("--rows") !== String(height)) {
+		target.style.setProperty("--rows", height);
+	}
+}
+
+export function measureGrid(grid) {
+	if (grid.dataset.view !== "grid" || getComputedStyle(grid).gridAutoRows !== "1px") return;
+	const rows = Array.from(grid.children, item => [item, item.getBoundingClientRect().height]);
+	for (const [item, height] of rows) setHeight(item, height);
+}
+
+export function element(tag, className, text) {
+	const node = document.createElement(tag);
+	if (className) node.className = className;
+	if (text) node.textContent = text;
+	return node;
+}
+
+function image(src, title = "") {
+	const img = element("img");
+	img.alt = img.title = title;
+	img.src = src;
+	img.loading = "lazy";
+	return img;
+}
+
+export function skillIcon(skill) {
+	const badge = element("span", "badge");
+	badge.setAttribute("aria-hidden", "true");
+	const icon = image(getIconUrl(skill.skill_icon));
+	icon.addEventListener("error", () => {
+		badge.textContent = skill.name.split(/\s+/).map(word => word[0]).join("").slice(0, 2);
+	});
+	badge.append(icon);
+	return badge;
+}
+
+function identity(skill, fallback, number) {
+	const head = element("div", "identity");
+	const title = element("div");
+	const name = element("h3", "", skill.name);
+	name.append(element("span", "ordinal", "#" + number));
+	title.append(name);
+	const meta = element("div", "meta");
+	if (skill.job_icon) meta.append(image(`/Assets/images/DoWDoM/Job/${skill.job_icon}.png`, skill.job_icon));
+	for (const role of [skill.job_class_01, skill.job_class_02, skill.job_class_03]) {
+		if (role) meta.append(image(`/Assets/images/main/${role}.png`, role));
+	}
+	if (skill.level) meta.append(element("span", "level", `Ур. ${skill.level}`));
+	const classification = skill.classification?.replace(/<$/, "");
+	const type = ({Spell: "Заклинание", Weaponskill: "Боевой навык"})[classification] || classification || fallback;
+	if (type) {
+		const tag = element("span", "type", type);
+		tag.dataset.type = type;
+		meta.append(tag);
+	}
+	if (skill.eorzeadb) {
+		const quest = element("a", "quest eorzeadb_link", "Задание ↗");
+		quest.href = skill.eorzeadb;
+		quest.title = "Задание на получение умения";
+		meta.append(quest);
+	}
+	if (meta.childElementCount) title.append(meta);
+	head.append(skillIcon(skill), title);
+	return head;
+}
+
+function parameters(skill) {
+	const stats = element("dl");
+	function add(label, value, icon, className) {
+		if (!value || /^[-–—]$/.test(value)) return;
+		const item = element("div", className);
+		const dd = element("dd");
+		if (icon) dd.append(image(icon));
+		dd.append(value);
+		item.append(element("dt", "", label), dd);
+		stats.append(item);
+	}
+	add("Применение", skill.cast);
+	add("Перезарядка", skill.recast);
+	add("Стоимость", skill.cost, null, "cost");
+	add("Дальность", skill.range, "/Assets/images/main/Range.png");
+	const showShape = skill.radius_img && !(skill.radius_img === "R1" && skill.radius === "0y");
+	add("Радиус", skill.radius, showShape && `/Assets/images/DoWDoM/Radius/${skill.radius_img}.png`);
+	return stats;
+}
+
+function description(content, links, skillLink) {
+	const body = element("div", "description");
+	for (const line of content.split(/<br\s*\/?>/i)) {
+		if (!line.trim()) continue;
+		const paragraph = element("p", line.trimStart().startsWith("※") ? "note" : "");
+		const label = line.match(/^([^:]{1,42}:)\s*/)?.[0] || "";
+		if (label) paragraph.append(element("span", "label", label));
+		const value = line.slice(label.length);
+		const previous = /^Комбо[- ](?:действие|умение):$/i.test(label.trim()) && links.find(skill => skill.name === value.trim());
+		if (previous) {
+			paragraph.append(skillLink(previous, "combo-link"));
+		} else {
+			for (const part of value.split(/(\d+(?:[.,]\d+)*%?)/)) {
+				paragraph.append(/^\d/.test(part) ? element("strong", "", part) : part);
+			}
+		}
+		body.append(paragraph);
+	}
+	return body;
+}
+
+export function card(skill, group, index, skillLink) {
+	const number = String(index + 1).padStart(2, "0");
+	const article = element("article");
+	article.id = skill.anchor;
+	article.setAttribute(group.attribute, skill.key);
+	article.tabIndex = -1;
+	article.setAttribute("aria-label", `№ ${number} ${skill.name}`);
+	const summary = element("div", "summary");
+	summary.append(identity(skill, group.fallback, number));
+	const stats = parameters(skill);
+	if (stats.childElementCount) summary.append(stats);
+	article.append(summary, description(skill.content ?? "", group.items, skillLink));
+	return article;
+}
