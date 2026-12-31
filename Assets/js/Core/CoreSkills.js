@@ -2,6 +2,7 @@
 const roleSkills = {
 	Tank: {prefix: "tank", pvp: ["PVP Role Action 01", "PVP Role Action 02", "PVP Role Action 03"]},
 	Healer: {prefix: "healer", pvp: ["PVP Role Action 04", "PVP Role Action 05", "PVP Role Action 06"]},
+	MeleeDPS: {prefix: "melee", pvp: ["PVP Role Action 07", "PVP Role Action 08", "PVP Role Action 09"]},
 };
 
 export function groupSkills(db, role) {
@@ -25,8 +26,13 @@ export function groupSkills(db, role) {
 				keys.filter(key => /^Pet Actions \d+$/.test(key)), {heading: "Умения феи"}),
 			group("Питомец", "anchor_pet_instruction", "pve_pet_command", "db-skill",
 				keys.filter(key => /^Pet Commands \d+$/.test(key)), {heading: "Команды питомца"}),
+			group("Ninjutsu", "anchor_ninja_onlyaction", "pve_jyutsu_action", "db-skill",
+				keys.filter(key => /^Ninjutsu \d+$/.test(key)), {heading: "Ninjutsu"}),
+			group("Iaijutsu", "anchor_samurai_onlyaction", "pve_jyutsu_action", "db-skill",
+				keys.filter(key => /^Jyutsu \d+$/.test(key)), {heading: "Iaijutsu"}),
 			group("Ролевые", "anchor_rollcommonaction", prefix + "_action", "db-role-action",
-				keys.filter(key => /^Role Action \d+$/.test(key) && forRole(key)),
+				keys.filter(key => /^Role Action \d+$/.test(key) && forRole(key))
+					.sort((a, b) => Number(db[a].level) - Number(db[b].level)),
 				{hint: "Эти умения доступны всем профессиям той же роли."}),
 			group("Пассивные", "anchor_onlytrait", "trait_action", "db-skill-passive",
 				keys.filter(key => /^Trait \d+$/.test(key)), {tab: "Пассивы", fallback: "Пассивное"}),

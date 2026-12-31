@@ -68,6 +68,35 @@ body:has(> .job_healer) {
 	}
 }
 
+body:has(> .job_dps) {
+	:is(.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel) {
+		--accent: #983b43;
+		--tint: #f7e3e3;
+		--ink: #39232b;
+		--text: #503c41;
+		--muted: #715961;
+		--stroke: #e5d4d7;
+		--summary: #fdf8f8;
+	}
+	:root[data-theme="dark"] & {
+		:is(.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel) {
+			--accent: #ffa9a2;
+			--tint: #522b35;
+			--ink: #fff4f3;
+			--text: #ecdde1;
+			--muted: #c9adb5;
+			--stroke: #523a45;
+			--surface: #251e26;
+			--summary: #30242d;
+		}
+	}
+	.job-story-dialog {
+		background: #2c1b22;
+		border-color: #69444e;
+		.story-heading { background: #40232d; border-color: #523a45; }
+	}
+}
+
 .mode-strip {
 	top: $menu-height;
 	@media (max-width: 720px) {
@@ -100,6 +129,13 @@ body:has(> .job_healer) {
 
 .skill-sections {
 	:is(.skill-section, article, a) { scroll-margin-top: var(--controls-height, 0px); }
+}
+
+@mixin combo-arrow {
+	height: 14px;
+	background: linear-gradient(90deg, transparent, var(--gold) 75%);
+	clip-path: polygon(0 40%, 68% 40%, 68% 0, 100% 50%, 68% 100%, 68% 60%, 0 60%);
+	pointer-events: none;
 }
 
 .combo-panel {
@@ -182,16 +218,13 @@ body:has(> .job_healer) {
 		}
 		// Стрелки остаются на оси иконок независимо от длины подписи.
 		li + li::before {
+			@include combo-arrow;
 			content: "";
 			position: absolute;
 			top: calc(var(--icon-size) * .46);
 			left: 0;
 			transform: translate(-50%, -50%);
 			width: min(60px, 100% - var(--icon-size) - 12px);
-			height: 14px;
-			background: linear-gradient(90deg, transparent, var(--gold) 75%);
-			clip-path: polygon(0 40%, 68% 40%, 68% 0, 100% 50%, 68% 100%, 68% 60%, 0 60%);
-			pointer-events: none;
 		}
 	}
 	.combo-step {
@@ -203,6 +236,7 @@ body:has(> .job_healer) {
 		font-weight: 650;
 		color: var(--ink);
 		p {
+			overflow-wrap: anywhere;
 			line-height: 1.45;
 			text-wrap: balance;
 			small { font-size: .88em; font-weight: 400; color: var(--muted); }
@@ -220,6 +254,161 @@ body:has(> .job_healer) {
 				.badge { transform: translateY(-3px); }
 			}
 		}
+	}
+	// У каждого ряда схемы и его описания одна и та же высота.
+	.combo-effects {
+		display: grid;
+		@media (min-width: cards.$stack) { grid-auto-rows: 1fr; }
+		.job_combo_root_effect + .job_combo_root_effect { border-top: 1px solid var(--stroke); }
+	}
+	.job_combo:has(.combo-dragoon) {
+		@media (min-width: cards.$stack) { --columns: 66% minmax(0, 1fr); }
+	}
+	.combo-graph {
+		--icon-size: clamp(42px, 12vw, 56px);
+		--axis: 40px;
+		position: relative;
+		overflow: clip;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-auto-rows: minmax(112px, 1fr);
+		background: var(--summary);
+		.combo-step {
+			position: relative;
+			align-self: start;
+			min-width: 0;
+			padding-top: calc(var(--axis) - var(--icon-size) * .46);
+			text-align: center;
+			font-size: 13px;
+			line-height: 1.3;
+			@media (max-width: cards.$phone) { font-size: 12px; }
+		}
+		&:not(.combo-dragoon) .combo-step:not(:nth-child(3n+1))::before,
+		&.combo-dragoon .combo-step:not(:nth-child(5n+1))::before {
+			content: "";
+		}
+		.combo-step::before {
+			position: absolute;
+			top: calc(var(--axis) - 5px);
+			left: calc(50% - var(--icon-size) * .5 - 10px);
+			border-block: 5px solid transparent;
+			border-left: 8px solid var(--gold);
+		}
+		svg {
+			position: absolute;
+			top: var(--axis);
+			left: var(--offset);
+			width: calc(var(--column) - var(--icon-size) - 13px);
+			margin-left: calc(var(--icon-size) * .5 + 4px);
+			height: 100%;
+			overflow: visible;
+			fill: none;
+			stroke: var(--gold);
+			stroke-width: 1.8;
+			pointer-events: none;
+		}
+	}
+	.combo-dragoon {
+		--icon-size: 48px;
+		--axis: 60px;
+		align-self: center;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		grid-auto-rows: minmax(174px, 1fr);
+		.combo-step {
+			font-size: 12px;
+			@media (width > cards.$phone) {
+				&:first-child { top: 25%; }
+				&:nth-child(6) { top: -25%; }
+				&:nth-child(5) { top: 50%; }
+			}
+		}
+		// На телефоне обе ветки читаются сверху вниз и сходятся в последнем ряду.
+		@media (max-width: cards.$phone) {
+			--axis: 35px;
+			container-type: inline-size;
+			grid-auto-flow: column;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: repeat(5, 136px);
+			.combo-step:nth-child(5) { grid-area: 5 / 1 / 6 / -1; }
+			.combo-step::before {
+				top: 0;
+				left: calc(50% - 4px);
+				transform: rotate(90deg);
+			}
+			svg {
+				top: calc(var(--offset) + 10% - 25px);
+				left: 25%;
+				margin: 0;
+				width: 27px;
+				height: 100cqw;
+				transform-origin: top left;
+				transform: matrix(0, 1, 1, 0, 0, 0);
+			}
+		}
+	}
+	.job_combo_root:has(.combo-dragoon) {
+		background: var(--summary);
+		.combo-effects { background: var(--surface); }
+	}
+	.forms-title { color: var(--accent); margin-bottom: 10px; font-size: 17px; }
+	.combo-forms {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		.form-arrow {
+			@include combo-arrow;
+			width: 32px;
+			place-self: center;
+		}
+		@media (min-width: cards.$stack) {
+			grid-template-columns: repeat(2, minmax(0, 1fr) 40px) minmax(0, 1fr);
+			.form-arrow { grid-row: span 3; }
+		}
+		@media (width < cards.$stack) {
+			.form-arrow { margin: 14px 0; transform: rotate(90deg); }
+		}
+	}
+	.combo-form {
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-row: span 3;
+		row-gap: 0;
+		border-radius: 12px;
+		background: var(--surface);
+		border: 1px solid var(--stroke);
+		h4 {
+			padding: 7px 10px;
+			text-align: center;
+			background: var(--tint);
+			color: var(--accent);
+			border-radius: 11px 11px 0 0;
+		}
+		@media (cards.$stack <= width < 1000px) { --icon-size: 60px; }
+	}
+	.form-skills {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-auto-rows: 1fr;
+		padding: 4px 8px;
+		font-size: 13px;
+		background: var(--summary);
+		.combo-step {
+			flex-direction: row;
+			padding: 4px 0;
+			gap: 4px;
+			text-align: left;
+			p { text-wrap: wrap; line-height: 1.35; }
+		}
+	}
+	.form-effect {
+		border-top: 1px solid var(--stroke);
+		font-size: 13px;
+		strong {
+			display: block;
+			color: var(--accent);
+			background: color-mix(in srgb, var(--tint) 62%, var(--surface));
+			padding: 6px 12px;
+		}
+		p { padding: 10px 12px 14px; line-height: 1.45; }
 	}
 	@media (width < cards.$stack) {
 		--columns: minmax(0, 1fr);
@@ -375,6 +564,7 @@ body:has(> .job_healer) {
 }
 
 .combo-step small { display: block; }
+.combo-step .combo-caption { display: inline; white-space: nowrap; }
 
 // Продолжение GNB привязано к своему удару, а не к следующему в ряду.
 .combo-steps:has(.combo-step + .combo-step) {

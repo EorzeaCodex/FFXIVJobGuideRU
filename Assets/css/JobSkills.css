@@ -46,6 +46,42 @@
   --image-width: 322.5806451613%;
 }
 
+#MNK .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_mnk.jpg");
+  --title-width: 38%;
+  --image-width: 263.1578947368%;
+}
+
+#DRG .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_drg.jpg");
+  --title-width: 57%;
+  --image-width: 175.4385964912%;
+}
+
+#NIN .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_nin.jpg");
+  --title-width: 36%;
+  --image-width: 277.7777777778%;
+}
+
+#SAM .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_sam.jpg");
+  --title-width: 55%;
+  --image-width: 181.8181818182%;
+}
+
+#RPR .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_rpr.jpg");
+  --title-width: 47%;
+  --image-width: 212.7659574468%;
+}
+
+#VPR .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_vpr.jpg");
+  --title-width: 36%;
+  --image-width: 277.7777777778%;
+}
+
 .hero {
   --gilt: #f0d39a;
   --hero-base: #101c34;
@@ -87,6 +123,24 @@
 }
 .job_healer .hero .job-quests a:not(:first-child) {
   background: rgba(27, 64, 51, 0.9019607843);
+}
+
+.job_dps .hero {
+  --hero-base: #2b141b;
+  --hero-shade: #381821ef;
+  --hero-mobile: #381821e0;
+  --hero-fade: #411e29d6;
+}
+.job_dps .hero .job-role {
+  color: #ffc4bb;
+  white-space: nowrap;
+}
+.job_dps .hero .job-story {
+  background: rgba(33, 15, 22, 0.6509803922);
+  color: #fff1ee;
+}
+.job_dps .hero .job-quests a:not(:first-child) {
+  background: rgba(72, 35, 44, 0.9019607843);
 }
 
 .job-intro {
@@ -318,13 +372,13 @@ html:has(.job-story-dialog[open]) {
     width: 100%;
     grid-template-columns: min(var(--title-width), 100% - 72px) 1fr;
   }
-  .job_healer .hero::before {
+  .job_healer .hero::before, .job_dps .hero::before {
     background-position: center, center, 55% top;
   }
-  .job_healer .job-heading {
+  .job_healer .job-heading, .job_dps .job-heading {
     grid-template-columns: min(var(--title-width), 100% - 82px) 1fr;
   }
-  .job_healer .job-info {
+  .job_healer .job-info, .job_dps .job-info {
     text-shadow: 0 1px 3px #071d16, 0 0 6px #071d16;
   }
   .job-heading {
@@ -516,6 +570,10 @@ html {
 :root[data-theme=dark] .job_healer .mode-strip, :root[data-theme=dark] .job_healer .section-title, :root[data-theme=dark] .job_healer .skill-controls {
   background: #0e211b;
   color: #d8ede2;
+}
+:root[data-theme=dark] .job_dps .mode-strip, :root[data-theme=dark] .job_dps .section-title, :root[data-theme=dark] .job_dps .skill-controls {
+  background: #29151d;
+  color: #f4dfdf;
 }
 .mode-strip :focus-visible, .section-title :focus-visible, .skill-controls :focus-visible {
   outline-color: var(--mode-accent);
@@ -1213,6 +1271,34 @@ body:has(> .job_healer) .job-story-dialog .story-heading {
   border-color: #344d44;
 }
 
+body:has(> .job_dps) :is(.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel) {
+  --accent: #983b43;
+  --tint: #f7e3e3;
+  --ink: #39232b;
+  --text: #503c41;
+  --muted: #715961;
+  --stroke: #e5d4d7;
+  --summary: #fdf8f8;
+}
+:root[data-theme=dark] body:has(> .job_dps) :is(.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel) {
+  --accent: #ffa9a2;
+  --tint: #522b35;
+  --ink: #fff4f3;
+  --text: #ecdde1;
+  --muted: #c9adb5;
+  --stroke: #523a45;
+  --surface: #251e26;
+  --summary: #30242d;
+}
+body:has(> .job_dps) .job-story-dialog {
+  background: #2c1b22;
+  border-color: #69444e;
+}
+body:has(> .job_dps) .job-story-dialog .story-heading {
+  background: #40232d;
+  border-color: #523a45;
+}
+
 .mode-strip {
   top: 48px;
 }
@@ -1363,16 +1449,16 @@ body:has(> .job_healer) .job-story-dialog .story-heading {
   min-width: 0;
 }
 .combo-panel .combo-steps li + li::before {
+  height: 14px;
+  background: linear-gradient(90deg, transparent, var(--gold) 75%);
+  clip-path: polygon(0 40%, 68% 40%, 68% 0, 100% 50%, 68% 100%, 68% 60%, 0 60%);
+  pointer-events: none;
   content: "";
   position: absolute;
   top: calc(var(--icon-size) * 0.46);
   left: 0;
   transform: translate(-50%, -50%);
   width: min(60px, 100% - var(--icon-size) - 12px);
-  height: 14px;
-  background: linear-gradient(90deg, transparent, var(--gold) 75%);
-  clip-path: polygon(0 40%, 68% 40%, 68% 0, 100% 50%, 68% 100%, 68% 60%, 0 60%);
-  pointer-events: none;
 }
 .combo-panel .combo-step {
   display: flex;
@@ -1384,6 +1470,7 @@ body:has(> .job_healer) .job-story-dialog .story-heading {
   color: var(--ink);
 }
 .combo-panel .combo-step p {
+  overflow-wrap: anywhere;
   line-height: 1.45;
   text-wrap: balance;
 }
@@ -1408,6 +1495,206 @@ body:has(> .job_healer) .job-story-dialog .story-heading {
   .combo-panel .combo-step:is(:hover, :focus-visible) .badge {
     transform: translateY(-3px);
   }
+}
+.combo-panel .combo-effects {
+  display: grid;
+}
+@media (min-width: 820px) {
+  .combo-panel .combo-effects {
+    grid-auto-rows: 1fr;
+  }
+}
+.combo-panel .combo-effects .job_combo_root_effect + .job_combo_root_effect {
+  border-top: 1px solid var(--stroke);
+}
+@media (min-width: 820px) {
+  .combo-panel .job_combo:has(.combo-dragoon) {
+    --columns: 66% minmax(0, 1fr);
+  }
+}
+.combo-panel .combo-graph {
+  --icon-size: clamp(42px, 12vw, 56px);
+  --axis: 40px;
+  position: relative;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(112px, 1fr);
+  background: var(--summary);
+}
+.combo-panel .combo-graph .combo-step {
+  position: relative;
+  align-self: start;
+  min-width: 0;
+  padding-top: calc(var(--axis) - var(--icon-size) * 0.46);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+}
+@media (max-width: 540px) {
+  .combo-panel .combo-graph .combo-step {
+    font-size: 12px;
+  }
+}
+.combo-panel .combo-graph:not(.combo-dragoon) .combo-step:not(:nth-child(3n+1))::before, .combo-panel .combo-graph.combo-dragoon .combo-step:not(:nth-child(5n+1))::before {
+  content: "";
+}
+.combo-panel .combo-graph .combo-step::before {
+  position: absolute;
+  top: calc(var(--axis) - 5px);
+  left: calc(50% - var(--icon-size) * 0.5 - 10px);
+  border-block: 5px solid transparent;
+  border-left: 8px solid var(--gold);
+}
+.combo-panel .combo-graph svg {
+  position: absolute;
+  top: var(--axis);
+  left: var(--offset);
+  width: calc(var(--column) - var(--icon-size) - 13px);
+  margin-left: calc(var(--icon-size) * 0.5 + 4px);
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+.combo-panel .combo-dragoon {
+  --icon-size: 48px;
+  --axis: 60px;
+  align-self: center;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(174px, 1fr);
+}
+.combo-panel .combo-dragoon .combo-step {
+  font-size: 12px;
+}
+@media (width > 540px) {
+  .combo-panel .combo-dragoon .combo-step:first-child {
+    top: 25%;
+  }
+  .combo-panel .combo-dragoon .combo-step:nth-child(6) {
+    top: -25%;
+  }
+  .combo-panel .combo-dragoon .combo-step:nth-child(5) {
+    top: 50%;
+  }
+}
+@media (max-width: 540px) {
+  .combo-panel .combo-dragoon {
+    --axis: 35px;
+    container-type: inline-size;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, 136px);
+  }
+  .combo-panel .combo-dragoon .combo-step:nth-child(5) {
+    grid-area: 5/1/6/-1;
+  }
+  .combo-panel .combo-dragoon .combo-step::before {
+    top: 0;
+    left: calc(50% - 4px);
+    transform: rotate(90deg);
+  }
+  .combo-panel .combo-dragoon svg {
+    top: calc(var(--offset) + 10% - 25px);
+    left: 25%;
+    margin: 0;
+    width: 27px;
+    height: 100cqw;
+    transform-origin: top left;
+    transform: matrix(0, 1, 1, 0, 0, 0);
+  }
+}
+.combo-panel .job_combo_root:has(.combo-dragoon) {
+  background: var(--summary);
+}
+.combo-panel .job_combo_root:has(.combo-dragoon) .combo-effects {
+  background: var(--surface);
+}
+.combo-panel .forms-title {
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+.combo-panel .combo-forms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.combo-panel .combo-forms .form-arrow {
+  height: 14px;
+  background: linear-gradient(90deg, transparent, var(--gold) 75%);
+  clip-path: polygon(0 40%, 68% 40%, 68% 0, 100% 50%, 68% 100%, 68% 60%, 0 60%);
+  pointer-events: none;
+  width: 32px;
+  place-self: center;
+}
+@media (min-width: 820px) {
+  .combo-panel .combo-forms {
+    grid-template-columns: repeat(2, minmax(0, 1fr) 40px) minmax(0, 1fr);
+  }
+  .combo-panel .combo-forms .form-arrow {
+    grid-row: span 3;
+  }
+}
+@media (width < 820px) {
+  .combo-panel .combo-forms .form-arrow {
+    margin: 14px 0;
+    transform: rotate(90deg);
+  }
+}
+.combo-panel .combo-form {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+}
+.combo-panel .combo-form h4 {
+  padding: 7px 10px;
+  text-align: center;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 11px 11px 0 0;
+}
+@media (820px <= width < 1000px) {
+  .combo-panel .combo-form {
+    --icon-size: 60px;
+  }
+}
+.combo-panel .form-skills {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  padding: 4px 8px;
+  font-size: 13px;
+  background: var(--summary);
+}
+.combo-panel .form-skills .combo-step {
+  flex-direction: row;
+  padding: 4px 0;
+  gap: 4px;
+  text-align: left;
+}
+.combo-panel .form-skills .combo-step p {
+  text-wrap: wrap;
+  line-height: 1.35;
+}
+.combo-panel .form-effect {
+  border-top: 1px solid var(--stroke);
+  font-size: 13px;
+}
+.combo-panel .form-effect strong {
+  display: block;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--tint) 62%, var(--surface));
+  padding: 6px 12px;
+}
+.combo-panel .form-effect p {
+  padding: 10px 12px 14px;
+  line-height: 1.45;
 }
 @media (width < 820px) {
   .combo-panel {
@@ -1639,6 +1926,11 @@ body:has(> .job_healer) .job-story-dialog .story-heading {
 
 .combo-step small {
   display: block;
+}
+
+.combo-step .combo-caption {
+  display: inline;
+  white-space: nowrap;
 }
 
 .combo-steps:has(.combo-step + .combo-step) li {

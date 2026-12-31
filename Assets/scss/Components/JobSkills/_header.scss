@@ -5,7 +5,8 @@
 // Ширина надписи без прозрачного поля справа в исходных PNG (480 × 72).
 @each $code, $width in (
 	PLD: 52%, WAR: 55%, DRK: 83%, GNB: 79%,
-	WHM: 82%, SCH: 53%, AST: 82%, SGE: 31%
+	WHM: 82%, SCH: 53%, AST: 82%, SGE: 31%,
+	MNK: 38%, DRG: 57%, NIN: 36%, SAM: 55%, RPR: 47%, VPR: 36%
 ) {
 	##{$code} .hero {
 		--job-art: url("/Assets/images/JobHaider/haider_#{string.to-lower-case($code)}.jpg");
@@ -50,6 +51,16 @@
 	.job-role { color: #b6e8ca; }
 	.job-story { background: #071d1699; color: #eaf5ee; }
 	.job-quests a:not(:first-child) { background: #1b4033e6; }
+}
+
+.job_dps .hero {
+	--hero-base: #2b141b;
+	--hero-shade: #381821ef;
+	--hero-mobile: #381821e0;
+	--hero-fade: #411e29d6;
+	.job-role { color: #ffc4bb; white-space: nowrap; }
+	.job-story { background: #210f16a6; color: #fff1ee; }
+	.job-quests a:not(:first-child) { background: #48232ce6; }
 }
 
 .job-intro {
@@ -228,7 +239,7 @@ html {
 		background-position: center, center, calc(50% + 26px) top;
 	}
 	.job-heading { width: 100%; grid-template-columns: min(var(--title-width), 100% - 72px) 1fr; }
-	.job_healer {
+	.job_healer, .job_dps {
 		.hero::before { background-position: center, center, 55% top; }
 		.job-heading { grid-template-columns: min(var(--title-width), 100% - 82px) 1fr; }
 		.job-info { text-shadow: 0 1px 3px #071d16, 0 0 6px #071d16; }

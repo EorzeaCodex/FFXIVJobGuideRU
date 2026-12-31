@@ -57,6 +57,10 @@
 			background: #0e211b;
 			color: #d8ede2;
 		}
+		:root[data-theme="dark"] .job_dps & {
+			background: #29151d;
+			color: #f4dfdf;
+		}
 		:focus-visible { outline-color: var(--mode-accent); }
 	}
 	.modes, .categories {
