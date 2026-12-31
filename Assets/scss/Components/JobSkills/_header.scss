@@ -6,7 +6,8 @@
 @each $code, $width in (
 	PLD: 52%, WAR: 55%, DRK: 83%, GNB: 79%,
 	WHM: 82%, SCH: 53%, AST: 82%, SGE: 31%,
-	MNK: 38%, DRG: 57%, NIN: 36%, SAM: 55%, RPR: 47%, VPR: 36%
+	MNK: 38%, DRG: 57%, NIN: 36%, SAM: 55%, RPR: 47%, VPR: 36%,
+	BRD: 34%, MCH: 67%, DNC: 48%
 ) {
 	##{$code} .hero {
 		--job-art: url("/Assets/images/JobHaider/haider_#{string.to-lower-case($code)}.jpg");
@@ -69,7 +70,8 @@
 }
 .job-heading {
 	display: grid;
-	grid-template-columns: min(var(--title-width), 100% - 88px) 1fr;
+	grid-template-columns: min(var(--title-width), 100% - var(--role-space, 88px)) 1fr;
+	&.job-ranged { --role-space: 196px; }
 	width: min(480px, 100%);
 	aspect-ratio: 480 / 72;
 	align-items: center;
@@ -241,7 +243,8 @@ html {
 	.job-heading { width: 100%; grid-template-columns: min(var(--title-width), 100% - 72px) 1fr; }
 	.job_healer, .job_dps {
 		.hero::before { background-position: center, center, 55% top; }
-		.job-heading { grid-template-columns: min(var(--title-width), 100% - 82px) 1fr; }
+		.job-heading { grid-template-columns: min(var(--title-width), 100% - var(--role-space, 82px)) 1fr; }
+		.job-ranged { --role-space: 164px; }
 		.job-info { text-shadow: 0 1px 3px #071d16, 0 0 6px #071d16; }
 	}
 	.job-heading { filter: drop-shadow(0 1px 4px #071834); }

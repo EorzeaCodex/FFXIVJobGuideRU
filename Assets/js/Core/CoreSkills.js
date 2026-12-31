@@ -3,12 +3,13 @@ const roleSkills = {
 	Tank: {prefix: "tank", pvp: ["PVP Role Action 01", "PVP Role Action 02", "PVP Role Action 03"]},
 	Healer: {prefix: "healer", pvp: ["PVP Role Action 04", "PVP Role Action 05", "PVP Role Action 06"]},
 	MeleeDPS: {prefix: "melee", pvp: ["PVP Role Action 07", "PVP Role Action 08", "PVP Role Action 09"]},
+	PhysicalDPS: {prefix: "prange", icon: "PhysicalRangedDPS", pvp: ["PVP Role Action 10", "PVP Role Action 11", "PVP Role Action 12"]},
 };
 
 export function groupSkills(db, role) {
-	const {prefix, pvp} = roleSkills[role];
+	const {prefix, pvp, icon = role} = roleSkills[role];
 	const keys = Object.keys(db);
-	const forRole = key => [db[key].job_class_01, db[key].job_class_02, db[key].job_class_03].includes(role);
+	const forRole = key => [db[key].job_class_01, db[key].job_class_02, db[key].job_class_03].includes(icon);
 	function group(title, anchor, id, attribute, order, {hint = "", fallback = "", heading = title + " умения", tab = title} = {}) {
 		const items = order.filter(key => db[key]).map((key, index) => ({
 			...db[key], key, anchor: id + "_" + String(index + 1).padStart(2, "0"),
@@ -30,6 +31,8 @@ export function groupSkills(db, role) {
 				keys.filter(key => /^Ninjutsu \d+$/.test(key)), {heading: "Ninjutsu"}),
 			group("Iaijutsu", "anchor_samurai_onlyaction", "pve_jyutsu_action", "db-skill",
 				keys.filter(key => /^Jyutsu \d+$/.test(key)), {heading: "Iaijutsu"}),
+			group("Шаги", "anchor_dancer_onlyaction", "pve_jyutsu_action", "db-skill",
+				keys.filter(key => /^Step Actions \d+$/.test(key)), {heading: "Шаги танца"}),
 			group("Ролевые", "anchor_rollcommonaction", prefix + "_action", "db-role-action",
 				keys.filter(key => /^Role Action \d+$/.test(key) && forRole(key))
 					.sort((a, b) => Number(db[a].level) - Number(db[b].level)),
@@ -37,7 +40,8 @@ export function groupSkills(db, role) {
 			group("Пассивные", "anchor_onlytrait", "trait_action", "db-skill-passive",
 				keys.filter(key => /^Trait \d+$/.test(key)), {tab: "Пассивы", fallback: "Пассивное"}),
 			group("Ролевые пассивные", "anchor_rollcommontrait", prefix + "_trait", "db-role-traits",
-				keys.filter(key => key === "RT " + role || key.startsWith("RT " + role + " ")),
+				keys.filter(key => role === "PhysicalDPS" ? key.startsWith("RT ") && forRole(key)
+					: key === "RT " + role || key.startsWith("RT " + role + " ")),
 				{tab: "Пассивы роли", fallback: "Пассивное"}),
 		],
 		pvp: [

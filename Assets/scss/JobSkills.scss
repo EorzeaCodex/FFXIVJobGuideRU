@@ -350,6 +350,87 @@ body:has(> .job_dps) {
 		background: var(--summary);
 		.combo-effects { background: var(--surface); }
 	}
+	.dance-paths {
+		--icon-size: clamp(42px, 12vw, 56px);
+		display: grid;
+		align-content: center;
+		gap: 16px;
+		padding-block: 16px;
+		background: var(--summary);
+		text-align: center;
+		font-size: 13px;
+		.combo-step { position: relative; min-width: 0; }
+		.dance-pair, .dance-chances {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.dance-pair {
+			position: relative;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			.combo-step + .combo-step {
+				grid-column: 3;
+				// Справа от второго умения достаточно места для Bladeshower.
+				p { width: max-content; max-width: 180%; }
+			}
+		}
+		.dance-pair::before, .dance-branch .combo-step::before {
+			content: "";
+			position: absolute;
+			top: calc(var(--icon-size) * .46 - 5px);
+			height: 10px;
+			background: var(--gold);
+			clip-path: polygon(0 40%, calc(100% - 8px) 40%, calc(100% - 8px) 0, 100% 50%,
+				calc(100% - 8px) 100%, calc(100% - 8px) 60%, 0 60%);
+			pointer-events: none;
+		}
+		.dance-pair::before {
+			left: calc(12.5% + var(--icon-size) * .5 + 6px);
+			width: calc(50% - var(--icon-size) - 12px);
+		}
+		.dance-branch {
+			position: relative;
+			display: grid;
+			grid-auto-rows: 1fr;
+			gap: 12px;
+			padding: 10px 0 10px 40%;
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0 auto 0 25%;
+				width: 2px;
+				background: var(--accent);
+			}
+			.combo-step::before {
+				left: -25%;
+				width: calc(75% - var(--icon-size) * .5 - 4px);
+				background: var(--accent);
+			}
+		}
+		.chance {
+			position: absolute;
+			top: 50%;
+			left: 25%;
+			transform: translate(-50%, -50%);
+			padding: 4px;
+			background: var(--summary);
+			color: var(--accent);
+			font-weight: 650;
+		}
+		+ .combo-effects {
+			grid-auto-rows: auto;
+			p + p { margin-top: 12px; }
+		}
+		@media (min-width: cards.$stack) {
+			&, + .combo-effects {
+				grid-row: span 3;
+				grid-template-rows: subgrid;
+				gap: 0;
+			}
+			.dance-pair { margin-block: 14px; }
+			.dance-chances { align-self: center; }
+			padding-block: 0;
+		}
+	}
 	.forms-title { color: var(--accent); margin-bottom: 10px; font-size: 17px; }
 	.combo-forms {
 		display: grid;

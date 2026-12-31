@@ -290,6 +290,28 @@ function comboGraph(rows, stepLink) {
 	return grid;
 }
 
+function danceCombo(rows, stepLink) {
+	const diagram = comboElement("div", "dance-paths");
+	const effects = comboElement("div", "combo-effects");
+	for (const {sequences, chances, effect} of rows) {
+		const group = comboElement("div", chances ? "dance-chances" : "dance-pair");
+		if (chances) {
+			// Каждый процент относится к двум умениям одной колонки.
+			chances.forEach((value, column) => {
+				const branch = comboElement("div", "dance-branch");
+				branch.append(comboElement("span", "chance", value));
+				for (const pair of sequences) branch.append(stepLink(pair[column]));
+				group.append(branch);
+			});
+		} else {
+			group.append(...sequences[0].map(stepLink));
+		}
+		diagram.append(group);
+		effects.append(comboEffect(effect));
+	}
+	return [diagram, effects];
+}
+
 function renderComboCards(combos, registry, skillLink) {
 	const detail = comboElement("div", "job_combo_detail");
 	const stepLink = step => comboCardLink(step, registry, skillLink);
@@ -311,7 +333,9 @@ function renderComboCards(combos, registry, skillLink) {
 	for (let i = 0; i < combos.length; i++) {
 		const combo = combos[i];
 		const row = comboElement("div", "job_combo_root");
-		if (combo.layout === "root_gunbreaker") {
+		if (combo.layout === "root_dancer") {
+			row.append(...danceCombo(combo.rows, stepLink));
+		} else if (combo.layout === "root_gunbreaker") {
 			row.append(chain(combo.rows[0].steps, combo.rows.at(-1).steps), comboEffect(combo.effect));
 		} else if (diagram) {
 			const group = [combo];

@@ -1,4 +1,4 @@
-import {card, element, groupSkills, measureGrid, sizes, skillIcon} from "../Core/CoreSkills.js?v=3";
+import {card, element, groupSkills, measureGrid, sizes, skillIcon} from "../Core/CoreSkills.js?v=4";
 
 const actions = document.getElementById("actions");
 const categories = document.querySelector(".categories");
