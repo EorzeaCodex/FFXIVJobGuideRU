@@ -39,6 +39,35 @@ html {
 @include panel.styles;
 @include cards.layout;
 
+body:has(> .job_healer) {
+	:is(.mode-strip, .skill-panel, .picker, .gauge-panel) {
+		--accent: #286440;
+		--tint: #dceee0;
+		--ink: #193528;
+		--text: #32493d;
+		--muted: #526b5c;
+		--stroke: #cdded3;
+		--summary: #f6faf7;
+	}
+	:root[data-theme="dark"] & {
+		:is(.mode-strip, .skill-panel, .picker, .gauge-panel) {
+			--accent: #94dfb0;
+			--tint: #224737;
+			--ink: #eff9f3;
+			--text: #d2e3dc;
+			--muted: #a4bfb1;
+			--stroke: #344d44;
+			--surface: #192822;
+			--summary: #1d3129;
+		}
+	}
+	.job-story-dialog {
+		background: #152c24;
+		border-color: #426251;
+		.story-heading { background: #1c3b30; border-color: #344d44; }
+	}
+}
+
 .mode-strip {
 	top: $menu-height;
 	@media (max-width: 720px) {
@@ -65,18 +94,8 @@ html {
 	position: sticky;
 	top: $menu-height + $mode-height;
 	z-index: 3;
-	padding: 12px 0;
-	margin-bottom: 14px;
-	background: var(--color-set-3);
-	box-shadow: 0 1px var(--stroke);
-
-	.section-title { margin: 0; }
-	.toolbar { margin: 8px 0 0; }
-	@media (max-width: 959px), (max-height: 620px) {
-		padding-block: 7px;
-		.section-title h2 { font-size: 19px; }
-		.toolbar { gap: 6px; margin-top: 4px; }
-	}
+	margin-bottom: 18px;
+	box-shadow: 0 1px var(--stroke), 0 4px 10px var(--shadow);
 }
 
 .skill-sections {
@@ -244,7 +263,7 @@ html {
 	.gauge-row { grid-template-columns: 416px minmax(0, 1fr); }
 	.gauge-images {
 		grid-template-columns: repeat(auto-fit, minmax(min(226px, 100%), 1fr));
-		figure { padding-inline: 8px; }
+		figure { padding-inline: 8px; align-content: start; }
 	}
 	figure, .gauge-text {
 		display: block;
@@ -254,6 +273,7 @@ html {
 	}
 	figure {
 		margin: 0;
+		h4 { border: 0; padding: 0 0 12px; }
 		&:not(:last-child) { border-right: 1px solid var(--stroke); }
 		background: var(--summary);
 		text-align: center;
@@ -269,50 +289,6 @@ html {
 		.gauge-text, figure { padding: 14px; }
 		figure:not(:last-child) { border-right: 0; }
 		h3, h4 { padding-inline: 14px; }
-	}
-}
-
-.toolbar .categories {
-	button { padding-inline: 9px; }
-	@media (max-width: 610px) {
-		display: grid;
-		grid-template-columns: auto 1fr 1.4fr;
-		button {
-			justify-content: space-between;
-			padding-inline: 5px;
-			font-size: 13px;
-			&:first-child {
-				grid-row: span 2;
-				align-self: stretch;
-				flex-direction: column;
-				justify-content: center;
-				padding-inline: 10px;
-			}
-		}
-	}
-	@media (max-width: 370px) {
-		grid-template-columns: 1fr 1.4fr;
-		button:first-child {
-			grid-area: 1 / 1 / 2 / -1;
-			flex-direction: row;
-			gap: 8px;
-		}
-	}
-}
-
-// В невысоком окне оставляем место для самих карточек.
-@media (max-width: 610px) and (max-height: 680px) {
-	.skill-controls .categories {
-		display: flex;
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		scrollbar-width: thin;
-		button, button:first-child {
-			flex: none;
-			flex-direction: row;
-			gap: 5px;
-			padding: 6px 8px;
-		}
 	}
 }
 
@@ -396,12 +372,6 @@ html {
 	@media (max-width: cards.$phone) {
 		.directory-list { grid-template-columns: 1fr; }
 	}
-}
-
-.section-update:not(:empty) {
-	margin: 0 0 12px;
-	color: var(--muted);
-	font-size: 13px;
 }
 
 .combo-step small { display: block; }

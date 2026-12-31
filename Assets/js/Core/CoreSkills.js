@@ -1,41 +1,49 @@
 // Ролевые PvP-умения в RoleActions.json не содержат поля с ролью.
 const roleSkills = {
 	Tank: {prefix: "tank", pvp: ["PVP Role Action 01", "PVP Role Action 02", "PVP Role Action 03"]},
+	Healer: {prefix: "healer", pvp: ["PVP Role Action 04", "PVP Role Action 05", "PVP Role Action 06"]},
 };
 
 export function groupSkills(db, role) {
 	const {prefix, pvp} = roleSkills[role];
 	const keys = Object.keys(db);
 	const forRole = key => [db[key].job_class_01, db[key].job_class_02, db[key].job_class_03].includes(role);
-	function group(title, anchor, id, attribute, order, hint = "", fallback = "") {
+	function group(title, anchor, id, attribute, order, {hint = "", fallback = "", heading = title + " умения", tab = title} = {}) {
 		const items = order.filter(key => db[key]).map((key, index) => ({
 			...db[key], key, anchor: id + "_" + String(index + 1).padStart(2, "0"),
 		}));
-		return {title, anchor, attribute, items, hint, fallback};
+		return {title, tab, heading, anchor, attribute, items, hint, fallback};
 	}
 	return {
 		pve: [
 			group("Активные", "anchor_onlyaction", "pve_action", "db-skill",
 				keys.filter(key => /^PVE Skill \d+$/.test(key)),
-				"Описания учитывают умения и бонусы, полученные к 100 уровню."),
+				{hint: "Описания учитывают умения и бонусы, полученные к 100 уровню."}),
+			group("Арканы", "anchor_card_action", "pve_card_action", "db-skill",
+				keys.filter(key => /^Arcana \d+$/.test(key)), {heading: "Арканы"}),
+			group("Фея", "anchor_pet_eos", "pve_pet_action", "db-skill",
+				keys.filter(key => /^Pet Actions \d+$/.test(key)), {heading: "Умения феи"}),
+			group("Питомец", "anchor_pet_instruction", "pve_pet_command", "db-skill",
+				keys.filter(key => /^Pet Commands \d+$/.test(key)), {heading: "Команды питомца"}),
 			group("Ролевые", "anchor_rollcommonaction", prefix + "_action", "db-role-action",
 				keys.filter(key => /^Role Action \d+$/.test(key) && forRole(key)),
-				"Эти умения доступны всем профессиям той же роли."),
+				{hint: "Эти умения доступны всем профессиям той же роли."}),
 			group("Пассивные", "anchor_onlytrait", "trait_action", "db-skill-passive",
-				keys.filter(key => /^Trait \d+$/.test(key)), "", "Пассивное"),
+				keys.filter(key => /^Trait \d+$/.test(key)), {tab: "Пассивы", fallback: "Пассивное"}),
 			group("Ролевые пассивные", "anchor_rollcommontrait", prefix + "_trait", "db-role-traits",
-				keys.filter(key => key.startsWith("RT " + role + " ")), "", "Пассивное"),
+				keys.filter(key => key === "RT " + role || key.startsWith("RT " + role + " ")),
+				{tab: "Пассивы роли", fallback: "Пассивное"}),
 		],
 		pvp: [
 			group("Активные", "anchor_pvp_onlyaction", "pvp_action", "db-skill-pvp",
 				keys.filter(key => /^PVP Skill \d+$/.test(key))),
 			group("Limit Break", "anchor_pvp_limitbreak", "pvplimitbreakaction", "db-skill-pvp",
 				keys.filter(key => /^PVP Skill LB \d+$/.test(key)),
-				"Limit Break доступен при полной шкале. Она заполняется в бою и при выполнении задач арены.", "Limit Break"),
+				{tab: "LB", heading: "Limit Break", fallback: "Limit Break", hint: "Limit Break доступен при полной шкале. Она заполняется в бою и при выполнении задач арены."}),
 			group("Общие", "anchor_pvp_commononlyaction", "pvpcommmononlyaction", "db-pvp-actions",
-				keys.filter(key => /^PVP Actions \d+$/.test(key)), "Эти умения доступны всем профессиям в PvP."),
+				keys.filter(key => /^PVP Actions \d+$/.test(key)), {hint: "Эти умения доступны всем профессиям в PvP."}),
 			group("Ролевые", "anchor_pvp_roleaction", "pvproleaction", "db-role-action", pvp,
-				"Для Frontline и Rival Wings можно выбрать одно ролевое умение."),
+				{hint: "Для Frontline и Rival Wings можно выбрать одно ролевое умение."}),
 		],
 	};
 }

@@ -5,7 +5,7 @@ const CONFIG = {
 		CDN: "https://cdn.ff14jobguide.ru",
 	},
 	VERSION: {
-		DB: "14.12.2026",
+		DB: "31.12.2026",
 	},
 	DB: {
 		ROOT: "/DB",

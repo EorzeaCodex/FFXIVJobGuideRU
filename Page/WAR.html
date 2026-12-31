@@ -15,7 +15,7 @@
 		<meta property="og:image" content="https://ff14jobguide.ru/Assets/images/DoWDoM/Job/WAR.png" />
 		<meta name="theme-color" content="#2d3a80" />
 		<link rel="stylesheet" href="/Assets/css/style.min.css" />
-		<link rel="stylesheet" href="/Assets/css/JobSkills.min.css" />
+		<link rel="stylesheet" href="/Assets/css/JobSkills.min.css?v=3" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y6M41KEYQX"></script>
 		<script>
@@ -92,17 +92,21 @@
 					</button>
 				</div>
 			</nav>
-			<main class="wrap skill-panel" id="actions">
-				<div class="skill-controls">
-					<div class="section-title">
+			<main class="skill-panel" id="actions">
+				<div class="section-title">
+					<div class="wrap">
 						<h2>Умения</h2>
+						<p class="section-update" db-value="PVE Update"></p>
+						<p class="section-update" db-value="PVP Update" hidden></p>
 						<a class="patch" target="_blank" rel="noopener" hidden></a>
 					</div>
-					<div class="toolbar">
+				</div>
+				<div class="skill-controls">
+					<div class="wrap toolbar">
 						<div class="categories" role="group" aria-label="Тип умений"></div>
 						<label class="skill-filter">
 							<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
-							<input type="search" placeholder="Умение или номер (#03)" aria-label="Поиск по названию, описанию или номеру в разделе" />
+							<input type="search" placeholder="Умение или #03" aria-label="Поиск по названию, описанию или номеру в разделе" />
 						</label>
 						<div class="views" role="group" aria-label="Вид умений">
 							<button type="button" data-view="list" aria-label="Список" title="Список" aria-pressed="true">
@@ -114,10 +118,10 @@
 						</div>
 					</div>
 				</div>
-				<p class="section-update" db-value="PVE Update"></p>
-				<p class="section-update" db-value="PVP Update" hidden></p>
-				<p class="status" role="status">Загрузка умений…</p>
-				<div class="skill-sections" data-skill-cards></div>
+				<div class="wrap">
+					<p class="status" role="status">Загрузка умений…</p>
+					<div class="skill-sections" data-skill-cards></div>
+				</div>
 			</main>
 			<div class="pve-guide">
 				<section class="wrap combo-panel" id="anchor_pve_combo"></section>
@@ -136,11 +140,11 @@
 			<a class="app_top"><img src="/Assets/images/svg/arrow-up.svg" /></a>
 		</div>
 		<!--- Script --->
-		<script type="module" src="/Assets/js/main.js?v=skills"></script>
+		<script type="module" src="/Assets/js/main.js?v=2"></script>
 		<script defer src="/Assets/js/Core/CoreJob.js"></script>
-		<script defer src="/Assets/js/Core/CoreDB.js?v=skills"></script>
+		<script defer src="/Assets/js/Core/CoreDB.js?v=2"></script>
 		<script defer src="/Assets/js/Core/CoreCombo.js?v=skills"></script>
-		<script defer src="/Assets/js/Core/CoreHUD.js?v=skills"></script>
+		<script defer src="/Assets/js/Core/CoreHUD.js?v=2"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

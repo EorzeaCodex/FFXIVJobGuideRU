@@ -3,7 +3,10 @@
 @use "cards" as *;
 
 // Ширина надписи без прозрачного поля справа в исходных PNG (480 × 72).
-@each $code, $width in (PLD: 52%, WAR: 55%, DRK: 83%, GNB: 79%) {
+@each $code, $width in (
+	PLD: 52%, WAR: 55%, DRK: 83%, GNB: 79%,
+	WHM: 82%, SCH: 53%, AST: 82%, SGE: 31%
+) {
 	##{$code} .hero {
 		--job-art: url("/Assets/images/JobHaider/haider_#{string.to-lower-case($code)}.jpg");
 		--title-width: #{$width};
@@ -13,10 +16,14 @@
 
 .hero {
 	--gilt: #f0d39a;
+	--hero-base: #101c34;
+	--hero-shade: #10203cef;
+	--hero-mobile: #10203ce0;
+	--hero-fade: #112544d6;
 	position: relative;
 	isolation: isolate;
 	color: white;
-	background: #101c34;
+	background: var(--hero-base);
 	box-shadow: 0 3px 12px #02091322;
 
 	&::before {
@@ -28,11 +35,21 @@
 		margin: auto;
 		height: min(100%, 530px);
 		background:
-			linear-gradient(0deg, #101c34, transparent 30%),
-			linear-gradient(90deg, #101c34, #10203cef 22%, #112544d6 39%, #12203a00 62%, transparent 83%, #101c34),
+			linear-gradient(0deg, var(--hero-base), transparent 30%),
+			linear-gradient(90deg, var(--hero-base), var(--hero-shade) 22%, var(--hero-fade) 39%, transparent 62%, transparent 83%, var(--hero-base)),
 			var(--job-art) 46% top / cover no-repeat;
 	}
 	:focus-visible { outline-color: var(--gilt); }
+}
+
+.job_healer .hero {
+	--hero-base: #102820;
+	--hero-shade: #102e25ef;
+	--hero-mobile: #102e25e0;
+	--hero-fade: #173c2ed6;
+	.job-role { color: #b6e8ca; }
+	.job-story { background: #071d1699; color: #eaf5ee; }
+	.job-quests a:not(:first-child) { background: #1b4033e6; }
 }
 
 .job-intro {
@@ -197,8 +214,8 @@ html {
 		height: 260px;
 		background-position: center, center, 43% top;
 		background-image:
-			linear-gradient(0deg, #101c34 2%, transparent 50%),
-			linear-gradient(90deg, #101c34 4%, #10203ce0 31%, transparent 85%),
+			linear-gradient(0deg, var(--hero-base) 2%, transparent 50%),
+			linear-gradient(90deg, var(--hero-base) 4%, var(--hero-mobile) 31%, transparent 85%),
 			var(--job-art);
 	}
 	.job-intro { width: 100%; padding: 18px 0 22px; }
@@ -211,6 +228,11 @@ html {
 		background-position: center, center, calc(50% + 26px) top;
 	}
 	.job-heading { width: 100%; grid-template-columns: min(var(--title-width), 100% - 72px) 1fr; }
+	.job_healer {
+		.hero::before { background-position: center, center, 55% top; }
+		.job-heading { grid-template-columns: min(var(--title-width), 100% - 82px) 1fr; }
+		.job-info { text-shadow: 0 1px 3px #071d16, 0 0 6px #071d16; }
+	}
 	.job-heading { filter: drop-shadow(0 1px 4px #071834); }
 	.job-info { gap: 2px; margin-left: 10px; padding-left: 10px; line-height: 1; }
 	.job-code { font-size: clamp(14px, 4vw, 18px); }

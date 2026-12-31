@@ -113,7 +113,16 @@ function gaugeRows(blocks) {
 			add({images: block.src ? [block] : null, content: block.content});
 			continue;
 		}
-		for (const cells of block.rows) {
+		for (let index = 0; index < block.rows.length; index++) {
+			const cells = block.rows[index];
+			// В галерее Sage у каждой шкалы свой заголовок над изображением.
+			const next = block.rows[index + 1];
+			if (cells.length > 1 && cells.every(cell => cell?.title) &&
+				next?.length === cells.length && next.every(cell => cell?.src)) {
+				add({images: next.map((image, i) => ({...image, title: cells[i].title}))});
+				index++;
+				continue;
+			}
 			const images = cells.filter(cell => cell?.src);
 			for (const cell of cells) {
 				if (cell?.title) add({title: cell.title});
@@ -139,6 +148,7 @@ function renderGaugeCards(data, groups, skillLink) {
 	}
 	function figure(block) {
 		const node = hudElement("figure");
+		if (block.title) node.append(hudElement("h4", "", block.title));
 		node.append(hudImage(block));
 		if (block.caption) node.append(hudElement("figcaption", "", block.caption));
 		return node;

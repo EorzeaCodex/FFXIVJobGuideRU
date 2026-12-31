@@ -22,12 +22,40 @@
   --image-width: 126.582278481%;
 }
 
+#WHM .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_whm.jpg");
+  --title-width: 82%;
+  --image-width: 121.9512195122%;
+}
+
+#SCH .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_sch.jpg");
+  --title-width: 53%;
+  --image-width: 188.679245283%;
+}
+
+#AST .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_ast.jpg");
+  --title-width: 82%;
+  --image-width: 121.9512195122%;
+}
+
+#SGE .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_sge.jpg");
+  --title-width: 31%;
+  --image-width: 322.5806451613%;
+}
+
 .hero {
   --gilt: #f0d39a;
+  --hero-base: #101c34;
+  --hero-shade: #10203cef;
+  --hero-mobile: #10203ce0;
+  --hero-fade: #112544d6;
   position: relative;
   isolation: isolate;
   color: white;
-  background: #101c34;
+  background: var(--hero-base);
   box-shadow: 0 3px 12px rgba(2, 9, 19, 0.1333333333);
 }
 .hero::before {
@@ -38,10 +66,27 @@
   max-width: 1920px;
   margin: auto;
   height: min(100%, 530px);
-  background: linear-gradient(0deg, #101c34, transparent 30%), linear-gradient(90deg, #101c34, rgba(16, 32, 60, 0.937254902) 22%, rgba(17, 37, 68, 0.8392156863) 39%, rgba(18, 32, 58, 0) 62%, transparent 83%, #101c34), var(--job-art) 46% top/cover no-repeat;
+  background: linear-gradient(0deg, var(--hero-base), transparent 30%), linear-gradient(90deg, var(--hero-base), var(--hero-shade) 22%, var(--hero-fade) 39%, transparent 62%, transparent 83%, var(--hero-base)), var(--job-art) 46% top/cover no-repeat;
 }
 .hero :focus-visible {
   outline-color: var(--gilt);
+}
+
+.job_healer .hero {
+  --hero-base: #102820;
+  --hero-shade: #102e25ef;
+  --hero-mobile: #102e25e0;
+  --hero-fade: #173c2ed6;
+}
+.job_healer .hero .job-role {
+  color: #b6e8ca;
+}
+.job_healer .hero .job-story {
+  background: rgba(7, 29, 22, 0.6);
+  color: #eaf5ee;
+}
+.job_healer .hero .job-quests a:not(:first-child) {
+  background: rgba(27, 64, 51, 0.9019607843);
 }
 
 .job-intro {
@@ -251,7 +296,7 @@ html:has(.job-story-dialog[open]) {
   .hero::before {
     height: 260px;
     background-position: center, center, 43% top;
-    background-image: linear-gradient(0deg, #101c34 2%, transparent 50%), linear-gradient(90deg, #101c34 4%, rgba(16, 32, 60, 0.8784313725) 31%, transparent 85%), var(--job-art);
+    background-image: linear-gradient(0deg, var(--hero-base) 2%, transparent 50%), linear-gradient(90deg, var(--hero-base) 4%, var(--hero-mobile) 31%, transparent 85%), var(--job-art);
   }
   .job-intro {
     width: 100%;
@@ -272,6 +317,15 @@ html:has(.job-story-dialog[open]) {
   .job-heading {
     width: 100%;
     grid-template-columns: min(var(--title-width), 100% - 72px) 1fr;
+  }
+  .job_healer .hero::before {
+    background-position: center, center, 55% top;
+  }
+  .job_healer .job-heading {
+    grid-template-columns: min(var(--title-width), 100% - 82px) 1fr;
+  }
+  .job_healer .job-info {
+    text-shadow: 0 1px 3px #071d16, 0 0 6px #071d16;
   }
   .job-heading {
     filter: drop-shadow(0 1px 4px #071834);
@@ -443,63 +497,105 @@ html {
   background: var(--stroke);
 }
 
+.mode-strip, .section-title, .skill-controls {
+  --mode-accent: var(--role, var(--accent));
+  --mode-active: var(--mode-accent);
+  --mode-hover: color-mix(in srgb, var(--mode-accent) 8%, transparent);
+  --mode-highlight: color-mix(in srgb, var(--mode-accent) 14%, transparent);
+  background: var(--nav-surface, #eaebe6);
+  color: var(--text);
+}
+:root[data-theme=dark] .mode-strip, :root[data-theme=dark] .section-title, :root[data-theme=dark] .skill-controls {
+  --mode-accent: #f0d39a;
+  --mode-active: white;
+  --mode-hover: #fff1;
+  --mode-highlight: #ecce9224;
+  background: #0c172c;
+  color: #d7e4f8;
+}
+:root[data-theme=dark] .job_healer .mode-strip, :root[data-theme=dark] .job_healer .section-title, :root[data-theme=dark] .job_healer .skill-controls {
+  background: #0e211b;
+  color: #d8ede2;
+}
+.mode-strip :focus-visible, .section-title :focus-visible, .skill-controls :focus-visible {
+  outline-color: var(--mode-accent);
+}
+
+.modes button, .categories button {
+  border-bottom: 3px solid transparent;
+}
+.modes button:hover, .categories button:hover {
+  background: var(--mode-hover);
+}
+.modes button[aria-pressed=true], .categories button[aria-pressed=true] {
+  color: var(--mode-active);
+  border-color: var(--mode-accent);
+  background: linear-gradient(transparent, var(--mode-highlight));
+}
+.modes button[aria-pressed=true] svg, .categories button[aria-pressed=true] svg {
+  color: var(--mode-accent);
+}
+
 .toolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 12px 0 18px;
+  gap: 10px;
 }
 .toolbar .categories {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  position: relative;
+  min-width: 0;
   margin-right: auto;
-  flex: none;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .toolbar .categories button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 13px;
-  border-radius: 9px;
-  color: var(--muted);
-}
-.toolbar .categories button span {
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.toolbar .categories button:hover {
-  color: var(--accent);
+  flex: none;
+  height: 48px;
+  padding-inline: 12px;
+  border-radius: 8px 8px 0 0;
+  white-space: nowrap;
+  padding-top: 3px;
 }
 .toolbar .categories button[aria-pressed=true] {
-  color: var(--accent);
-  background: var(--tint);
+  background: linear-gradient(var(--mode-hover), var(--mode-highlight));
+}
+.toolbar .categories button:focus-visible {
+  outline-offset: -3px;
 }
 .toolbar .skill-filter, .toolbar .views {
   display: flex;
   align-items: center;
   gap: 0;
-  border-radius: 10px;
+  border-radius: 7px;
   border: 1px solid var(--stroke);
   background: var(--surface);
   color: var(--muted);
-  height: 40px;
+  height: 34px;
 }
 .toolbar .skill-filter {
-  gap: 9px;
-  padding: 0 12px;
-  width: 290px;
+  gap: 7px;
+  padding-inline: 10px;
+  width: clamp(180px, 24vw, 240px);
   min-width: 0;
 }
 .toolbar .skill-filter:focus-within {
-  border-color: var(--accent);
+  border-color: var(--mode-accent);
+}
+.toolbar .skill-filter svg {
+  width: 16px;
+  height: 16px;
 }
 .toolbar .skill-filter input {
   width: 100%;
   min-width: 0;
   height: 100%;
-  outline: none;
   color: var(--ink);
+}
+.toolbar .skill-filter input:focus {
+  outline: none;
 }
 .toolbar .skill-filter input::-moz-placeholder {
   color: var(--muted);
@@ -508,38 +604,30 @@ html {
   color: var(--muted);
 }
 .toolbar .views {
-  padding: 3px;
+  flex: none;
+  padding: 2px;
 }
 .toolbar .views button {
   display: grid;
   place-items: center;
-  width: 37px;
+  width: 33px;
   height: 100%;
-  border-radius: 7px;
+  border-radius: 5px;
 }
 .toolbar .views button:hover {
-  color: var(--accent);
+  color: var(--mode-active);
 }
 .toolbar .views button[aria-pressed=true] {
-  background: var(--tint);
-  color: var(--accent);
+  background: var(--mode-highlight);
+  color: var(--mode-accent);
 }
-
-.status:not(:empty) {
-  margin: 14px 0;
-  color: var(--muted);
-}
-
 @media (max-width: 959px) {
   .toolbar {
-    flex-wrap: wrap;
+    gap: 6px;
   }
-  .toolbar .categories {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-  .toolbar .skill-filter {
-    flex: 1;
+  .toolbar .categories button {
+    font-size: 13px;
+    padding-inline: 7px;
   }
 }
 @media (width < 820px) {
@@ -547,54 +635,40 @@ html {
     display: none;
   }
 }
-@media (max-width: 540px) {
+@media (max-width: 720px) {
   .toolbar {
-    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 7px;
   }
   .toolbar .categories {
-    display: grid;
-    grid-template-columns: 1fr 1.35fr;
-    gap: 3px;
+    width: 100%;
   }
   .toolbar .categories button {
-    justify-content: space-between;
-    gap: 3px;
-    padding: 9px 7px;
-    font-size: 13px;
-    text-align: left;
+    height: 39px;
+    padding-inline: 6px;
   }
-  .toolbar .categories button span {
-    font-size: 11px;
+  .toolbar .skill-filter {
+    width: 100%;
   }
   .toolbar input {
     font-size: 16px;
   }
 }
+
+.status:not(:empty) {
+  margin: 14px 0;
+  color: var(--muted);
+}
+
 .mode-strip {
-  --mode-accent: var(--role, var(--accent));
-  --mode-active: var(--mode-accent);
-  --mode-hover: color-mix(in srgb, var(--mode-accent) 8%, transparent);
-  --mode-highlight: color-mix(in srgb, var(--mode-accent) 14%, transparent);
   position: sticky;
   top: 0;
   z-index: 4;
-  background: var(--nav-surface, #eaebe6);
-  color: var(--text);
   border-top: 1px solid var(--stroke);
-  box-shadow: 0 2px 6px rgba(20, 41, 71, 0.0784313725), inset 0 -1px var(--stroke);
+  box-shadow: inset 0 -1px var(--stroke);
 }
 :root[data-theme=dark] .mode-strip {
-  --mode-accent: #f0d39a;
-  --mode-active: white;
-  --mode-hover: #fff1;
-  --mode-highlight: #ecce9224;
-  background: #0c172c;
-  color: #d7e4f8;
   border-color: rgba(213, 228, 255, 0.1490196078);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1333333333);
-}
-:root[data-theme=dark] .mode-strip .modes button:not([aria-pressed=true]) {
-  color: #cedbf3;
 }
 :root[data-theme=dark] .mode-strip #floatingSearchBtn {
   background: rgba(255, 255, 255, 0.062745098);
@@ -606,6 +680,23 @@ html {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+.mode-strip .wrap > a:not([hidden]) {
+  position: relative;
+}
+.mode-strip .wrap > a:not([hidden])::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 8px;
+  bottom: 8px;
+  border-left: 1px solid var(--stroke);
+  pointer-events: none;
+}
+@media (max-width: 650px) {
+  .mode-strip .wrap > a:not([hidden])::before {
+    left: -1px;
+  }
 }
 .mode-strip .wrap > a:not([hidden]), .mode-strip .wrap > button {
   display: flex;
@@ -621,9 +712,6 @@ html {
   text-decoration: none;
   background: var(--mode-hover);
 }
-.mode-strip :focus-visible {
-  outline-color: var(--mode-accent);
-}
 .mode-strip .modes {
   display: flex;
   margin-right: auto;
@@ -637,18 +725,6 @@ html {
   font-size: 15px;
   width: 110px;
   height: 49px;
-  border-bottom: 3px solid transparent;
-}
-.mode-strip .modes button:hover {
-  background: var(--mode-hover);
-}
-.mode-strip .modes button[aria-pressed=true] {
-  color: var(--mode-active);
-  border-color: var(--mode-accent);
-  background: linear-gradient(transparent, var(--mode-highlight));
-}
-.mode-strip .modes button[aria-pressed=true] svg {
-  color: var(--mode-accent);
 }
 .mode-strip #floatingSearchBtn {
   background: var(--mode-hover);
@@ -682,15 +758,49 @@ html {
   }
 }
 
-.section-title {
+.section-title .wrap {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 22px;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.section-title {
+  padding-top: 12px;
+  padding-bottom: 4px;
 }
 .section-title h2 {
-  flex: 1;
+  flex: 1 0 auto;
   margin: 0;
+}
+.section-title .section-update {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.section-title .section-update:empty {
+  display: none;
+}
+@media (width > 590px) {
+  .section-title .section-update:not(:empty, [hidden]) ~ .patch {
+    border-left: 1px solid var(--stroke);
+    padding-left: 14px;
+  }
+}
+@media (max-width: 590px) {
+  .section-title .section-update {
+    order: 1;
+    flex-basis: 100%;
+    text-align: right;
+  }
+}
+@media (max-width: 540px) {
+  .section-title {
+    padding-top: 8px;
+  }
+  .section-title h2 {
+    font-size: 19px;
+  }
 }
 
 .patch {
@@ -1075,6 +1185,34 @@ dl dd img {
     border: 0;
   }
 }
+body:has(> .job_healer) :is(.mode-strip, .skill-panel, .picker, .gauge-panel) {
+  --accent: #286440;
+  --tint: #dceee0;
+  --ink: #193528;
+  --text: #32493d;
+  --muted: #526b5c;
+  --stroke: #cdded3;
+  --summary: #f6faf7;
+}
+:root[data-theme=dark] body:has(> .job_healer) :is(.mode-strip, .skill-panel, .picker, .gauge-panel) {
+  --accent: #94dfb0;
+  --tint: #224737;
+  --ink: #eff9f3;
+  --text: #d2e3dc;
+  --muted: #a4bfb1;
+  --stroke: #344d44;
+  --surface: #192822;
+  --summary: #1d3129;
+}
+body:has(> .job_healer) .job-story-dialog {
+  background: #152c24;
+  border-color: #426251;
+}
+body:has(> .job_healer) .job-story-dialog .story-heading {
+  background: #1c3b30;
+  border-color: #344d44;
+}
+
 .mode-strip {
   top: 48px;
 }
@@ -1125,28 +1263,8 @@ dl dd img {
   position: sticky;
   top: 98px;
   z-index: 3;
-  padding: 12px 0;
-  margin-bottom: 14px;
-  background: var(--color-set-3);
-  box-shadow: 0 1px var(--stroke);
-}
-.skill-controls .section-title {
-  margin: 0;
-}
-.skill-controls .toolbar {
-  margin: 8px 0 0;
-}
-@media (max-width: 959px), (max-height: 620px) {
-  .skill-controls {
-    padding-block: 7px;
-  }
-  .skill-controls .section-title h2 {
-    font-size: 19px;
-  }
-  .skill-controls .toolbar {
-    gap: 6px;
-    margin-top: 4px;
-  }
+  margin-bottom: 18px;
+  box-shadow: 0 1px var(--stroke), 0 4px 10px var(--shadow);
 }
 
 .skill-sections :is(.skill-section, article, a) {
@@ -1350,6 +1468,7 @@ dl dd img {
 }
 .gauge-panel .gauge-images figure {
   padding-inline: 8px;
+  align-content: start;
 }
 .gauge-panel figure, .gauge-panel .gauge-text {
   display: block;
@@ -1359,6 +1478,10 @@ dl dd img {
 }
 .gauge-panel figure {
   margin: 0;
+}
+.gauge-panel figure h4 {
+  border: 0;
+  padding: 0 0 12px;
 }
 .gauge-panel figure:not(:last-child) {
   border-right: 1px solid var(--stroke);
@@ -1400,52 +1523,6 @@ dl dd img {
   }
 }
 
-.toolbar .categories button {
-  padding-inline: 9px;
-}
-@media (max-width: 610px) {
-  .toolbar .categories {
-    display: grid;
-    grid-template-columns: auto 1fr 1.4fr;
-  }
-  .toolbar .categories button {
-    justify-content: space-between;
-    padding-inline: 5px;
-    font-size: 13px;
-  }
-  .toolbar .categories button:first-child {
-    grid-row: span 2;
-    align-self: stretch;
-    flex-direction: column;
-    justify-content: center;
-    padding-inline: 10px;
-  }
-}
-@media (max-width: 370px) {
-  .toolbar .categories {
-    grid-template-columns: 1fr 1.4fr;
-  }
-  .toolbar .categories button:first-child {
-    grid-area: 1/1/2/-1;
-    flex-direction: row;
-    gap: 8px;
-  }
-}
-
-@media (max-width: 610px) and (max-height: 680px) {
-  .skill-controls .categories {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .skill-controls .categories button, .skill-controls .categories button:first-child {
-    flex: none;
-    flex-direction: row;
-    gap: 5px;
-    padding: 6px 8px;
-  }
-}
 .skill-sections {
   display: grid;
   gap: 24px;
@@ -1558,12 +1635,6 @@ dl dd img {
   .directory-body .directory-list {
     grid-template-columns: 1fr;
   }
-}
-
-.section-update:not(:empty) {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .combo-step small {

@@ -71,7 +71,7 @@ function initGlobal() {
 		.then((data) => {
 			const latestPatch = data.at(-1);
 			const linkUpdate = document.querySelector(".link_update");
-			const patchLink = document.querySelector(".skill-controls .patch");
+			const patchLink = document.querySelector(".skill-panel .patch");
 			if (patchLink && latestPatch) {
 				patchLink.href = latestPatch.patch_link;
 				patchLink.textContent = "Патч " + latestPatch.patch_version + " · " + latestPatch.patch_date + " ↗";

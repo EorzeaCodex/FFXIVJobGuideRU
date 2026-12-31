@@ -1,10 +1,11 @@
-import {card, element, groupSkills, measureGrid, sizes, skillIcon} from "../Core/CoreSkills.js";
+import {card, element, groupSkills, measureGrid, sizes, skillIcon} from "../Core/CoreSkills.js?v=2";
 
 const actions = document.getElementById("actions");
 const categories = document.querySelector(".categories");
 const search = document.querySelector(".skill-filter input");
 const status = actions.querySelector(".status");
 const controls = actions.querySelector(".skill-controls");
+const sectionTitle = actions.querySelector(".section-title");
 const views = controls.querySelector(".views");
 const viewKey = "ffxiv-guide-skill-view";
 let view = "list";
@@ -28,7 +29,7 @@ function measureControls() {
 new ResizeObserver(measureControls).observe(controls, {box: "border-box"});
 
 function revealStart() {
-	const offset = actions.getBoundingClientRect().top - modeStrip.getBoundingClientRect().bottom;
+	const offset = sectionTitle.getBoundingClientRect().bottom - modeStrip.getBoundingClientRect().bottom;
 	if (offset < 0) window.scrollBy({top: offset, behavior: "instant"});
 }
 
@@ -41,8 +42,7 @@ function select(group, active) {
 function buildSection(group) {
 	const section = element("section", "skill-section");
 	section.id = group.anchor;
-	const title = group.title === "Limit Break" ? group.title : group.title + " умения";
-	const heading = element("h3", "section-label", title);
+	const heading = element("h3", "section-label", group.heading);
 	heading.id = group.anchor + "_title";
 	section.setAttribute("aria-labelledby", heading.id);
 	section.append(heading);
@@ -84,10 +84,9 @@ function filter() {
 	}
 }
 
-function categoryButton(title, count, onClick) {
+function categoryButton(title, onClick) {
 	const button = element("button", "", title);
 	button.type = "button";
-	button.append(element("span", "", String(count)));
 	button.addEventListener("click", onClick);
 	return button;
 }
@@ -103,14 +102,21 @@ function show(nextMode, group = null) {
 		}
 		const groups = sections[mode];
 		container.replaceChildren(...groups.map(entry => entry.section));
-		const total = groups.reduce((sum, entry) => sum + entry.items.length, 0);
 		categories.replaceChildren(
-			categoryButton("Все", total, () => switchGroup(mode)),
-			...groups.map(entry => categoryButton(entry.title, entry.items.length, () => switchGroup(mode, entry)))
+			categoryButton("Все", () => switchGroup(mode)),
+			...groups.map(entry => {
+				const button = categoryButton(entry.tab, () => switchGroup(mode, entry));
+				button.title = entry.heading;
+				return button;
+			})
 		);
 	}
 	selected = group;
-	select(categories, categories.children[sections[mode].indexOf(group) + 1]);
+	const active = categories.children[sections[mode].indexOf(group) + 1];
+	select(categories, active);
+	if (categories.scrollWidth > categories.clientWidth) {
+		categories.scrollLeft = active.offsetLeft - (categories.clientWidth - active.offsetWidth) / 2;
+	}
 	search.value = "";
 	filter();
 }
@@ -154,9 +160,11 @@ function navigate(anchor, {keepSkill = false, fromCombo = false} = {}) {
 		const space = window.innerHeight - parseFloat(getComputedStyle(controls).top) - controls.offsetHeight;
 		article.scrollIntoView({block: fromCombo || article.offsetHeight + 32 > space ? "start" : "center"});
 	} else if (anchor === "anchor_pve_combo" || anchor === "anchor_hud") {
+		const target = document.getElementById(anchor);
+		if (!target) return;
 		if (mode !== "pve") show("pve");
 		syncModeUrl();
-		document.getElementById(anchor).scrollIntoView();
+		target.scrollIntoView();
 	} else if (anchor === "pve" || anchor === "pvp") {
 		show(anchor);
 	}
@@ -215,9 +223,11 @@ function renderDirectory() {
 		list.scrollTop = 0;
 	}
 
-	tabs.replaceChildren(...groups.map(group =>
-		categoryButton(group.title, group.items.length, () => showLinks(group))
-	));
+	tabs.replaceChildren(...groups.map(group => {
+		const button = categoryButton(group.title, () => showLinks(group));
+		button.append(element("span", "", String(group.items.length)));
+		return button;
+	}));
 	const top = controls.getBoundingClientRect().bottom;
 	const visible = groups.find(group => !group.section.hidden && group.section.getBoundingClientRect().bottom > top);
 	showLinks(selected || visible || groups[0]);
@@ -282,7 +292,7 @@ for (const button of views.querySelectorAll("button")) {
 export function initSkillPanel(db) {
 	sections = groupSkills(db, JOB.role);
 	if (!sections.pve[0].items.length) throw new Error("Нет активных умений " + JOB.code);
-	if (!sections.pve[1].items.length) {
+	if (!sections.pve.some(group => group.attribute === "db-role-action" && group.items.length)) {
 		const warning = element("p", "context", "Не удалось загрузить ролевые умения. Обновите страницу.");
 		status.before(warning);
 	}
@@ -304,9 +314,11 @@ export function initSkillPanel(db) {
 	document.addEventListener("jobguide:skill-selected", followLocation);
 
 	// Описания комбо и шкалы загружаются независимо от списка умений.
+	const combo = document.getElementById("anchor_pve_combo");
+	const hud = document.getElementById("anchor_hud");
 	const guide = Promise.all([
-		loadCombos(document.getElementById("anchor_pve_combo"), registry, skillLink),
-		loadHUD(document.getElementById("anchor_hud"), sections.pve, skillLink),
+		combo && JOB.files.combo && loadCombos(combo, registry, skillLink),
+		hud && JOB.files.hud && loadHUD(hud, sections.pve, skillLink),
 	]);
 	if (!getSkillKeyFromUrl() && ["#anchor_hud", "#anchor_pve_combo"].includes(location.hash)) {
 		const hash = location.hash;
