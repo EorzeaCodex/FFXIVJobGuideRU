@@ -18,15 +18,18 @@ toggle.innerHTML = `
 	</svg>`;
 
 let preference;
+
+// Читает сохранённую тему и применяет её в текущей вкладке.
 function readPreference() {
 	try {
 		preference = localStorage.getItem(key);
 	} catch {
-		// В приватном режиме хранилище может быть недоступно.
+		// Хранилище может быть недоступно.
 	}
 	applyTheme();
 }
 
+// Выбирает тему по настройке пользователя или системы.
 function applyTheme() {
 	const dark = preference === "dark" || (preference !== "light" && system.matches);
 	root.dataset.theme = dark ? "dark" : "light";
@@ -43,7 +46,7 @@ toggle.addEventListener("click", () => {
 	try {
 		localStorage.setItem(key, preference);
 	} catch {
-		// В этой вкладке переключатель продолжает работать.
+		// Тема изменится только в этой вкладке.
 	}
 });
 system.addEventListener("change", applyTheme);

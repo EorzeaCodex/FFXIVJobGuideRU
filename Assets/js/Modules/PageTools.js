@@ -5,24 +5,16 @@ tools.className = "page-tools";
 tools.setAttribute("role", "group");
 tools.setAttribute("aria-label", "Действия на странице");
 
-// Страницы задают доступные действия и иконки. В панели все действия — обычные кнопки.
-function takeButton(selector, title) {
-	const source = document.querySelector(selector);
-	if (!source) return null;
-	const button = document.createElement("button");
-	button.type = "button";
-	button.title = title;
-	button.setAttribute("aria-label", title);
+const source = document.querySelector(".nome_app_top");
+const top = source && document.createElement("button");
+if (top) {
+	top.type = "button";
+	top.title = "Наверх";
+	top.setAttribute("aria-label", top.title);
 	const image = source.querySelector("img");
 	image.alt = "";
-	button.append(image);
+	top.append(image);
 	source.remove();
-	return button;
-}
-
-const top = takeButton(".nome_app_top", "Наверх");
-const search = takeButton("div#floatingSearchBtn", "Поиск по умениям");
-if (top) {
 	top.className = "page-tools-top";
 	top.inert = true;
 	top.addEventListener("click", () => {
@@ -31,17 +23,14 @@ if (top) {
 	});
 	tools.append(top);
 }
-if (search) {
-	search.id = "floatingSearchBtn";
-	search.setAttribute("aria-haspopup", "dialog");
-	tools.append(search);
-}
 tools.append(themeToggle);
 const menu = document.querySelector(".jobguide_menu_wrapper");
 (menu || document.body).append(tools);
 
 const footer = document.querySelector(".footer_info");
 let footerOffset = 0;
+
+// Поднимает кнопки над подвалом и управляет кнопкой «Наверх».
 function positionTools() {
 	const offset = footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0;
 	const hideTop = window.scrollY < 200;

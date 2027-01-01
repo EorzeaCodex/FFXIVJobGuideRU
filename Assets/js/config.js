@@ -11,7 +11,6 @@ const CONFIG = {
 		ROOT: "/DB",
 		SKILLS: "Skills",
 		MENU: "Menu/Menu.json",
-		SKILL_MENU: "Menu/SkillMenu.json",
 		CHANGELOG: "changelog.json",
 		ROLE_ACTIONS: "Skills/RoleActions.json",
 		COMBO: "Combo",
@@ -30,25 +29,45 @@ const CONFIG = {
 	},
 	UI: {
 		MOBILE_BREAKPOINT: 1023, // px
-		SCROLL_OFFSET: 48, // px
-		SEARCH_DELAY: 300, // мс
 		PRELOADER_DELAY: 1200, // мс
 	},
 };
 
+// Собирает путь к файлу в базе сайта.
 function dbUrl(...parts) {
 	return [CONFIG.DB.ROOT.replace(/\/+$/, ""), ...parts].join("/");
 }
 
+// Собирает адрес ресурса на CDN.
 function cdnUrl(...parts) {
 	return [CONFIG.SITE.CDN.replace(/\/+$/, ""), ...parts].join("/");
 }
 
-function getIconUrl(iconPath) {
-	if (!iconPath) return "";
-	if (iconPath.startsWith("/") || /^https?:\/\//i.test(iconPath)) return iconPath;
-	return cdnUrl(CONFIG.CDN.ICONS, iconPath);
+// Принимает ссылки на задания и патчи только с официального Lodestone.
+function isLodestoneUrl(value) {
+	return typeof value === "string" && /^https:\/\/(?:eu|na|jp|de|fr)\.finalfantasyxiv\.com\/lodestone\//i.test(value);
 }
 
-// Общие настройки и функции доступны классическим скриптам Core и DEVTools.
-Object.assign(globalThis, {CONFIG, dbUrl, cdnUrl, getIconUrl});
+// Разрешает коды профессий и внутренние пути меню.
+function isMenuLink(value) {
+	return typeof value === "string" && (/^[A-Z]{3}$/.test(value) || /^\/(?!\/)[^\s\\]*$/.test(value));
+}
+
+// Проверяет путь к иконке после разрешения относительных сегментов.
+function getIconUrl(iconPath) {
+	if (typeof iconPath !== "string" || !iconPath || /[\\\x00-\x1f]/.test(iconPath) || iconPath.startsWith("//")) return "";
+	const base = cdnUrl(CONFIG.CDN.ICONS, "");
+	if (/^[\w-]+\.png$/i.test(iconPath)) return base + iconPath;
+	try {
+		if (iconPath.startsWith("/")) {
+			const local = new URL(iconPath, CONFIG.SITE.URL);
+			return local.pathname.startsWith("/Assets/images/") ? iconPath : "";
+		}
+		const remote = new URL(iconPath, base);
+		return remote.href.startsWith(base) ? remote.href : "";
+	} catch {
+		return "";
+	}
+}
+
+Object.assign(globalThis, {CONFIG, dbUrl, cdnUrl, getIconUrl, isLodestoneUrl, isMenuLink});

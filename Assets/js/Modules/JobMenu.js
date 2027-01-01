@@ -1,50 +1,47 @@
-function initMobileMenu(menu, skills, mobile) {
+// Настраивает раскрытие и закрытие мобильного меню.
+function initMobileMenu(menu, mobile) {
 	const bar = document.createElement("div");
 	bar.className = "mobile-menu";
-	const panels = new Map();
-	function addPanel(label, panel, icon) {
-		const button = document.createElement("button");
-		button.type = "button";
-		button.innerHTML = `<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"
-			fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-			<path d="${icon}"/></svg>${label}`;
-		button.setAttribute("aria-expanded", "false");
-		button.addEventListener("click", () => toggle(panel.classList.contains("mobile-open") ? null : panel));
-		bar.append(button);
-		panels.set(panel, button);
+	const button = document.createElement("button");
+	button.type = "button";
+	button.innerHTML = `<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"
+		fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+		<path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Профессии`;
+	bar.append(button);
+
+	// Обновляет видимость меню и состояние кнопки.
+	function setOpen(open) {
+		menu.classList.toggle("mobile-open", open);
+		button.setAttribute("aria-expanded", String(open));
 	}
-	function toggle(active) {
-		for (const [panel, button] of panels) {
-			panel.classList.toggle("mobile-open", panel === active);
-			button.setAttribute("aria-expanded", String(panel === active));
-		}
-	}
-	addPanel("Профессии", menu, "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z");
-	if (skills) addPanel("Умения", skills, "M14 2 4 14h7l-1 8 10-12h-7z");
+	button.addEventListener("click", () => setOpen(!menu.classList.contains("mobile-open")));
+
+	// Добавляет кнопку меню только на узких экранах.
 	function sync() {
-		toggle(null);
+		setOpen(false);
 		if (mobile.matches) menu.prepend(bar);
 		else bar.remove();
 	}
 	sync();
 	mobile.addEventListener("change", sync);
-	document.addEventListener("click", (event) => {
-		if (!mobile.matches || bar.contains(event.target)) return;
-		if (event.target.closest("a, .page-tools") || (!menu.contains(event.target) && !skills?.contains(event.target))) toggle(null);
+	document.addEventListener("click", event => {
+		if (!menu.classList.contains("mobile-open")) return;
+		if (!menu.contains(event.target) || event.target.closest("a, .page-tools")) setOpen(false);
 	});
-	document.addEventListener("keydown", (event) => {
-		if (event.key !== "Escape" || !mobile.matches) return;
-		bar.querySelector('[aria-expanded="true"]')?.focus();
-		toggle(null);
+	document.addEventListener("keydown", event => {
+		if (event.key !== "Escape" || !menu.classList.contains("mobile-open")) return;
+		setOpen(false);
+		button.focus();
 	});
 }
 
-// Общий список ссылок для верхней панели и мобильного меню.
+// Группирует ссылки по ролям и отмечает текущую профессию.
 function createJobNavigation(groups, currentJob) {
 	const nav = document.createElement("nav");
 	nav.className = "job-nav";
 	nav.setAttribute("aria-label", "Профессии и разделы сайта");
 
+	// Создаёт иконку меню заданного размера.
 	function icon(src, size) {
 		const image = document.createElement("img");
 		image.src = src;
@@ -55,7 +52,7 @@ function createJobNavigation(groups, currentJob) {
 	}
 
 	for (const category of groups) {
-		const jobs = category.jobs.filter((job) => !job.hidden);
+		const jobs = category.jobs.filter(job => job && !job.hidden && isMenuLink(job.link));
 		if (!jobs.length) continue;
 
 		const group = document.createElement("div");
@@ -68,7 +65,8 @@ function createJobNavigation(groups, currentJob) {
 		trigger.type = "button";
 		trigger.setAttribute("aria-controls", list.id);
 		trigger.setAttribute("aria-expanded", "false");
-		if (category.icon) trigger.append(icon(category.icon, 22));
+		const iconPath = getIconUrl(category.icon);
+		if (iconPath) trigger.append(icon(iconPath, 22));
 		trigger.append(category.name);
 
 		const heading = document.createElement("span");
@@ -89,10 +87,12 @@ function createJobNavigation(groups, currentJob) {
 	return nav;
 }
 
+// Настраивает управление меню мышью и клавиатурой.
 function initDesktopMenu(nav, mobile) {
 	let active = null;
 	let preview = false;
 
+	// Переключает группу и запоминает, открыта ли она наведением.
 	function open(button, onHover = false) {
 		active?.setAttribute("aria-expanded", "false");
 		active = button;
@@ -143,17 +143,18 @@ function initDesktopMenu(nav, mobile) {
 	mobile.addEventListener("change", () => open(null));
 }
 
-export async function initJobMenu(menu, skills, currentJob) {
+// Загружает меню для текущего типа страницы.
+export async function initJobMenu(menu) {
 	const mobile = window.matchMedia(`(max-width: ${CONFIG.UI.MOBILE_BREAKPOINT}px)`);
 	const type = menu.dataset.menuType;
-	initMobileMenu(menu, skills, mobile);
+	initMobileMenu(menu, mobile);
 
 	try {
 		const response = await fetch(dbUrl(CONFIG.DB.MENU));
 		if (!response.ok) throw new Error(`HTTP ${response.status}`);
 		const data = await response.json();
 		if (!Array.isArray(data[type])) throw new Error(`Нет раздела ${type}`);
-		const nav = createJobNavigation([...data[type], ...(data.Links ?? [])], currentJob);
+		const nav = createJobNavigation([...data[type], ...(data.Links ?? [])], document.body.id);
 		initDesktopMenu(nav, mobile);
 		menu.append(nav);
 	} catch (error) {

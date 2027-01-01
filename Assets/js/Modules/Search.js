@@ -1,3 +1,4 @@
+// Кодирует ключ умения в Base64 с поддержкой кириллицы.
 const safeBtoa = (str) => {
 	const bytes = new TextEncoder().encode(str);
 	let result = "";
@@ -7,23 +8,8 @@ const safeBtoa = (str) => {
 	return btoa(result);
 };
 
+// Подключает поиск, если он включён в настройках.
 export function initMenuSearch() {
-	// Local Search
-	const searchInput = document.getElementById("searchInput");
-	if (searchInput) {
-		searchInput.addEventListener("input", (e) => {
-			const query = e.target.value.toLowerCase();
-			document.querySelectorAll("tbody[data-search='true'] tr").forEach((row) => {
-				const nameEl = row.querySelector(".skill p strong:not(.blu_number)");
-				const numberEl = row.querySelector(".blu_number");
-
-				const skillName = nameEl ? nameEl.textContent.toLowerCase() : "";
-				const skillNumber = numberEl ? numberEl.textContent.toLowerCase() : "";
-
-				row.style.display = skillName.includes(query) || skillNumber.includes(query) ? "" : "none";
-			});
-		});
-	}
 	const launcher = document.querySelector(".guide-search, #floatingSearchBtn");
 	if (!launcher) return;
 	if (!CONFIG.FEATURES.GLOBAL_SEARCH) {
@@ -44,22 +30,23 @@ const roleNames = {
 	Gathering: "Disciples of the Land",
 };
 
+// Находит роль профессии в реестре.
 function jobRole(code) {
 	return typeof JOBS !== "undefined" ? JOBS[code]?.role : undefined;
 }
 
+// Выбирает палитру поиска по роли профессии.
 function finderRole(code) {
 	const role = jobRole(code);
 	if (["Tank", "Healer", "Craft", "Gathering"].includes(role)) return role.toLowerCase();
-	// В списке профессий Limited Job оформлены в цветах DPS.
 	return role && (role.endsWith("DPS") || role === "LimitedJob") ? "dps" : "";
 }
 
+// Создаёт окно поиска для страницы профессии.
 function createFinderDialog() {
 	const dialog = document.createElement("dialog");
 	dialog.className = "finder";
 	dialog.id = "searchPopup";
-	dialog.style.display = "none";
 	dialog.setAttribute("aria-label", "Поиск по умениям");
 	dialog.innerHTML = `
 		<div class="finder-panel">
@@ -85,15 +72,15 @@ function createFinderDialog() {
 	return dialog;
 }
 
+// Загружает каталог и проверяет статус ответа.
 async function fetchCatalog(url) {
 	const response = await fetch(url);
 	if (!response.ok) throw new Error(`HTTP ${response.status}: ${url}`);
 	return response.json();
 }
 
+// Собирает поиск по ремеслу и сбору из общих файлов умений.
 async function loadCraftCatalog() {
-	// У ремесленников одна общая база, у собирателей отдельная база только для Fisher.
-	const files = new Map();
 	const codes = [...document.querySelectorAll(".trades .profession[data-code]")].map(link => link.dataset.code);
 	if (!codes.length) {
 		for (const [code, job] of Object.entries(JOBS)) {
@@ -101,14 +88,14 @@ async function loadCraftCatalog() {
 		}
 	}
 	return Promise.all(codes.map(async jobCode => {
-		const {code, name, role, files: paths} = getJob(jobCode);
-		const url = `${paths.skills}?v=${CONFIG.VERSION.DB}`;
-		if (!files.has(url)) files.set(url, fetchCatalog(url));
-		const db = await files.get(url);
+		const {code, name, role, loadSkills} = getJob(jobCode);
+		const db = await loadSkills();
+
+		// Выбирает общее значение или вариант для текущей профессии.
 		const value = field => typeof field === "string" ? field : field?.[code];
 		const actions = [];
 		for (const [key, entry] of Object.entries(db)) {
-			const skill = value(entry.name);
+			const skill = value(entry?.name);
 			if (!skill) continue;
 			actions.push({
 				"db-skill": key,
@@ -122,6 +109,7 @@ async function loadCraftCatalog() {
 	}));
 }
 
+// Настраивает фильтры и управление поиском с клавиатуры.
 function initFinder(launcher) {
 	const pageRole = finderRole(document.body.id);
 	launcher.dataset.finderRole = pageRole;
@@ -144,10 +132,11 @@ function initFinder(launcher) {
 		`<button type="button" data-mode="${value}" aria-pressed="${!value}">${value || "Все"}</button>`
 	).join("");
 	const modes = root.querySelectorAll("[data-mode]");
-	let catalog, loading, selectedJob, timer;
+	let catalog, catalogSkills, loading, selectedJob, timer;
 	let mode = "", active = -1, matches = [];
 	let jobGroups = [], activeJob = null;
 
+	// Выделяет результат и при необходимости прокручивает к нему список.
 	function select(index, scroll = true) {
 		list.children[active]?.classList.remove("current");
 		active = index;
@@ -157,6 +146,7 @@ function initFinder(launcher) {
 		if (scroll) row.scrollIntoView({block: "nearest"});
 	}
 
+	// Применяет или снимает фильтр профессии.
 	function chooseJob(job) {
 		selectedJob = job;
 		root.dataset.finderRole = job?.palette || pageRole;
@@ -167,6 +157,7 @@ function initFinder(launcher) {
 		draw();
 	}
 
+	// Создаёт кнопку профессии с иконкой и названием.
 	function jobButton(job) {
 		const button = document.createElement("button");
 		button.type = "button";
@@ -178,6 +169,7 @@ function initFinder(launcher) {
 		return button;
 	}
 
+	// Группирует доступные профессии по ролям.
 	function showJobs(jobs) {
 		const groups = new Map();
 		for (const job of jobs) {
@@ -201,6 +193,7 @@ function initFinder(launcher) {
 		}
 	}
 
+	// Перемещает выбор стрелками с учётом переноса кнопок.
 	function navigateJobs(event) {
 		if (event.key === "Enter" && activeJob) {
 			event.preventDefault();
@@ -210,7 +203,6 @@ function initFinder(launcher) {
 		if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
 		event.preventDefault();
 
-		// В одной роли может быть несколько строк. Учитываем переносы и изменение ширины окна.
 		const rows = [];
 		for (const group of jobGroups) {
 			group.forEach((button, index) => {
@@ -230,6 +222,7 @@ function initFinder(launcher) {
 		activeJob.scrollIntoView({block: "nearest"});
 	}
 
+	// Создаёт строку результата со ссылкой и кнопкой копирования.
 	function skillRow(item) {
 		const row = document.createElement("li");
 		row.dataset.finderRole = finderRole(item.code);
@@ -256,7 +249,7 @@ function initFinder(launcher) {
 				document.dispatchEvent(new Event("jobguide:skill-selected"));
 			});
 		}
-		link.querySelector("img").src = getIconUrl(item.icon);
+		link.querySelector("img").src = getIconUrl(item.icon) || "/Assets/images/DoWDoM/Job/" + item.code + ".png";
 		link.querySelector("strong").textContent = item.skill;
 		link.querySelector("small").textContent = item.mode === "PvP" ? item.job : item.job + " · " + item.level;
 		const badge = link.querySelector("span");
@@ -277,7 +270,7 @@ function initFinder(launcher) {
 		return row;
 	}
 
-	// Частый запрос из одной буквы может вернуть сотни строк с иконками.
+	// Добавляет до 40 следующих результатов.
 	function appendResults() {
 		const start = list.children.length;
 		if (start < matches.length) list.append(...matches.slice(start, start + 40).map(skillRow));
@@ -287,20 +280,21 @@ function initFinder(launcher) {
 		if (list.scrollTop + list.clientHeight >= list.scrollHeight - 100) appendResults();
 	});
 
+	// Обновляет список профессий или умений по текущим фильтрам.
 	function draw() {
 		if (!catalog) return;
 		const query = input.value.trim().toLowerCase();
 		const grid = !query && !selectedJob;
-		const jobs = selectedJob ? [selectedJob] : catalog;
 		let items;
 		if (grid) {
-			items = jobs.filter(job => !mode || job.skills.some(skill => skill.mode === mode));
+			items = catalog.filter(job => !mode || job.skills.some(skill => skill.mode === mode));
 		} else {
-			const skills = jobs.flatMap(job => job.skills).filter(skill => !mode || skill.mode === mode);
+			const source = selectedJob?.skills ?? catalogSkills;
+			const skills = mode ? source.filter(skill => skill.mode === mode) : source;
 			const number = query.match(/^(?:№|#)?\s*0*(\d+)$/)?.[1];
 			const spells = number ? skills.filter(skill => skill.code === "BLU" && skill.level === "№ " + number) : [];
 			const words = query.split(/\s+/);
-			items = spells.length ? spells : skills.filter(skill => words.every(word => skill.search.includes(word)));
+			items = spells.length ? spells : !query ? skills : skills.filter(skill => words.every(word => skill.search.includes(word)));
 		}
 		active = -1;
 		activeJob = null;
@@ -318,6 +312,7 @@ function initFinder(launcher) {
 		if (!grid && items.length) select(0, false);
 	}
 
+	// При первом поиске загружает каталог и готовит строки для поиска.
 	async function loadCatalog() {
 		if (catalog || loading) return;
 		loading = true;
@@ -327,17 +322,27 @@ function initFinder(launcher) {
 			const data = crafting
 				? await loadCraftCatalog()
 				: await fetchCatalog(cdnUrl(CONFIG.CDN.SEARCH) + "?v=" + Date.now());
-			catalog = data.map(job => ({
-				...job,
-				palette: finderRole(job.page_job),
-				skills: job.skills.map(skill => ({
-					...skill,
-					code: job.page_job,
-					job: job.job,
-					mode: crafting ? skill.mode : skill["db-skill"].startsWith("PVP Skill ") ? "PvP" : "PvE",
-					search: [skill.skill, job.job, job.page_job].join(" ").toLowerCase(),
-				})),
-			}));
+			const jobs = [];
+			for (const job of data) {
+				if (typeof job?.page_job !== "string" || !Object.hasOwn(JOBS, job.page_job) ||
+					typeof job.job !== "string" || !Array.isArray(job.skills)) continue;
+				const skills = [];
+				for (const skill of job.skills) {
+					const key = skill?.["db-skill"];
+					if (typeof key !== "string" || !key || typeof skill.skill !== "string" || !skill.skill) continue;
+					skills.push({
+						...skill,
+						code: job.page_job,
+						job: job.job,
+						mode: crafting ? skill.mode : key.startsWith("PVP Skill ") ? "PvP" : "PvE",
+						search: [skill.skill, job.job, job.page_job].join(" ").toLowerCase(),
+					});
+				}
+				if (skills.length) jobs.push({...job, palette: finderRole(job.page_job), skills});
+			}
+			if (!jobs.length) throw new Error("В каталоге нет умений");
+			catalog = jobs;
+			catalogSkills = jobs.flatMap(job => job.skills);
 		} catch (error) {
 			console.error("Ошибка загрузки поиска", error);
 			count.textContent = "";
@@ -349,6 +354,7 @@ function initFinder(launcher) {
 		if (!dialog || dialog.open) draw();
 	}
 
+	// Меняет режим и сбрасывает несовместимый фильтр профессии.
 	function setMode(value) {
 		mode = value;
 		for (const button of modes) button.setAttribute("aria-pressed", button.dataset.mode === mode);
@@ -357,6 +363,7 @@ function initFinder(launcher) {
 		input.focus();
 	}
 
+	// Раскрывает или сворачивает встроенный поиск.
 	function setExpanded(expanded) {
 		panel.hidden = !expanded;
 		toggle.setAttribute("aria-expanded", expanded);
@@ -364,6 +371,7 @@ function initFinder(launcher) {
 		if (expanded && !catalog) loadCatalog();
 	}
 
+	// Открывает поиск и переводит фокус в поле ввода.
 	function openSearch() {
 		if (!dialog) {
 			setExpanded(true);
@@ -371,7 +379,6 @@ function initFinder(launcher) {
 			return;
 		}
 		if (dialog.open) return;
-		dialog.style.display = "block";
 		dialog.showModal();
 		document.body.classList.add("no-scroll");
 		input.value = "";
@@ -431,7 +438,7 @@ function initFinder(launcher) {
 			toggle.focus({preventScroll: true});
 		});
 		document.addEventListener("click", event => {
-			// После выбора профессии draw() уже заменил нажатую кнопку в списке.
+			// После перерисовки нажатой кнопки уже нет в DOM.
 			if (!panel.hidden && !event.composedPath().includes(root)) setExpanded(false);
 		});
 		return;
@@ -442,21 +449,9 @@ function initFinder(launcher) {
 		if (event.target === dialog) dialog.close();
 	});
 	dialog.addEventListener("close", () => {
-		dialog.style.display = "none";
 		list.replaceChildren();
 		matches = [];
 		document.body.classList.remove("no-scroll");
 	});
-	if (launcher.tagName !== "BUTTON") {
-		launcher.tabIndex = 0;
-		launcher.setAttribute("role", "button");
-		launcher.setAttribute("aria-label", "Поиск по умениям");
-		launcher.addEventListener("keydown", event => {
-			if (event.key === "Enter" || event.key === " ") {
-				event.preventDefault();
-				openSearch();
-			}
-		});
-	}
 	launcher.addEventListener("click", openSearch);
 }

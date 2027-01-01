@@ -1,28 +1,21 @@
-import "./config.js";
-import "./Modules/PageTools.js?v=skills";
-import {activateTab, initNavigation, initGSMenu} from "./Modules/Navigation.js";
-import {initMenuSearch} from "./Modules/Search.js?v=2";
-import {initPreloader} from "./Modules/Preloader.js";
+import "./config.js?v=3";
+import "./Modules/PageTools.js?v=2";
+import {initNavigation} from "./Modules/Navigation.js?v=3";
+import {initMenuSearch} from "./Modules/Search.js?v=4";
+import {initPreloader} from "./Modules/Preloader.js?v=2";
 import {Snowfall} from "./Modules/Snowfall.js";
 
-// CoreDB переключает вкладку при переходе по ссылке на умение.
-window.activateTab = activateTab;
-
-// Loader
 document.addEventListener("DOMContentLoaded", () => {
-	document.querySelectorAll("img[data-cdn-icon]").forEach((img) => {
-		img.src = getIconUrl(img.dataset.cdnIcon);
-	});
 	initPreloader();
 	initGlobal();
 	initJobStory();
 	initNavigation();
 	initMenuSearch();
 	initWARNING();
-	initGSMenu();
 	if (CONFIG.FEATURES.SNOWFALL) Snowfall();
 });
 
+// Открывает полный текст истории профессии в диалоге.
 function initJobStory() {
 	const story = document.querySelector(".job-intro .job-story");
 	if (!story) return;
@@ -37,6 +30,7 @@ function initJobStory() {
 	toggle.textContent = "Читать полностью";
 	story.append(text, toggle);
 
+	// Показывает кнопку чтения, если текст не помещается.
 	function updateToggle() {
 		toggle.hidden = text.scrollHeight <= text.clientHeight;
 	}
@@ -67,7 +61,7 @@ function initJobStory() {
 
 let changelog;
 
-// Дата в шапке и журнал на главной используют один ответ.
+// Использует один запрос для даты патча и журнала изменений.
 export function loadChangelog() {
 	return changelog ??= fetch(`${dbUrl(CONFIG.DB.CHANGELOG)}?v=${Date.now()}`).then((response) => {
 		if (!response.ok) throw new Error(`changelog.json HTTP ${response.status}`);
@@ -75,28 +69,20 @@ export function loadChangelog() {
 	});
 }
 
+// Заполняет ссылку на патч и подвал страницы.
 function initGlobal() {
 	loadChangelog()
 		.then((data) => {
 			const latestPatch = data.at(-1);
 			if (!latestPatch) return;
-			const linkUpdate = document.querySelector(".link_update");
 			const patchLink = document.querySelector(".skill-panel .patch");
 			if (patchLink) {
-				if (latestPatch.patch_link) patchLink.href = latestPatch.patch_link;
-				patchLink.textContent = "Патч " + latestPatch.patch_version + " · " + latestPatch.patch_date + (latestPatch.patch_link ? " ↗" : "");
+				const linked = isLodestoneUrl(latestPatch.patch_link);
+				if (linked) patchLink.href = latestPatch.patch_link;
+				else patchLink.removeAttribute("href");
+				patchLink.textContent = "Патч " + latestPatch.patch_version + " · " + latestPatch.patch_date + (linked ? " ↗" : "");
 				patchLink.hidden = false;
 			}
-			const patchInfo = document.getElementById("patch_info");
-
-			if (linkUpdate) linkUpdate.insertAdjacentHTML("afterbegin", `Обновление: ${latestPatch.patch_date} | Патч: ${latestPatch.patch_version} `);
-			if (patchInfo)
-				patchInfo.insertAdjacentHTML(
-					"afterbegin",
-					`Все описания основаны на активных умениях и бонусах, полученных на 100 уровне.<br/>
-                 Более подробную информацию об изменениях в активных и пассивных умениях можно найти 
-                 в примечаниях к <a target="_blank" href="${latestPatch.patch_link}">патчноутам</a>.`
-				);
 		})
 		.catch((err) => console.error("Ошибка загрузки changelog.json", err));
 
@@ -105,44 +91,48 @@ function initGlobal() {
 	if (footerInfo) {
 		footerInfo.innerHTML = `
 			<span>FINAL FANTASY XIV © SQUARE ENIX · <a href="https://support.eu.square-enix.com/rule.php?id=5383&amp;la=2&amp;tag=authc">Materials Usage Policy (Europe)</a></span>
-			<span><a href="https://github.com/EorzeaCodex/FFXIVJobGuideRU">${CONFIG.SITE.NAME}</a> © 2024–${year} Murakumo-JP and Morriganna Latrial</span>
+			<span><a data-site-name href="https://github.com/EorzeaCodex/FFXIVJobGuideRU"></a> © 2024–${year} Murakumo-JP and Morriganna Latrial</span>
 			<span>
 				Code — <a href="https://github.com/EorzeaCodex/FFXIVJobGuideRU/blob/main/LICENSE">MIT</a> ·
 				Translation and documentation — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
 			</span>
 		`;
+		footerInfo.querySelector("[data-site-name]").textContent = CONFIG.SITE.NAME;
 	}
 }
 
-// WARNING
+// Показывает включённое в настройках уведомление сайта.
 function initWARNING() {
 	if (!CONFIG.FEATURES.WARNING) return;
+
+	// Запоминает закрытие уведомления на заданный срок.
 	const setCookie = (name, value, days) => {
 		const date = new Date();
 		date.setTime(date.getTime() + days * 86400000);
 		document.cookie = `${name}=${value};expires=${date.toUTCString()};path=/`;
 	};
+
+	// Читает значение cookie по имени.
 	const getCookie = (name) =>
 		document.cookie
 			.split("; ")
 			.find((c) => c.startsWith(`${name}=`))
 			?.split("=")[1] || null;
 
+	// Скрывает уведомление на неделю после закрытия.
 	const showErrorInfo = (info) => {
-		const warnHTML = `<div class="error_info" id="warnInfo"><h5>Важная информация!</h5><span id="closeInfo">✖</span><p>${info}</p></div>`;
-		document.querySelectorAll(".job_skil_list, .warn_info").forEach((el) => el.insertAdjacentHTML("afterbegin", warnHTML));
-
-		const warnInfoEl = document.getElementById("warnInfo");
-		const closeInfoEl = document.getElementById("closeInfo");
-
-		if (getCookie("warnInfoHidden") === "true" && warnInfoEl) warnInfoEl.classList.add("hidden");
-
-		if (closeInfoEl && warnInfoEl) {
-			closeInfoEl.addEventListener("click", () => {
-				warnInfoEl.classList.add("hidden");
-				setCookie("warnInfoHidden", "true", 7);
-			});
-		}
+		const container = document.querySelector(".warn_info");
+		if (!container || getCookie("warnInfoHidden") === "true") return;
+		const warning = document.createElement("div");
+		warning.id = "warnInfo";
+		warning.className = "error_info";
+		warning.innerHTML = '<h5>Важная информация!</h5><span id="closeInfo">✖</span><p></p>';
+		warning.querySelector("p").textContent = info;
+		warning.querySelector("#closeInfo").addEventListener("click", () => {
+			warning.remove();
+			setCookie("warnInfoHidden", "true", 7);
+		});
+		container.prepend(warning);
 	};
 	showErrorInfo("Error");
 }

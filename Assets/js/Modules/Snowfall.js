@@ -1,4 +1,4 @@
-// For the new year
+// Запускает снегопад поверх страницы.
 export function Snowfall() {
 	const canvas = document.createElement("canvas");
 	canvas.id = "snowCanvas";
@@ -31,6 +31,7 @@ export function Snowfall() {
 	const flakeCount = 69;
 	const flakes = Array.from({length: flakeCount}, () => createFlake());
 
+	// Задаёт снежинке случайные размеры, положение и скорость.
 	function createFlake() {
 		return {
 			x: Math.random() * width,
@@ -53,6 +54,7 @@ export function Snowfall() {
 	const snowflakeImg = new Image();
 	snowflakeImg.src = URL.createObjectURL(new Blob([svgString], {type: "image/svg+xml;charset=utf-8"}));
 
+	// Перемещает и рисует снежинки в каждом кадре.
 	function animate() {
 		ctx.clearRect(0, 0, width, height);
 		flakes.forEach((flake) => {

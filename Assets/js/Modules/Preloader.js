@@ -1,17 +1,13 @@
-import {activateTab} from "./Navigation.js";
-
-// Preloader
+// Планирует скрытие заставки после загрузки страницы.
 export function initPreloader() {
+	// Снимает блокировку прокрутки после заданной задержки.
 	function hidePreloader() {
 		setTimeout(() => {
 			const preloader = document.getElementById("page-preloader");
 			if (preloader && !preloader.classList.contains("done")) {
 				preloader.classList.add("done");
 				document.body.style.overflowY = "visible";
-				document.body.style.paddingRight = "0px";
 			}
-			const hash = location.hash.substring(1);
-			if (hash) activateTab(hash);
 		}, CONFIG.UI.PRELOADER_DELAY);
 	}
 

@@ -1,9 +1,10 @@
-import {loadChangelog} from "../main.js?v=3";
+import {loadChangelog} from "../main.js?v=5";
 
 const journal = document.querySelector(".journal");
 const updates = journal.querySelector(".updates");
 const template = document.getElementById("update");
 
+// Добавляет запись о патче в журнал на главной.
 function addUpdate(patch) {
 	const entry = template.content.cloneNode(true);
 	const date = entry.querySelector("time");
@@ -17,7 +18,7 @@ function addUpdate(patch) {
 		item.textContent = text.replace(/^-\s*/, "");
 		list.append(item);
 	}
-	if (patch.patch_link) {
+	if (isLodestoneUrl(patch.patch_link)) {
 		const link = entry.querySelector("a");
 		link.href = patch.patch_link;
 		link.hidden = false;
