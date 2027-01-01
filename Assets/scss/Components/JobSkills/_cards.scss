@@ -105,6 +105,9 @@ $phone: 540px;
 		line-height: 16px;
 	}
 	.summary {
+		--skill-divider: color-mix(in srgb, var(--muted) 30%, transparent);
+		--identity-gap: 12px;
+		@media (max-width: $phone) { --identity-gap: 7px; }
 		container-type: inline-size;
 		background: var(--summary);
 		padding: 17px 20px;
@@ -136,9 +139,19 @@ $phone: 540px;
 		}
 	}
 	.identity {
-		display: flex;
-		align-items: flex-start;
-		gap: 10px;
+		@include row(var(--identity-gap));
+		> .badge {
+			// Видимая часть иконки 50 × 50, остальное — поля рамки и тень.
+			width: 60px;
+			height: 60px;
+			margin: -2px -5px -6px;
+			&::after { background-image: url(art.$skill-icon-top2x); }
+		}
+		> div {
+			min-width: 0;
+			border-left: 1px solid var(--skill-divider);
+			padding-left: var(--identity-gap);
+		}
 		h3 {
 			font-size: 18px;
 			line-height: 1.25;
@@ -152,7 +165,15 @@ $phone: 540px;
 			margin-top: 4px;
 			font-size: 13px;
 			color: var(--muted);
-			img { width: 19px; height: 19px; }
+			&:has(img) { margin-top: 2px; }
+			img { width: 28px; height: 28px; }
+			@container (width < 310px) {
+				&:has(img + img) {
+					column-gap: 2px;
+					img { width: 24px; height: 24px; }
+					.level + .type { margin-left: 3px; padding-left: 6px; }
+				}
+			}
 			.level { font-weight: 600; white-space: nowrap; }
 		}
 		.quest {
@@ -168,11 +189,11 @@ $phone: 540px;
 			&[data-type="Limit Break"] { color: var(--gold); }
 			white-space: nowrap;
 		}
-		.level + .type::before {
-			content: "·";
-			margin-right: 5px;
-			color: var(--muted);
+		.ordinal, .level + .type {
+			padding-left: 10px;
+			background: linear-gradient(var(--skill-divider), var(--skill-divider)) left center / 1px 1em no-repeat;
 		}
+		.level + .type { margin-left: 4px; }
 		.ordinal {
 			display: inline-block;
 			margin-left: 9px;
@@ -187,11 +208,13 @@ $phone: 540px;
 	.summary dl {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		margin-top: 12px;
+		margin-top: 9px;
+		padding-top: 9px;
+		background: linear-gradient(90deg, transparent, var(--skill-divider) 12% 88%, transparent) top / 100% 1px no-repeat;
 		text-align: center;
 		&:has(.cost) { grid-template-columns: 1.15fr 1.25fr 1fr 1fr .85fr; }
 		.cost dd { color: var(--accent); white-space: nowrap; }
-		> div + div { border-left: 1px solid var(--stroke); }
+		> div + div { border-left: 1px solid var(--skill-divider); }
 		dt { font-size: 12px; color: var(--muted); }
 		dd {
 			@include row(4px);
@@ -253,17 +276,13 @@ $phone: 540px;
 		}
 	}
 	.skills[data-view="grid"] .summary { border-bottom: 1px solid var(--stroke); }
-	.identity > div { min-width: 0; }
 	.identity .meta:empty { display: none; }
 	@media (width < $stack) {
 		.summary { border-bottom: 1px solid var(--stroke); }
 	}
 	@media (max-width: $phone) {
 		.summary, .description { padding: 14px; }
-		.identity {
-			gap: 7px;
-			h3 { font-size: 16px; }
-		}
+		.identity h3 { font-size: 16px; }
 	}
 	@container (width < 370px) {
 		.summary dl:has(.cost) {

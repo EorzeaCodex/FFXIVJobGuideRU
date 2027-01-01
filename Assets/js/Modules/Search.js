@@ -94,9 +94,14 @@ async function fetchCatalog(url) {
 async function loadCraftCatalog() {
 	// У ремесленников одна общая база, у собирателей отдельная база только для Fisher.
 	const files = new Map();
-	const links = [...document.querySelectorAll(".trades .profession[data-code]")];
-	return Promise.all(links.map(async link => {
-		const {code, name, role, files: paths} = getJob(link.dataset.code);
+	const codes = [...document.querySelectorAll(".trades .profession[data-code]")].map(link => link.dataset.code);
+	if (!codes.length) {
+		for (const [code, job] of Object.entries(JOBS)) {
+			if (job.role === "Craft" || job.role === "Gathering") codes.push(code);
+		}
+	}
+	return Promise.all(codes.map(async jobCode => {
+		const {code, name, role, files: paths} = getJob(jobCode);
 		const url = `${paths.skills}?v=${CONFIG.VERSION.DB}`;
 		if (!files.has(url)) files.set(url, fetchCatalog(url));
 		const db = await files.get(url);
@@ -130,6 +135,10 @@ function initFinder(launcher) {
 	const count = root.querySelector(".finder-count");
 	const feedback = root.querySelector(".finder-feedback");
 	const crafting = launcher.dataset.catalog === "crafting";
+	if (crafting && dialog) {
+		input.placeholder = "Умение или профессия";
+		input.setAttribute("aria-label", "Название умения или профессии");
+	}
 	const filters = crafting ? ["", "DoH", "DoL"] : ["", "PvE", "PvP"];
 	root.querySelector(".finder-modes").innerHTML = filters.map(value =>
 		`<button type="button" data-mode="${value}" aria-pressed="${!value}">${value || "Все"}</button>`

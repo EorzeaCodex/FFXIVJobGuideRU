@@ -1,0 +1,80 @@
+@use "cards";
+
+@mixin discipline($role, $accent, $bright, $base, $shade) {
+	[data-finder-role="#{$role}"] {
+		--finder-base: #{$accent};
+		--finder-accent: #{$bright};
+		a span {
+			color: var(--finder-accent);
+			background: color-mix(in srgb, var(--finder-base) 42%, transparent);
+		}
+	}
+
+	body:has(> .job_#{$role}) {
+		.hero {
+			--hero-base: #{$base};
+			--hero-shade: #{rgba($shade, .94)};
+			--hero-mobile: #{rgba($shade, .88)};
+			--hero-fade: #{rgba($shade, .8)};
+			.job-role { color: $bright; }
+			.job-story { background: rgba($base, .68); color: #fff; }
+		}
+		.job-story-dialog {
+			background: $base;
+			&, .story-heading { border-color: rgba($bright, .3); }
+			.story-heading { background: $shade; }
+		}
+		:is(.mode-strip, .skill-panel, .picker, .job-guide) {
+			--accent: #{$accent};
+			--tint: color-mix(in srgb, var(--accent) 13%, white);
+			--ink: #{$base};
+			--text: color-mix(in srgb, var(--ink) 80%, white);
+			--muted: color-mix(in srgb, var(--ink) 65%, white);
+			--stroke: color-mix(in srgb, var(--accent) 19%, #f8f8f8);
+			--summary: color-mix(in srgb, var(--accent) 4%, white);
+		}
+		:root[data-theme="dark"] & {
+			:is(.mode-strip, .skill-panel, .picker, .job-guide) {
+				--accent: #{$bright};
+				--tint: color-mix(in srgb, var(--accent) 19%, #{$base});
+				--ink: color-mix(in srgb, var(--accent) 16%, white);
+				--text: color-mix(in srgb, var(--accent) 24%, #e6e6e6);
+				--muted: color-mix(in srgb, var(--accent) 35%, #b4b4b4);
+				--stroke: color-mix(in srgb, var(--accent) 24%, #{$base});
+				--surface: color-mix(in srgb, var(--accent) 6%, #181a20);
+				--summary: color-mix(in srgb, var(--accent) 12%, #181a20);
+			}
+			.mode-strip, .section-title, .skill-controls {
+				background: $base;
+				color: var(--text);
+			}
+		}
+	}
+}
+
+@include discipline(craft, #65439c, #cdb5ff, #1c182c, #2c2241);
+@include discipline(gathering, #806327, #f3cf86, #241f17, #392d1e);
+
+.job-trade {
+	.job-heading {
+		--role-space: 204px;
+		width: min(560px, 100%);
+	}
+	.job-quests {
+		grid-template-columns: 1fr;
+		@media (width > cards.$phone) { justify-items: start; }
+	}
+	// У ремесленников и собирателей из параметров есть только стоимость и перезарядка.
+	.summary dl {
+		@include cards.row(6px 12px);
+		flex-wrap: wrap;
+		margin-top: 6px;
+		> div { @include cards.row(6px); }
+		> div + div { padding-left: 12px; }
+		@container (width >= 340px) { margin-left: calc(50px + 2 * var(--identity-gap) + 1px); }
+	}
+	.guide-pair {
+		@media (width > 600px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		> div { margin-top: 0; }
+	}
+}

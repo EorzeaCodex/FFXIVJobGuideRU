@@ -1,4 +1,4 @@
-import {card, element, groupSkills, measureGrid, sizes, skillIcon} from "../Core/CoreSkills.js?v=7";
+import {card, element, groupSkills, measureGrid, sizes, skillIcon} from "../Core/CoreSkills.js?v=8";
 
 const actions = document.getElementById("actions");
 const guideContent = document.getElementById("guide-content");
@@ -61,6 +61,8 @@ function buildSection(group) {
 		anchors.set(skill.anchor, {group, article});
 	});
 	section.append(grid);
+	const note = actions.querySelector(`template[data-after="${group.anchor}"]`);
+	if (note) section.append(note.content.cloneNode(true));
 	group.section = section;
 	group.grid = grid;
 	anchors.set(group.anchor, {group});
@@ -112,7 +114,7 @@ function show(nextMode, group = null) {
 		if (pveGuide) pveGuide.hidden = mode !== "pve";
 		for (const link of document.querySelectorAll(".mode-strip a")) link.hidden = mode !== "pve";
 		for (const el of actions.querySelectorAll("[db-value]")) {
-			el.hidden = el.getAttribute("db-value") !== (mode === "skill" ? "Update" : mode.toUpperCase() + " Update");
+			el.hidden = mode !== "skill" && el.getAttribute("db-value") !== mode.toUpperCase() + " Update";
 		}
 		const groups = sections[mode];
 		container.replaceChildren(...groups.map(entry => entry.section));

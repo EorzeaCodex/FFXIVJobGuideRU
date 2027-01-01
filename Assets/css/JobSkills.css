@@ -136,6 +136,72 @@
   --image-width: 116.2790697674%;
 }
 
+#CRP .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_crp.jpg");
+  --title-width: 69%;
+  --image-width: 144.9275362319%;
+}
+
+#BSM .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_bsm.jpg");
+  --title-width: 74%;
+  --image-width: 135.1351351351%;
+}
+
+#ARM .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_arm.jpg");
+  --title-width: 59%;
+  --image-width: 169.4915254237%;
+}
+
+#GSM .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_gsm.jpg");
+  --title-width: 68%;
+  --image-width: 147.0588235294%;
+}
+
+#LTW .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_ltw.jpg");
+  --title-width: 95%;
+  --image-width: 105.2631578947%;
+}
+
+#WVR .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_wvr.jpg");
+  --title-width: 51%;
+  --image-width: 196.0784313725%;
+}
+
+#ALC .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_alc.jpg");
+  --title-width: 69%;
+  --image-width: 144.9275362319%;
+}
+
+#CUL .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_cul.jpg");
+  --title-width: 74%;
+  --image-width: 135.1351351351%;
+}
+
+#MIN .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_min.jpg");
+  --title-width: 42%;
+  --image-width: 238.0952380952%;
+}
+
+#BTN .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_btn.jpg");
+  --title-width: 60%;
+  --image-width: 166.6666666667%;
+}
+
+#FSH .hero {
+  --job-art: url("/Assets/images/JobHaider/haider_fsh.jpg");
+  --title-width: 43%;
+  --image-width: 232.5581395349%;
+}
+
 .hero {
   --gilt: #f0d39a;
   --hero-base: #101c34;
@@ -886,6 +952,157 @@ body:has(.guide-viewer[open]) {
   }
 }
 
+[data-finder-role=craft] {
+  --finder-base: #65439c;
+  --finder-accent: #cdb5ff;
+}
+[data-finder-role=craft] a span {
+  color: var(--finder-accent);
+  background: color-mix(in srgb, var(--finder-base) 42%, transparent);
+}
+
+body:has(> .job_craft) .hero {
+  --hero-base: #1c182c;
+  --hero-shade: rgba(44, 34, 65, 0.94);
+  --hero-mobile: rgba(44, 34, 65, 0.88);
+  --hero-fade: rgba(44, 34, 65, 0.8);
+}
+body:has(> .job_craft) .hero .job-role {
+  color: #cdb5ff;
+}
+body:has(> .job_craft) .hero .job-story {
+  background: rgba(28, 24, 44, 0.68);
+  color: #fff;
+}
+body:has(> .job_craft) .job-story-dialog {
+  background: #1c182c;
+}
+body:has(> .job_craft) .job-story-dialog, body:has(> .job_craft) .job-story-dialog .story-heading {
+  border-color: rgba(205, 181, 255, 0.3);
+}
+body:has(> .job_craft) .job-story-dialog .story-heading {
+  background: #2c2241;
+}
+body:has(> .job_craft) :is(.mode-strip, .skill-panel, .picker, .job-guide) {
+  --accent: #65439c;
+  --tint: color-mix(in srgb, var(--accent) 13%, white);
+  --ink: #1c182c;
+  --text: color-mix(in srgb, var(--ink) 80%, white);
+  --muted: color-mix(in srgb, var(--ink) 65%, white);
+  --stroke: color-mix(in srgb, var(--accent) 19%, #f8f8f8);
+  --summary: color-mix(in srgb, var(--accent) 4%, white);
+}
+:root[data-theme=dark] body:has(> .job_craft) :is(.mode-strip, .skill-panel, .picker, .job-guide) {
+  --accent: #cdb5ff;
+  --tint: color-mix(in srgb, var(--accent) 19%, #1c182c);
+  --ink: color-mix(in srgb, var(--accent) 16%, white);
+  --text: color-mix(in srgb, var(--accent) 24%, #e6e6e6);
+  --muted: color-mix(in srgb, var(--accent) 35%, #b4b4b4);
+  --stroke: color-mix(in srgb, var(--accent) 24%, #1c182c);
+  --surface: color-mix(in srgb, var(--accent) 6%, #181a20);
+  --summary: color-mix(in srgb, var(--accent) 12%, #181a20);
+}
+:root[data-theme=dark] body:has(> .job_craft) .mode-strip, :root[data-theme=dark] body:has(> .job_craft) .section-title, :root[data-theme=dark] body:has(> .job_craft) .skill-controls {
+  background: #1c182c;
+  color: var(--text);
+}
+
+[data-finder-role=gathering] {
+  --finder-base: #806327;
+  --finder-accent: #f3cf86;
+}
+[data-finder-role=gathering] a span {
+  color: var(--finder-accent);
+  background: color-mix(in srgb, var(--finder-base) 42%, transparent);
+}
+
+body:has(> .job_gathering) .hero {
+  --hero-base: #241f17;
+  --hero-shade: rgba(57, 45, 30, 0.94);
+  --hero-mobile: rgba(57, 45, 30, 0.88);
+  --hero-fade: rgba(57, 45, 30, 0.8);
+}
+body:has(> .job_gathering) .hero .job-role {
+  color: #f3cf86;
+}
+body:has(> .job_gathering) .hero .job-story {
+  background: rgba(36, 31, 23, 0.68);
+  color: #fff;
+}
+body:has(> .job_gathering) .job-story-dialog {
+  background: #241f17;
+}
+body:has(> .job_gathering) .job-story-dialog, body:has(> .job_gathering) .job-story-dialog .story-heading {
+  border-color: rgba(243, 207, 134, 0.3);
+}
+body:has(> .job_gathering) .job-story-dialog .story-heading {
+  background: #392d1e;
+}
+body:has(> .job_gathering) :is(.mode-strip, .skill-panel, .picker, .job-guide) {
+  --accent: #806327;
+  --tint: color-mix(in srgb, var(--accent) 13%, white);
+  --ink: #241f17;
+  --text: color-mix(in srgb, var(--ink) 80%, white);
+  --muted: color-mix(in srgb, var(--ink) 65%, white);
+  --stroke: color-mix(in srgb, var(--accent) 19%, #f8f8f8);
+  --summary: color-mix(in srgb, var(--accent) 4%, white);
+}
+:root[data-theme=dark] body:has(> .job_gathering) :is(.mode-strip, .skill-panel, .picker, .job-guide) {
+  --accent: #f3cf86;
+  --tint: color-mix(in srgb, var(--accent) 19%, #241f17);
+  --ink: color-mix(in srgb, var(--accent) 16%, white);
+  --text: color-mix(in srgb, var(--accent) 24%, #e6e6e6);
+  --muted: color-mix(in srgb, var(--accent) 35%, #b4b4b4);
+  --stroke: color-mix(in srgb, var(--accent) 24%, #241f17);
+  --surface: color-mix(in srgb, var(--accent) 6%, #181a20);
+  --summary: color-mix(in srgb, var(--accent) 12%, #181a20);
+}
+:root[data-theme=dark] body:has(> .job_gathering) .mode-strip, :root[data-theme=dark] body:has(> .job_gathering) .section-title, :root[data-theme=dark] body:has(> .job_gathering) .skill-controls {
+  background: #241f17;
+  color: var(--text);
+}
+
+.job-trade .job-heading {
+  --role-space: 204px;
+  width: min(560px, 100%);
+}
+.job-trade .job-quests {
+  grid-template-columns: 1fr;
+}
+@media (width > 540px) {
+  .job-trade .job-quests {
+    justify-items: start;
+  }
+}
+.job-trade .summary dl {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.job-trade .summary dl > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.job-trade .summary dl > div + div {
+  padding-left: 12px;
+}
+@container (width >= 340px) {
+  .job-trade .summary dl {
+    margin-left: calc(50px + 2 * var(--identity-gap) + 1px);
+  }
+}
+@media (width > 600px) {
+  .job-trade .guide-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.job-trade .guide-pair > div {
+  margin-top: 0;
+}
+
 html {
   scroll-padding-top: 114px;
 }
@@ -1155,6 +1372,12 @@ html {
 @media (min-width: 721px) {
   .toolbar .categories {
     flex-shrink: 0;
+  }
+}
+@media (721px <= width < 1000px) {
+  .toolbar .categories:has(> button:nth-child(7)) button {
+    font-size: 13px;
+    padding-inline: 5px;
   }
 }
 @media (width < 820px) {
@@ -1463,6 +1686,15 @@ body:has(.picker[open]) {
 }
 
 .summary {
+  --skill-divider: color-mix(in srgb, var(--muted) 30%, transparent);
+  --identity-gap: 12px;
+}
+@media (max-width: 540px) {
+  .summary {
+    --identity-gap: 7px;
+  }
+}
+.summary {
   container-type: inline-size;
   background: var(--summary);
   padding: 17px 20px;
@@ -1496,8 +1728,21 @@ body:has(.picker[open]) {
 
 .identity {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: var(--identity-gap);
+}
+.identity > .badge {
+  width: 60px;
+  height: 60px;
+  margin: -2px -5px -6px;
+}
+.identity > .badge::after {
+  background-image: url("/Assets/images/main/skill_icon_on2x.png");
+}
+.identity > div {
+  min-width: 0;
+  border-left: 1px solid var(--skill-divider);
+  padding-left: var(--identity-gap);
 }
 .identity h3 {
   font-size: 18px;
@@ -1515,9 +1760,26 @@ body:has(.picker[open]) {
   font-size: 13px;
   color: var(--muted);
 }
+.identity .meta:has(img) {
+  margin-top: 2px;
+}
 .identity .meta img {
-  width: 19px;
-  height: 19px;
+  width: 28px;
+  height: 28px;
+}
+@container (width < 310px) {
+  .identity .meta:has(img + img) {
+    -moz-column-gap: 2px;
+         column-gap: 2px;
+  }
+  .identity .meta:has(img + img) img {
+    width: 24px;
+    height: 24px;
+  }
+  .identity .meta:has(img + img) .level + .type {
+    margin-left: 3px;
+    padding-left: 6px;
+  }
 }
 .identity .meta .level {
   font-weight: 600;
@@ -1544,10 +1806,12 @@ body:has(.picker[open]) {
 .identity .type {
   white-space: nowrap;
 }
-.identity .level + .type::before {
-  content: "·";
-  margin-right: 5px;
-  color: var(--muted);
+.identity .ordinal, .identity .level + .type {
+  padding-left: 10px;
+  background: linear-gradient(var(--skill-divider), var(--skill-divider)) left center/1px 1em no-repeat;
+}
+.identity .level + .type {
+  margin-left: 4px;
 }
 .identity .ordinal {
   display: inline-block;
@@ -1563,7 +1827,9 @@ body:has(.picker[open]) {
 .summary dl {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: 12px;
+  margin-top: 9px;
+  padding-top: 9px;
+  background: linear-gradient(90deg, transparent, var(--skill-divider) 12% 88%, transparent) top/100% 1px no-repeat;
   text-align: center;
 }
 .summary dl:has(.cost) {
@@ -1574,7 +1840,7 @@ body:has(.picker[open]) {
   white-space: nowrap;
 }
 .summary dl > div + div {
-  border-left: 1px solid var(--stroke);
+  border-left: 1px solid var(--skill-divider);
 }
 .summary dl dt {
   font-size: 12px;
@@ -1677,10 +1943,6 @@ body:has(.picker[open]) {
   border-bottom: 1px solid var(--stroke);
 }
 
-.identity > div {
-  min-width: 0;
-}
-
 .identity .meta:empty {
   display: none;
 }
@@ -1693,9 +1955,6 @@ body:has(.picker[open]) {
 @media (max-width: 540px) {
   .summary, .description {
     padding: 14px;
-  }
-  .identity {
-    gap: 7px;
   }
   .identity h3 {
     font-size: 16px;

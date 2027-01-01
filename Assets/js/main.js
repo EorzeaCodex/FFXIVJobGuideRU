@@ -1,7 +1,7 @@
 import "./config.js";
 import "./Modules/PageTools.js?v=skills";
 import {activateTab, initNavigation, initGSMenu} from "./Modules/Navigation.js";
-import {initMenuSearch} from "./Modules/Search.js";
+import {initMenuSearch} from "./Modules/Search.js?v=2";
 import {initPreloader} from "./Modules/Preloader.js";
 import {Snowfall} from "./Modules/Snowfall.js";
 

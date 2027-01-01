@@ -4,10 +4,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta charset="UTF-8" />
 		<title>Crafting: Carpenter | FFXIV RU</title>
-		<link rel="shortcut icon" type="image/png" sizes="16x16" href="/Assets/images/icon/icon-16x16.png" />
 		<link rel="shortcut icon" type="image/png" sizes="32x32" href="/Assets/images/icon/icon-32x32.png" />
 		<link rel="shortcut icon" type="image/png" sizes="48x48" href="/Assets/images/icon/icon-48x48.png" />
-		<link rel="shortcut icon" type="image/png" sizes="64x64" href="/Assets/images/icon/icon-64x64.png" />
 		<link rel="shortcut icon" type="image/png" sizes="128x128" href="/Assets/images/icon/icon-128x128.png" />
 		<link rel="manifest" href="/manifest.json" />
 		<meta property="og:title" content="Job Guide: Carpenter" />
@@ -17,6 +15,7 @@
 		<meta property="og:image" content="https://ff14jobguide.ru/Assets/images/DoWDoM/Job/CRP.png" />
 		<meta name="theme-color" content="#4e328f" />
 		<link rel="stylesheet" href="/Assets/css/style.min.css" />
+		<link rel="stylesheet" href="/Assets/css/JobSkills.min.css?v=13" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y6M41KEYQX"></script>
 		<script>
@@ -37,506 +36,296 @@
 			</div>
 			<div class="loader-text">Загрузка...</div>
 		</div>
-		<div class="jobguide job_craft">
+		<div class="jobguide job_craft job-trade">
 			<!-- Top Menu -->
 			<div class="jobguide_menu_wrapper" data-menu-type="MenuDoHDoL"></div>
 			<!-- Header -->
-			<header class="job_header job_crp">
-				<div class="job_header_inner">
-					<a href="../CraftingGatheringGuide" class="job_header_guide_top"><span>На главную</span></a>
-					<h1 class="job_header_nome">
-						<img src="/Assets/images/JobHaider/JobCRP.png" />
-						<span class="job_header_role">
-							<img src="/Assets/images/main/Craft.png" />
-							Disciplines of the Hand
-						</span>
-					</h1>
-					<div class="job_header_text">
-						<p>
-							Плотники - лучшие работники по дереву, они обладают экспертными знаниями о твердости, податливости, весе и ценности всех видов древесины. Их кредо - воплощать эти природные качества в различных изделиях, от орудий войны до инструментов
-							различных ремесел.
-							<br />
-							<br />
-							Наибольшие успехи в этом ремесле были достигнуты в Двенадцатилесье (Twelveswood), где произрастает древесина самого высокого качества в Эорзее. Гриданские плотники производят все - от масок, используемых в их религиозных церемониях, до
-							огромных водяных колес, установленных по всему городу.
-						</p>
-					</div>
-					<div class="job_header_quest">
-						<a class="job_db eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/a4222d77a93/">
-							<span>
-								<img src="/Assets/images/main/quest.png" />
-								Стартовое задание профессии
+			<header class="hero" id="top">
+				<div class="wrap">
+					<a href="/CraftingGatheringGuide" class="job_header_guide_top"><span>На главную</span></a>
+					<div class="job-intro">
+						<h1 class="job-heading">
+							<img src="/Assets/images/JobHaider/JobCRP.png" width="480" height="72" alt="Carpenter" />
+							<span class="job-info">
+								<span class="job-code">CRP</span>
+								<span class="job-role"><img src="/Assets/images/main/Craft.png" width="21" height="21" alt="" />Disciples of the Hand</span>
 							</span>
-						</a>
+						</h1>
+						<div class="job-story">
+							<p>Плотники - лучшие работники по дереву, они обладают экспертными знаниями о твердости, податливости, весе и ценности всех видов древесины. Их кредо - воплощать эти природные качества в различных изделиях, от орудий войны до инструментов различных ремесел.</p>
+							<p>Наибольшие успехи в этом ремесле были достигнуты в Двенадцатилесье (Twelveswood), где произрастает древесина самого высокого качества в Эорзее. Гриданские плотники производят все - от масок, используемых в их религиозных церемониях, до огромных водяных колес, установленных по всему городу.</p>
+						</div>
+						<div class="job-quests">
+							<a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/a4222d77a93/" target="_blank" rel="noopener">
+								<img src="/Assets/images/main/quest.png" width="26" height="26" alt="" />
+								<span>Стартовое задание профессии</span>
+							</a>
+						</div>
 					</div>
 				</div>
 			</header>
-			<!-- DB Skill List -->
-			<div class="job_skill_list">
-				<div class="job_skill_db-pve">
-					<p class="job_update" db-value="Craft Update"></p>
-					<ul class="job_tab tab_craft clearfix">
-						<li class="js-tab-trigger active" data-tab="skill">Активные и пассивные умения</li>
-						<li class="js-tab-trigger" data-tab="guide">Общая информация</li>
-					</ul>
-					<!-- Skill -->
-					<div class="guide-inner js-tab-content active" data-tab="skill">
-						<p class="job_notes_lvl" id="patch_info"></p>
-						<h2 class="guide-title">Активные и пассивные умения</h2>
-						<!-- Content Wrapper -->
-						<div class="guide-table_wrapper">
-							<h3 class="guide-sub_title" id="anchor_onlyaction">Классовые умения</h3>
-							<table class="guide-table">
-								<colgroup>
-									<col width="190" />
-									<col width="90" />
-									<col width="72" />
-									<col width="580" />
-								</colgroup>
-								<thead>
-									<tr class="guide-thead">
-										<th><p>Название умения</p></th>
-										<th><p>Уровень получения</p></th>
-										<th><p>Стоимость CP</p></th>
-										<th><p>Эффект</p></th>
-									</tr>
-								</thead>
-								<tbody class="guide-tbody">
-									<tr id="action_01" db-skill-craft="Action 01"></tr>
-									<tr id="action_02" db-skill-craft="Action 02"></tr>
-									<tr id="action_03" db-skill-craft="Action 03"></tr>
-									<tr id="action_04" db-skill-craft="Action 04"></tr>
-									<tr id="action_05" db-skill-craft="Action 05"></tr>
-									<tr id="action_06" db-skill-craft="Action 06"></tr>
-									<tr id="action_07" db-skill-craft="Action 07"></tr>
-									<tr id="action_08" db-skill-craft="Action 08"></tr>
-									<tr id="action_09" db-skill-craft="Action 09"></tr>
-									<tr id="action_10" db-skill-craft="Action 10"></tr>
-									<tr id="action_11" db-skill-craft="Action 11"></tr>
-									<tr id="action_12" db-skill-craft="Action 12"></tr>
-									<tr id="action_13" db-skill-craft="Action 13"></tr>
-									<tr id="action_14" db-skill-craft="Action 14"></tr>
-									<tr id="action_15" db-skill-craft="Action 15"></tr>
-									<tr id="action_16" db-skill-craft="Action 16"></tr>
-									<tr id="action_17" db-skill-craft="Action 17"></tr>
-									<tr id="action_18" db-skill-craft="Action 18"></tr>
-									<tr id="action_19" db-skill-craft="Action 19"></tr>
-									<tr id="action_20" db-skill-craft="Action 20"></tr>
-									<tr id="action_21" db-skill-craft="Action 21"></tr>
-									<tr id="action_22" db-skill-craft="Action 22"></tr>
-									<tr id="action_23" db-skill-craft="Action 23"></tr>
-									<tr id="action_24" db-skill-craft="Action 24"></tr>
-									<tr id="action_25" db-skill-craft="Action 25"></tr>
-									<tr id="action_26" db-skill-craft="Action 26"></tr>
-									<tr id="action_27" db-skill-craft="Action 27"></tr>
-									<tr id="action_28" db-skill-craft="Action 28"></tr>
-									<tr id="action_29" db-skill-craft="Action 29"></tr>
-									<tr id="action_30" db-skill-craft="Action 30"></tr>
-									<tr id="action_31" db-skill-craft="Action 31"></tr>
-									<tr id="action_32" db-skill-craft="Action 32"></tr>
-									<tr id="action_33" db-skill-craft="Action 33"></tr>
-								</tbody>
-							</table>
-						</div>
-						<!-- Content Wrapper -->
-						<div class="guide-table_wrapper">
-							<h3 class="guide-sub_title crafter" id="anchor_meisteraction">Умения специалиста</h3>
-							<table class="guide-table">
-								<colgroup>
-									<col width="190" />
-									<col width="90" />
-									<col width="72" />
-									<col width="580" />
-								</colgroup>
-								<thead>
-									<tr class="guide-thead">
-										<th><p>Название умения</p></th>
-										<th><p>Уровень получения</p></th>
-										<th><p>Стоимость CP</p></th>
-										<th><p>Эффект</p></th>
-									</tr>
-								</thead>
-								<tbody class="guide-tbody">
-									<tr id="meisteraction_01" db-craft-passive="Specialist Actions 01"></tr>
-									<tr id="meisteraction_02" db-craft-passive="Specialist Actions 02"></tr>
-									<tr id="meisteraction_03" db-craft-passive="Specialist Actions 03"></tr>
-								</tbody>
-							</table>
-						</div>
-						<!-- Content Wrapper -->
-						<div class="guide-table_wrapper">
-							<h3 class="guide-sub_title crafter" id="anchor_trait">Пассивные умения</h3>
-							<table class="guide-table">
-								<colgroup>
-									<col width="190" />
-									<col width="90" />
-									<col width="654" />
-								</colgroup>
-								<thead>
-									<tr class="guide-thead">
-										<th><p>Название умения</p></th>
-										<th><p>Уровень получения</p></th>
-										<th><p>Эффект</p></th>
-									</tr>
-								</thead>
-								<tbody class="guide-tbody">
-									<tr id="traitaction_01" db-craft-passive="Traits 01"></tr>
-									<tr id="traitaction_02" db-craft-passive="Traits 02"></tr>
-									<tr id="traitaction_03" db-craft-passive="Traits 03"></tr>
-									<tr id="traitaction_04" db-craft-passive="Traits 04"></tr>
-									<tr id="traitaction_05" db-craft-passive="Traits 05"></tr>
-									<tr id="traitaction_06" db-craft-passive="Traits 06"></tr>
-									<tr id="traitaction_07" db-craft-passive="Traits 07"></tr>
-									<tr id="traitaction_08" db-craft-passive="Traits 08"></tr>
-									<tr id="traitaction_09" db-craft-passive="Traits 09"></tr>
-								</tbody>
-							</table>
-						</div>
-						<!-- END -->
+			<nav class="mode-strip guide-modes" aria-label="Навигация по профессии">
+				<div class="wrap">
+					<div class="modes" role="group" aria-label="Раздел профессии">
+						<button type="button" data-mode="skill" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.4 6.6L19 12l-6.6 2.4L10 21l-2.4-6.6L1 12l6.6-2.4ZM19 2v5m-2.5-2.5h5m-2 12v4m-2-2h4"/></svg>Умения</button>
+						<button type="button" data-mode="guide" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>Общая информация</button>
 					</div>
-					<!-- Guide -->
-					<div class="guide-inner js-tab-content" data-tab="guide">
-						<div class="guide-about" id="anchor_start">
-							<!-- Joining a Discipline of the Hand -->
-							<h2 class="guide-about_title crafter">Присоединиться к Discipline of the Hand</h2>
-							<div class="guide-about_map">
-								<img src="/Assets/images/promo/yqYzyIWAn6nPZb6bGMC8hLoZ5o.jpg" />
-								<div class="guide-about_map_text">
-									<p>
-										Как только персонаж достигнет 10 уровня класса, который был выбран в начале игры, можно взять новое задание. Выполнив его, персонаж сможет вступить в гильдии других классов.
-										<br />
-										<br />
-										Чтобы стать плотником, требуется найти и вступить в Carpenters' Guild в New Gridania (X:10.8 Y:12.1).
-									</p>
-									<p class="notes">Для смены класса, после вступления в гильдию, необходимо экипировать инструмент нужного класса.</p>
-								</div>
+					<button type="button" data-dialog="directory" aria-label="Меню умений" aria-haspopup="dialog" aria-controls="directory" disabled>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>
+						<span>Меню умений</span>
+					</button>
+					<button type="button" id="floatingSearchBtn" data-catalog="crafting" aria-haspopup="dialog" aria-label="Поиск по всем профессиям" title="Поиск по всем профессиям (Ctrl + K)">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+					</button>
+				</div>
+			</nav>
+			<article class="job-guide wrap" id="guide-content" hidden>
+				<nav class="guide-index" aria-label="Содержание">
+					<h2>Содержание</h2>
+					<p db-value="Craft Update"></p>
+				</nav>
+				<div class="guide-chapters">
+					<section id="anchor_start">
+						<h2>Как открыть профессию</h2>
+						<div class="guide-quest">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Карта · Carpenters' Guild" aria-haspopup="dialog"><img src="/Assets/images/promo/yqYzyIWAn6nPZb6bGMC8hLoZ5o.jpg" width="800" height="800" alt="Карта · Carpenters' Guild" /></button>
+							<div>
+								<h3><img src="/Assets/images/main/quest.png" width="26" height="26" alt="" /><a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/a4222d77a93/" target="_blank" rel="noopener">Carpenters' Guild</a></h3>
+								<ul>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13 12 5l9 8M3 20l9-8 9 8"/></svg><span><b class="visually-hidden">Уровень </b>Как только персонаж достигнет 10 уровня класса, который был выбран в начале игры, можно взять новое задание. Выполнив его, персонаж сможет вступить в гильдии других классов.</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg><span><b class="visually-hidden">Место </b>Чтобы стать плотником, требуется найти и вступить в Carpenters' Guild в New Gridania <span class="coordinates">(X:10.8 Y:12.1)</span>.</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 6 6L21 6"/></svg><span><b class="visually-hidden">Условия </b>Для смены класса, после вступления в гильдию, необходимо экипировать инструмент нужного класса.</span></li>
+								</ul>
 							</div>
-							<!-- Discipline of the Hand Key Features -->
-							<div class="guide-about_inner" id="anchor_can">
-								<h2 class="guide-about_title crafter">Discipline of the Hand: ключевые особенности</h2>
-								<p class="guide-about_text">Овладев умениями Disciple of the Hand, вы получите возможность синтезировать предметы, ремонтировать оружие и броню и многое другое.</p>
-								<h4 class="guide-about_lead crafter">1. Synthesis</h4>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/mnl6TyNhl8gdQTTCTcs6rsQ9SE.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>
-											Synthesis позволяет создавать новые предметы из имеющихся материалов.
-											<br />
-											<br />
-											Эти предметы варьируются в зависимости от класса, а более высокие уровни открывают доступ к еще более мощным предметам.
-										</p>
-									</div>
-								</div>
-								<h4 class="guide-about_lead crafter">2. Repair</h4>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/ATBZDIOPIeV0RDzKHwuhZq7UNE.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<p>
-											<br />
-											<br />
-											Вы можете ремонтировать снаряжение в любом месте с помощью предмета, называемого
-											<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/item/?q=dark+matter">dark matter</a>
-											.
-											<br />
-											<br />
-											Ремонт каждого предмета экипировки ограничен определенным классом и уровнем данного класса. Подробную информацию об этих ограничениях можно найти в описании предмета.
-										</p>
-									</div>
-								</div>
-								<h4 class="guide-about_lead crafter">3. Materia Melding</h4>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/KmQYkEPxuZi5r98Enzi5CiXrgE.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<p>
-											<br />
-											<br />
-											Вы можете усилить снаряжение, вставив в него материю (affixing materia).
-											<br />
-											<br />
-											С помощью общего действия Advanced Materia Melding вы можете прикрепить материю даже к тому снаряжению, у которого уже заполнены все доступные слоты для материи.
-											<br />
-											<br />
-											Умение Materia melding становится доступным после достижения 19 уровня Disciple of the Hand и выполнения задания
-											<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/494c4ff8e5a/" class="eorzeadb_link">"Waking the Spirit"</a>
-											. Advanced Materia Melding становится доступным после достижения 25 уровня Disciple of the Hand и выполнения задания
-											<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/b75b2f62483/" class="eorzeadb_link">"Melding Materia Muchly"</a>
-											.
-										</p>
-									</div>
-								</div>
-								<h4 class="guide-about_lead crafter">4. Desynthesis</h4>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/bCauaZlCiYF8xSMSz1lcQ1GKMQ.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<p>
-											<br />
-											<br />
-											Вы также можете распылить предметы на материалы, применив на них умение Desynthesis.
-											<br />
-											<br />
-											Чтобы разблокировать Desynthesis, достигните 30 уровня в качестве Disciple of the Hand и выполните задание
-											<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/b507ad2d3bb/" class="eorzeadb_link">"Gone to Pieces"</a>
-											.
-										</p>
-									</div>
-								</div>
+						</div>
+					</section>
+					<section id="anchor_can">
+						<h2>Ключевые особенности</h2>
+						<div class="guide-block">
+							<p>Овладев умениями Disciple of the Hand, вы получите возможность синтезировать предметы, ремонтировать оружие и броню и многое другое.</p>
+						</div>
+						<h4>1. Synthesis</h4>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · 1. Synthesis" aria-haspopup="dialog"><img src="/Assets/images/promo/mnl6TyNhl8gdQTTCTcs6rsQ9SE.jpg" width="400" height="400" alt="1. Synthesis" loading="lazy" /></button>
+							<div>
+								<p>Synthesis позволяет создавать новые предметы из имеющихся материалов.</p>
+								<p>Эти предметы варьируются в зависимости от класса, а более высокие уровни открывают доступ к еще более мощным предметам.</p>
 							</div>
-							<!-- Synthesis -->
-							<div class="guide-about_inner" id="anchor_play">
-								<h2 class="guide-about_title crafter">Synthesis</h2>
-								<h3 class="guide-about_subtitle crafter">Как начать?</h3>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/RfE-I-nZNHIjF_YjFfkXaOmT2Y.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>
-											Все доступные рецепты можно просмотреть в crafting log. Чтобы попасть туда, выберите пункт Logs в main menu.
-											<br />
-											<br />
-											Новые рецепты становятся доступны при повышении уровня, а также при помощи специальных предметов.
-										</p>
-									</div>
-								</div>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/vIEu7VzpSP-XNSfoL9WMRE1kRc.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>Чтобы начать процесс синтеза, выберите рецепт предмета, который вы хотите создать, и убедитесь, что у вас есть требуемые предметы.</p>
-									</div>
-								</div>
-								<h3 class="guide-about_subtitle crafter">Synthesis Tips</h3>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/VsTPSp466r9E3y1jPajOLMTFFU.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>
-											Чтобы изготовить предмет, необходимо использовать умения.
-											<br />
-											<br />
-											Использование умений категории Synthesis заполняет шкалу progress.
-											<br />
-											Как только progress достигнет 100%, вы получите предмет. Требования к progress для разных рецептов различны.
-										</p>
-									</div>
-								</div>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/9EKShOJsCEDPh0Q55aXxzlcIQc.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>
-											Умения, связанные с созданием предмета, уменьшают шкалу durability.
-											<br />
-											Если durability достигнет 0 до того, как progress достигнет 100%, создание предмета завершится неудачей.
-										</p>
-									</div>
-								</div>
+						</div>
+						<h4>2. Repair</h4>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · 2. Repair" aria-haspopup="dialog"><img src="/Assets/images/promo/uX1eUGW3PGLT743Szx7TNSG3fo.jpg" width="400" height="318" alt="2. Repair" loading="lazy" /></button>
+							<div>
+								<p>Вы можете ремонтировать снаряжение в любом месте с помощью предмета, называемого <a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/item/?q=dark+matter" target="_blank" rel="noopener">dark matter</a>.</p>
+								<p>Ремонт каждого предмета экипировки ограничен определенным классом и уровнем данного класса. Подробную информацию об этих ограничениях можно найти в описании предмета.</p>
 							</div>
-							<!-- High-quality Items -->
-							<div class="guide-about_inner" id="anchor_hq">
-								<h2 class="guide-about_title crafter">High-quality предметы</h2>
-								<h3 class="guide-about_subtitle crafter">High-quality предмет</h3>
-								<div class="guide-about_image">
-									<img src="/Assets/images/promo/nOpOgxi-UVkdKsevGy2tPIfUzU.jpg" width="900" />
-									<p class="guide-about_text">
-										Когда вы синтезируете предмет, есть шанс, что в результате получится предмет более высокого качества (HQ).
-										<br />
-										<br />
-										High-quality предметы имеют лучшие характеристики и ценность, чем обычные. Попробуйте увеличить шанс получения high-quality предмета, чтобы получить более качественные предметы.
-									</p>
-								</div>
-								<h3 class="guide-about_subtitle crafter">Шанс high-quality предмета</h3>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/Myf5srhCTVol5JfnlpEOczf1cQ.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>Значение шанса HQ при синтезе предмета показывает ваш шанс получить high-quality предмет по завершению синтеза.</p>
-									</div>
-								</div>
-								<div class="guide-about_image">
-									<img src="/Assets/images/promo/_qeJVwHQxI-HDlhjPa5FUbcSB0.jpg" width="900" />
-									<p class="guide-about_text">Вы можете увеличить свои шансы на получение предмета HQ, вручную повышая quality предмета, например, используя умения Touch (изучается на 5 уровне).</p>
-								</div>
-								<h3 class="guide-about_subtitle crafter">Повышение качества предмета</h3>
-								<h4 class="guide-about_lead crafter">1. Material Condition (Состояние материалов)</h4>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/1k78_0-0hD6JacUife7kegkhlY.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<p>
-											Состояние материалов, используемых в синтезе, сильно влияет на то, насколько эффективно ваши умения повышают quality предмета.
-											<br />
-											<br />
-											Например, если ваши материалы находятся в состоянии "good" , любые умения повысят quality предмета в 1,5 раза от базового значения. Это даст значительный прирост quality, если вы используете мощное умение.
-											<br />
-											<br />
-											Состояние материала меняется случайным образом в процессе синтеза.
-										</p>
-									</div>
-								</div>
-								<h4 class="guide-about_lead crafter">2. Inner Quiet и Byregot's Blessing</h4>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/8kjj4Jv2I62LDgf36OFkG47jQ8.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>Достигнув 11 уровня в качестве Disciple of the Hand, вы откроете пассивное умение Inner Quiet, которое дает стак Inner Quiet каждый раз, когда вы успешно используете умение умение категории Touch.</p>
-									</div>
-								</div>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/wx6-Yv4T0ZyXwSjztI_1j2VAb4.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>Одновременно вы можете иметь до 10 стаков Inner Quiet, и каждый стак дает бонус к эффективности умений, повышающих quality.</p>
-									</div>
-								</div>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/0-nCUFklIQOqadHeKLEGzUQbG8.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>На 50 уровне вы изучите умение Byregot's Blessing, которое расходует все стаки Inner Quiet, значительно повышая quality.</p>
-									</div>
-								</div>
+						</div>
+						<h4>3. Materia Melding</h4>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · 3. Materia Melding" aria-haspopup="dialog"><img src="/Assets/images/promo/KmQYkEPxuZi5r98Enzi5CiXrgE.jpg" width="400" height="570" alt="3. Materia Melding" loading="lazy" /></button>
+							<div>
+								<p>Вы можете усилить снаряжение, вставив в него материю (affixing materia).</p>
+								<p>С помощью общего действия Advanced Materia Melding вы можете прикрепить материю даже к тому снаряжению, у которого уже заполнены все доступные слоты для материи.</p>
+								<p>Умение Materia melding становится доступным после достижения 19 уровня Disciple of the Hand и выполнения задания <a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/494c4ff8e5a/" class="eorzeadb_link" target="_blank" rel="noopener">"Waking the Spirit"</a>. Advanced Materia Melding становится доступным после достижения 25 уровня Disciple of the Hand и выполнения задания <a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/b75b2f62483/" class="eorzeadb_link" target="_blank" rel="noopener">"Melding Materia Muchly"</a>.</p>
 							</div>
-							<!-- Collectables -->
-							<div class="guide-about_inner" id="anchor_collect">
-								<h2 class="guide-about_title crafter">Collectables</h2>
-								<h3 class="guide-about_subtitle crafter">Disciple of the Hand Collectable предметы</h3>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/NR5-I1jDu3_Pi3Xfm9C4vzY690.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>
-											Как Disciple of the Hand, вам может потребоваться обменивать предметы, называемые collectables.
-											<br />
-											<br />
-											Ценность данных предметов определяется с помощью collectability rating, чем он выше, тем более высокую награду вы получите при обмене.
-										</p>
-									</div>
-								</div>
-								<h3 class="guide-about_subtitle crafter">Создание Collectables</h3>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/ICUkM9whIQgUnUD5Bo2xumxN1E.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>В crafting log можно найти рецепты, при создании которых всегда создают collectables предметы. Эти рецепты отмечены специальной меткой.</p>
-										<p class="notes">(Эти рецепты не дают обычных или high-quality предметов).</p>
-									</div>
-								</div>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/pQdUIYqG1dDyAd_dGVdD88Obac.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>При синтезировании collectables предметов использование умений Touch, для повышения quality, увеличит ценность collectability предмета вместо ценности предмета HQ.</p>
-									</div>
-								</div>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/NOafL3JIkGdWJhTY1Cd9reTwYc.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<br />
-										<br />
-										<p>Чтобы завершить процесс, продвигайте пополнение шкалы progress с помощью умений Synthesis.</p>
-									</div>
-								</div>
+						</div>
+						<h4>4. Desynthesis</h4>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · 4. Desynthesis" aria-haspopup="dialog"><img src="/Assets/images/promo/Al2wsjSzlcM-ZWE3hgOqnJUhlo.jpg" width="400" height="356" alt="4. Desynthesis" loading="lazy" /></button>
+							<div>
+								<p>Вы также можете распылить предметы на материалы, применив на них умение Desynthesis.</p>
+								<p>Чтобы разблокировать Desynthesis, достигните 30 уровня в качестве Disciple of the Hand и выполните задание <a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/b507ad2d3bb/" class="eorzeadb_link" target="_blank" rel="noopener">"Gone to Pieces"</a>.</p>
 							</div>
-							<!-- Specialization -->
-							<div class="guide-about_inner" id="anchor_specialistaction">
-								<h2 class="guide-about_title crafter">Специализация</h2>
-								<h3 class="guide-about_subtitle crafter">Специалист</h3>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/osJjE1UEVlEUk_hZ62gvSu-wJs.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<p>
-											<br />
-											<br />
-											Достигнув 55 уровня в качестве Disciple of the Hand и выполнив задание
-											<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/dc1b5d359e7/" class="eorzeadb_link">"Beloved of the Builder"</a>
-											, вы сможете приобрести специализированные кристаллы души ремесленника (specialized crafter soul crystals).
-											<br />
-											<br />
-											Обладателей этих кристаллов называют специалистами (specialists) и они получают различные бонусы за свое ремесло.
-										</p>
-									</div>
-								</div>
-								<h3 class="guide-about_subtitle crafter">Умения специалиста</h3>
-								<div class="guide-about_box">
-									<div class="guide-about_box_image">
-										<img src="/Assets/images/promo/x2kqLqXFW9LWEC5yrKJIFQIoJ4.jpg" width="400" />
-										<img src="/Assets/images/promo/AKjIbyukJKmKxG3aSUcpm7lKzI.jpg" width="400" />
-									</div>
-									<div class="guide-about_box_text">
-										<p>
-											<br />
-											<br />
-											Ремесленники-специалисты получают специальное умение "Careful Observation" на 55 уровне.
-											<br />
-											<br />
-											Это умение очень мощное, но при каждом использовании оно расходует одно
-											<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/item/798c274403d/" class="eorzeadb_link">crafter's delineation</a>
-											.
-										</p>
-									</div>
-								</div>
+						</div>
+					</section>
+					<section id="anchor_play">
+						<h2>Synthesis</h2>
+						<h3>Как начать?</h3>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Как начать?" aria-haspopup="dialog"><img src="/Assets/images/promo/RfE-I-nZNHIjF_YjFfkXaOmT2Y.jpg" width="400" height="300" alt="Как начать?" loading="lazy" /></button>
+							<div>
+								<p>Все доступные рецепты можно просмотреть в crafting log. Чтобы попасть туда, выберите пункт Logs в main menu.</p>
+								<p>Новые рецепты становятся доступны при повышении уровня, а также при помощи специальных предметов.</p>
 							</div>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Как начать? · 2" aria-haspopup="dialog"><img src="/Assets/images/promo/vIEu7VzpSP-XNSfoL9WMRE1kRc.jpg" width="400" height="290" alt="Как начать? · 2" loading="lazy" /></button>
+							<div>
+								<p>Чтобы начать процесс синтеза, выберите рецепт предмета, который вы хотите создать, и убедитесь, что у вас есть требуемые предметы.</p>
+							</div>
+						</div>
+						<h3>Synthesis Tips</h3>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Synthesis Tips" aria-haspopup="dialog"><img src="/Assets/images/promo/VsTPSp466r9E3y1jPajOLMTFFU.jpg" width="400" height="206" alt="Synthesis Tips" loading="lazy" /></button>
+							<div>
+								<p>Чтобы изготовить предмет, необходимо использовать умения.</p>
+								<p>Использование умений категории Synthesis заполняет шкалу progress.</p>
+								<p>Как только progress достигнет 100%, вы получите предмет. Требования к progress для разных рецептов различны.</p>
+							</div>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Synthesis Tips · 2" aria-haspopup="dialog"><img src="/Assets/images/promo/9EKShOJsCEDPh0Q55aXxzlcIQc.jpg" width="400" height="206" alt="Synthesis Tips · 2" loading="lazy" /></button>
+							<div>
+								<p>Умения, связанные с созданием предмета, уменьшают шкалу durability.</p>
+								<p>Если durability достигнет 0 до того, как progress достигнет 100%, создание предмета завершится неудачей.</p>
+							</div>
+						</div>
+					</section>
+					<section id="anchor_hq">
+						<h2>High-quality предметы</h2>
+						<h3>High-quality предмет</h3>
+						<div class="guide-block">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · High-quality предмет" aria-haspopup="dialog"><img src="/Assets/images/promo/nOpOgxi-UVkdKsevGy2tPIfUzU.jpg" width="900" height="546" alt="High-quality предмет" loading="lazy" /></button>
+							<div>
+								<p>Когда вы синтезируете предмет, есть шанс, что в результате получится предмет более высокого качества (HQ).</p>
+								<p>High-quality предметы имеют лучшие характеристики и ценность, чем обычные. Попробуйте увеличить шанс получения high-quality предмета, чтобы получить более качественные предметы.</p>
+							</div>
+						</div>
+						<h3>Шанс high-quality предмета</h3>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Шанс high-quality предмета" aria-haspopup="dialog"><img src="/Assets/images/promo/Myf5srhCTVol5JfnlpEOczf1cQ.jpg" width="400" height="206" alt="Шанс high-quality предмета" loading="lazy" /></button>
+							<div>
+								<p>Значение шанса HQ при синтезе предмета показывает ваш шанс получить high-quality предмет по завершению синтеза.</p>
+							</div>
+						</div>
+						<div class="guide-block">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Шанс high-quality предмета · 2" aria-haspopup="dialog"><img src="/Assets/images/promo/_qeJVwHQxI-HDlhjPa5FUbcSB0.jpg" width="900" height="280" alt="Шанс high-quality предмета · 2" loading="lazy" /></button>
+							<div>
+								<p>Вы можете увеличить свои шансы на получение предмета HQ, вручную повышая quality предмета, например, используя умения Touch (изучается на 5 уровне).</p>
+							</div>
+						</div>
+						<h3>Повышение качества предмета</h3>
+						<h4>1. Material Condition (Состояние материалов)</h4>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · 1. Material Condition (Состояние материалов)" aria-haspopup="dialog"><img src="/Assets/images/promo/1k78_0-0hD6JacUife7kegkhlY.jpg" width="400" height="206" alt="1. Material Condition (Состояние материалов)" loading="lazy" /></button>
+							<div>
+								<p>Состояние материалов, используемых в синтезе, сильно влияет на то, насколько эффективно ваши умения повышают quality предмета.</p>
+								<p>Например, если ваши материалы находятся в состоянии "good", любые умения повысят quality предмета в 1,5 раза от базового значения. Это даст значительный прирост quality, если вы используете мощное умение.</p>
+								<p>Состояние материала меняется случайным образом в процессе синтеза.</p>
+							</div>
+						</div>
+						<h4>2. Inner Quiet и Byregot's Blessing</h4>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · 2. Inner Quiet и Byregot's Blessing" aria-haspopup="dialog"><img src="/Assets/images/promo/8kjj4Jv2I62LDgf36OFkG47jQ8.jpg" width="400" height="300" alt="2. Inner Quiet и Byregot's Blessing" loading="lazy" /></button>
+							<div>
+								<p>Достигнув 11 уровня в качестве Disciple of the Hand, вы откроете пассивное умение Inner Quiet, которое дает стак Inner Quiet каждый раз, когда вы успешно используете умение умение категории Touch.</p>
+							</div>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · 2. Inner Quiet и Byregot's Blessing · 2" aria-haspopup="dialog"><img src="/Assets/images/promo/wx6-Yv4T0ZyXwSjztI_1j2VAb4.jpg" width="400" height="200" alt="2. Inner Quiet и Byregot's Blessing · 2" loading="lazy" /></button>
+							<div>
+								<p>Одновременно вы можете иметь до 10 стаков Inner Quiet, и каждый стак дает бонус к эффективности умений, повышающих quality.</p>
+							</div>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · 2. Inner Quiet и Byregot's Blessing · 3" aria-haspopup="dialog"><img src="/Assets/images/promo/0-nCUFklIQOqadHeKLEGzUQbG8.jpg" width="400" height="300" alt="2. Inner Quiet и Byregot's Blessing · 3" loading="lazy" /></button>
+							<div>
+								<p>На 50 уровне вы изучите умение Byregot's Blessing, которое расходует все стаки Inner Quiet, значительно повышая quality.</p>
+							</div>
+						</div>
+					</section>
+					<section id="anchor_collect">
+						<h2>Collectables</h2>
+						<h3>Disciple of the Hand Collectable предметы</h3>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Disciple of the Hand Collectable предметы" aria-haspopup="dialog"><img src="/Assets/images/promo/NR5-I1jDu3_Pi3Xfm9C4vzY690.jpg" width="400" height="232" alt="Disciple of the Hand Collectable предметы" loading="lazy" /></button>
+							<div>
+								<p>Как Disciple of the Hand, вам может потребоваться обменивать предметы, называемые collectables.</p>
+								<p>Ценность данных предметов определяется с помощью collectability rating, чем он выше, тем более высокую награду вы получите при обмене.</p>
+							</div>
+						</div>
+						<h3>Создание Collectables</h3>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Создание Collectables" aria-haspopup="dialog"><img src="/Assets/images/promo/ICUkM9whIQgUnUD5Bo2xumxN1E.jpg" width="400" height="226" alt="Создание Collectables" loading="lazy" /></button>
+							<div>
+								<p>В crafting log можно найти рецепты, при создании которых всегда создают collectables предметы. Эти рецепты отмечены специальной меткой.</p>
+								<p class="guide-note">(Эти рецепты не дают обычных или high-quality предметов).</p>
+							</div>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Создание Collectables · 2" aria-haspopup="dialog"><img src="/Assets/images/promo/pQdUIYqG1dDyAd_dGVdD88Obac.jpg" width="400" height="224" alt="Создание Collectables · 2" loading="lazy" /></button>
+							<div>
+								<p>При синтезировании collectables предметов использование умений Touch, для повышения quality, увеличит ценность collectability предмета вместо ценности предмета HQ.</p>
+							</div>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Создание Collectables · 3" aria-haspopup="dialog"><img src="/Assets/images/promo/NOafL3JIkGdWJhTY1Cd9reTwYc.jpg" width="400" height="312" alt="Создание Collectables · 3" loading="lazy" /></button>
+							<div>
+								<p>Чтобы завершить процесс, продвигайте пополнение шкалы progress с помощью умений Synthesis.</p>
+							</div>
+						</div>
+					</section>
+					<section id="anchor_specialistaction">
+						<h2>Специализация</h2>
+						<h3>Специалист</h3>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Специалист" aria-haspopup="dialog"><img src="/Assets/images/promo/osJjE1UEVlEUk_hZ62gvSu-wJs.jpg" width="400" height="364" alt="Специалист" loading="lazy" /></button>
+							<div>
+								<p>Достигнув 55 уровня в качестве Disciple of the Hand и выполнив задание <a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/dc1b5d359e7/" class="eorzeadb_link" target="_blank" rel="noopener">"Beloved of the Builder"</a>, вы сможете приобрести специализированные кристаллы души ремесленника (specialized crafter soul crystals).</p>
+								<p>Обладателей этих кристаллов называют специалистами (specialists) и они получают различные бонусы за свое ремесло.</p>
+							</div>
+						</div>
+						<h3>Умения специалиста</h3>
+						<div class="guide-block guide-illustrated">
+							<div>
+								<button class="guide-picture" type="button" aria-label="Увеличить изображение · Умения специалиста" aria-haspopup="dialog"><img src="/Assets/images/promo/x2kqLqXFW9LWEC5yrKJIFQIoJ4.jpg" width="400" height="186" alt="Умения специалиста" loading="lazy" /></button>
+								<button class="guide-picture" type="button" aria-label="Увеличить изображение · Умения специалиста · 2" aria-haspopup="dialog"><img src="/Assets/images/promo/AKjIbyukJKmKxG3aSUcpm7lKzI.jpg" width="400" height="360" alt="Умения специалиста · 2" loading="lazy" /></button>
+							</div>
+							<div>
+								<p>Ремесленники-специалисты получают специальное умение "Careful Observation" на 55 уровне.</p>
+								<p>Это умение очень мощное, но при каждом использовании оно расходует одно <a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/item/798c274403d/" class="eorzeadb_link" target="_blank" rel="noopener">crafter's delineation</a>.</p>
+							</div>
+						</div>
+					</section>
+				</div>
+			</article>
+			<main class="skill-panel" id="actions">
+				<div class="section-title">
+					<div class="wrap">
+						<h2>Умения</h2>
+						<p class="section-update" db-value="Craft Update"></p>
+						<a class="patch" target="_blank" rel="noopener" hidden></a>
+					</div>
+				</div>
+				<div class="skill-controls">
+					<div class="wrap toolbar">
+						<div class="categories" role="group" aria-label="Тип умений"></div>
+						<label class="skill-filter">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+							<input type="search" placeholder="Умение или #03" aria-label="Поиск по названию, описанию или номеру умения" />
+						</label>
+						<div class="views" role="group" aria-label="Вид умений">
+							<button type="button" data-view="list" aria-label="Список" title="Список" aria-pressed="true">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>
+							</button>
+							<button type="button" data-view="grid" aria-label="Сетка" title="Сетка" aria-pressed="false">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>
+							</button>
 						</div>
 					</div>
 				</div>
-			</div>
+				<div class="wrap">
+					<p class="status" role="status">Загрузка умений…</p>
+					<div class="skill-sections" data-skill-cards></div>
+				</div>
+			</main>
 		</div>
+		<dialog class="picker" id="directory" aria-labelledby="directory-title">
+			<div><h2 id="directory-title">Меню умений</h2><button type="button" aria-label="Закрыть">×</button></div>
+			<div class="directory-body">
+				<div class="directory-groups" role="group" aria-label="Разделы умений"></div>
+				<div class="directory-list"></div>
+			</div>
+		</dialog>
 		<div class="footer_info"></div>
 		<div class="nome_app_top">
-			<a class="app_top"><img src="/Assets/images/svg/arrow-up.svg" /></a>
+			<a class="app_top"><img src="/Assets/images/svg/arrow-up.svg" alt="" /></a>
 		</div>
-		<!--- Script --->
-		<script type="module" src="/Assets/js/main.js"></script>
+		<!-- Script -->
+		<script type="module" src="/Assets/js/main.js?v=3"></script>
+		<script type="module" src="/Assets/js/Modules/JobGuide.js?v=1"></script>
 		<script defer src="/Assets/js/Core/CoreJob.js"></script>
-		<script defer src="/Assets/js/Core/CoreDB.js"></script>
+		<script defer src="/Assets/js/Core/CoreDB.js?v=8"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

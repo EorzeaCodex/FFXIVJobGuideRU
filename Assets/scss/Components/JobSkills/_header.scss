@@ -8,7 +8,9 @@
 	WHM: 82%, SCH: 53%, AST: 82%, SGE: 31%,
 	MNK: 38%, DRG: 57%, NIN: 36%, SAM: 55%, RPR: 47%, VPR: 36%,
 	BRD: 34%, MCH: 67%, DNC: 48%,
-	BLM: 78%, SMN: 66%, RDM: 65%, PCT: 83%, BLU: 66%, BST: 86%
+	BLM: 78%, SMN: 66%, RDM: 65%, PCT: 83%, BLU: 66%, BST: 86%,
+	CRP: 69%, BSM: 74%, ARM: 59%, GSM: 68%, LTW: 95%, WVR: 51%, ALC: 69%, CUL: 74%,
+	MIN: 42%, BTN: 60%, FSH: 43%
 ) {
 	##{$code} .hero {
 		--job-art: url("/Assets/images/JobHaider/haider_#{string.to-lower-case($code)}.jpg");

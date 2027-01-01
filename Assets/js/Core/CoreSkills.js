@@ -14,16 +14,43 @@ const roleSkills = {
 
 export function groupSkills(db, role, code) {
 	const keys = Object.keys(db);
+	const trade = role === "Craft" || role === "Gathering";
 	function group(title, anchor, id, attribute, order, {hint = "", fallback = "", heading = title + " умения", tab = title} = {}) {
 		const items = order.filter(key => db[key]).map((key, index) => {
 			// В книге синей магии номер закреплён за заклинанием.
 			const ordinal = String(db[key].number ?? index + 1).padStart(2, "0");
-			return {...db[key], key, ordinal, anchor: id + "_" + ordinal};
+			const skill = {...db[key], key, ordinal, anchor: id + "_" + ordinal};
+			if (trade) {
+				// В общих файлах только часть полей зависит от профессии.
+				for (const field of ["name", "skill_icon", "content", "eorzeadb"]) {
+					const value = skill[field];
+					if (value && typeof value === "object") skill[field] = value[code];
+				}
+				skill.job_icon = code;
+			}
+			return skill;
 		});
 		return {title, tab, heading, anchor, attribute, items, hint, fallback};
 	}
+	if (trade) {
+		const craft = role === "Craft";
+		const passive = craft ? "db-craft-passive" : "db-gathering-passive";
+		const traits = craft ? /^Traits \d+$/ : /^Gatherer Traits \d+$/;
+		return {skill: [
+			group("Классовые", "anchor_onlyaction", "action", craft ? "db-skill-craft" : "db-skill-gathering",
+				keys.filter(key => /^Action \d+$/.test(key)), {fallback: "Способность"}),
+			craft
+				? group("Специалист", "anchor_meisteraction", "meisteraction", passive,
+					keys.filter(key => /^Specialist Actions \d+$/.test(key)), {heading: "Умения специалиста", fallback: "Специалист"})
+				: group("Ролевые", "anchor_addaction", "addaction", passive,
+					keys.filter(key => /^Gatherer Role \d+$/.test(key)), {heading: "Ролевые умения собирателей",
+						hint: "Ролевые умения (role actions) собирателей после изучения можно использовать на любом классе собирателей (gathering)."}),
+			group("Пассивные", "anchor_trait", "traitaction", passive,
+				keys.filter(key => traits.test(key)), {fallback: "Пассивное"}),
+		]};
+	}
 	const traits = group("Пассивные", "anchor_onlytrait", "trait_action", "db-skill-passive",
-		keys.filter(key => /^Trait \d+$/.test(key)), {tab: "Пассивы", fallback: "Пассивное"});
+		keys.filter(key => /^Trait \d+$/.test(key)), {fallback: "Пассивное"});
 	if (code === "BST") {
 		const limited = (title, anchor, id, pattern, options) =>
 			group(title, anchor, id, "db-skill-limited", keys.filter(key => pattern.test(key)), options);
@@ -76,7 +103,7 @@ export function groupSkills(db, role, code) {
 			group("Ролевые пассивные", "anchor_rollcommontrait", prefix + "_trait", "db-role-traits",
 				keys.filter(key => role === "PhysicalDPS" ? key.startsWith("RT ") && forRole(key)
 					: key === "RT " + role || key.startsWith("RT " + role + " ")),
-				{tab: "Пассивы роли", fallback: "Пассивное"}),
+				{fallback: "Пассивное"}),
 		],
 		pvp: [
 			group("Активные", "anchor_pvp_onlyaction", "pvp_action", "db-skill-pvp",

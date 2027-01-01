@@ -141,6 +141,12 @@
 			// В длинном меню SMN и SCH сначала сужаем поле поиска.
 			.categories { flex-shrink: 0; }
 		}
+		@media (721px <= width < 1000px) {
+			.categories:has(> button:nth-child(7)) button {
+				font-size: 13px;
+				padding-inline: 5px;
+			}
+		}
 		@media (width < $stack) {
 			.views { display: none; }
 		}
