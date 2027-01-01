@@ -5,22 +5,21 @@
 		<meta charset="UTF-8" />
 		<title>Crafting Gathering Guide | FFXIV RU</title>
 		<link rel="canonical" href="https://ff14jobguide.ru/CraftingGatheringGuide" />
-		<link rel="shortcut icon" type="image/png" sizes="16x16" href="/Assets/images/icon/icon-16x16.png" />
 		<link rel="shortcut icon" type="image/png" sizes="32x32" href="/Assets/images/icon/icon-32x32.png" />
 		<link rel="shortcut icon" type="image/png" sizes="48x48" href="/Assets/images/icon/icon-48x48.png" />
-		<link rel="shortcut icon" type="image/png" sizes="64x64" href="/Assets/images/icon/icon-64x64.png" />
 		<link rel="shortcut icon" type="image/png" sizes="128x128" href="/Assets/images/icon/icon-128x128.png" />
 		<link rel="manifest" href="/manifest.json" />
 		<!-- Open Graph Meta -->
 		<meta property="og:title" content="Crafting Gathering Guide | FFXIV RU" />
 		<meta property="og:site_name" content="FFXIV Job Guide RU" />
-		<meta property="og:description" content="Описание классовых умений Final Fantasy XIV на русском языке" />
+		<meta property="og:description" content="Ремесленные и собирательские профессии Final Fantasy XIV и их умения на русском языке" />
 		<meta property="og:url" content="https://ff14jobguide.ru/CraftingGatheringGuide" />
 		<meta property="og:image" content="https://ff14jobguide.ru/Assets/images/git-preview.png" />
-		<meta name="theme-color" content="#23401a" />
-		<meta name="description" content="Описание классовых умений Final Fantasy XIV на русском языке" />
+		<meta name="theme-color" content="#172439" />
+		<meta name="description" content="Ремесленные и собирательские профессии Final Fantasy XIV и их умения на русском языке" />
 		<!-- Styles and Script -->
 		<link rel="stylesheet" href="/Assets/css/style.min.css" />
+		<link rel="stylesheet" href="/Assets/css/JobDirectory.min.css?v=8" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y6M41KEYQX"></script>
 		<script>
@@ -41,205 +40,193 @@
 			</div>
 			<div class="loader-text">Загрузка...</div>
 		</div>
-		<div class="jobguide crafting_gathering_guide">
-			<!-- header -->
-			<header class="jobguide_header job--DoHDoL">
-				<div class="jobguide_header_inner">
-					<div class="jobguide_name">
-						<a href="/" class="job_header_guide_top"><span>На главную</span></a>
-					</div>
-					<div class="link_info">
-						<div class="link_btn">
-							<a href="https://discord.gg/5RmsfZGFMu">
-								<img src="/Assets/images/svg/discord.svg" alt="discord" />
-								<span>Discord</span>
-							</a>
-						</div>
-						<!-- <div class="link_btn">
-							<a href="https://boosty.to/murakumo">
-								<img src="/Assets/images/svg/boosty.svg" alt="boosty" />
-								<span>Boosty</span>
-							</a>
-						</div> -->
-						<div class="link_btn">
-							<a href="https://github.com/EorzeaCodex/FFXIVJobGuideRU">
-								<img src="/Assets/images/svg/github.svg" alt="github" />
-								<span>GitHub</span>
-							</a>
-						</div>
-						<div class="link_btn">
-							<span class="link_update"></span>
-						</div>
-					</div>
-					<h1>
-						<img src="/Assets/images/DoHDoL/DoHDoL_RU.png" />
-					</h1>
+		<header class="battle-banner crafting-banner">
+			<div class="frame utilities">
+				<div class="brand"><img src="/Assets/images/icon/icon-48x48.png" alt="" />FFXIV Job Guide RU</div>
+				<a href="/" class="home-link" aria-label="На главную" title="На главную"><img src="/Assets/images/svg/home.svg" alt="" /></a>
+				<a href="https://discord.gg/5RmsfZGFMu" aria-label="Discord"><img src="/Assets/images/svg/discord.svg" alt="" /><span>Discord</span></a>
+				<a href="https://github.com/EorzeaCodex/FFXIVJobGuideRU" aria-label="GitHub"><img src="/Assets/images/svg/github.svg" alt="" /><span>GitHub</span></a>
+			</div>
+			<h1><img src="/Assets/images/DoHDoL/DoHDoL_RU.png" width="960" height="144" alt="Руководство по крафту и собирательству" /></h1>
+		</header>
+		<nav class="catalog-nav skill-panel" aria-label="Ремесло и собирательство">
+			<div class="frame">
+				<a href="#jobs" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Профессии</a>
+				<a href="#reference"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>Обзор</a>
+				<a href="#translation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v1m-1 3h1v6m-2 0h4"/></svg>О переводе</a>
+				<a class="patch" target="_blank" rel="noopener" hidden></a>
+			</div>
+		</nav>
+		<main class="frame">
+			<div class="warn_info"></div>
+			<div class="guide-search" data-catalog="crafting" role="search">
+				<div class="guide-search-field">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+					<button type="button" class="finder-job" hidden></button>
+					<input type="search" class="search-input" id="search" autocomplete="off" spellcheck="false" placeholder="Умение или профессия" aria-label="Поиск по умению или профессии" aria-controls="results" />
+					<kbd>Ctrl K</kbd>
+					<span class="finder-count" role="status"></span>
+					<div class="finder-modes" role="group" aria-label="Режим"></div>
+					<button type="button" class="guide-search-toggle" aria-controls="guide-search-panel" aria-expanded="false" aria-label="Развернуть поиск"></button>
 				</div>
-			</header>
-			<div class="jobguide_catch">
-				<p>Освойте различные умения и сделайте себе имя, как ремесленник!</p>
+				<div id="guide-search-panel" hidden>
+					<ul class="finder-list" id="results"></ul>
+					<div class="finder-footer">
+						<span><kbd>↑</kbd> <kbd>↓</kbd> <span class="finder-horizontal"><kbd>←</kbd> <kbd>→</kbd> </span>Выбрать</span>
+						<span><kbd>Enter</kbd> Открыть</span>
+						<span><kbd>Esc</kbd> Свернуть</span>
+						<span class="finder-feedback" role="status"></span>
+					</div>
+				</div>
 			</div>
-			<!-- Content -->
-			<div class="content">
-				<p class="content_text content_text--margin">
-					В дополнение к существующим боевым классам вы можете стать Disciple of the Hand - тем, кто синтезирует новые предметы из подручных материалов, или Disciple of the Land - тем, кто собирает природные ресурсы Эорзеи в полях.
-					<br />
-					<br />
-					Овладев одной из этих дисциплин, вы сможете приобретать или создавать новые предметы, которые помогут в ваших путешествиях.
-				</p>
-				<div class="warn_info"></div>
-				<p class="info_pop">
-					Перевод выполнен Seiffear и
-					<a target="_blank" href="https://github.com/Morriganna">Morriganna Latrial</a>
-					. Предложения, вопросы и замечания направляйте в Discord: morriganna
-					<br />
-					Большая благодарность всем, кто помогал с данным проектом.
-					<br />
-					Отдельное спасибо: Rei Eltrei,
-					<a target="_blank" href="https://www.twitch.tv/budan_poly">Budanochka Poly</a>
-					,
-					<a target="_blank" href="https://www.twitch.tv/gella_zenhat">Gella Zenhat</a>
-					, Kaka Demon, Ken Zattano и Schmelvin Dotan.
-					<br />
-					Перевод выполнен на основе информации с сайта
-					<a href="https://eu.finalfantasyxiv.com/crafting_gathering_guide/">Crafting & Gathering Guide</a>
-				</p>
-				<h2 class="content_title crafter">
-					<i><img src="/Assets/images/main/Craft.png" /></i>
-					Disciplines of the Hand
-				</h2>
-				<p class="content_text">
-					Disciples of the Hand занимаются созданием всевозможных предметов, от боевого снаряжения и лекарств до еды и мебели.
-					<br />
-					<br />
-					Всего существует восемь дисциплин, и каждая специализируется на создании своего продукта. Кузнецы (blacksmiths), например, умеют работать с металлами, а кулинары (culinarians) - создавать вкусные блюда.
-				</p>
+
+			<div id="jobs" class="trades">
+				<section class="craft">
+					<div class="role-sheet craft">
+						<h2><img src="/Assets/images/main/Craft.png" width="28" height="28" alt="" />Disciples of the Hand</h2>
+						<p>Disciples of the Hand занимаются созданием всевозможных предметов, от боевого снаряжения и лекарств до еды и мебели. Всего существует восемь дисциплин, и каждая специализируется на создании своего продукта.</p>
+					</div>
+					<ul>
+						<li>
+							<a class="profession" href="/Page/CRP" data-code="CRP">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/CRP.png" width="48" height="48" alt="" />
+									<span>Carpenter <small>(CRP)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/CRP.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/BSM" data-code="BSM">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/BSM.png" width="48" height="48" alt="" />
+									<span>Blacksmith <small>(BSM)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/BSM.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/ARM" data-code="ARM">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/ARM.png" width="48" height="48" alt="" />
+									<span>Armorer <small>(ARM)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/ARM.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/GSM" data-code="GSM">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/GSM.png" width="48" height="48" alt="" />
+									<span>Goldsmith <small>(GSM)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/GSM.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/LTW" data-code="LTW">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/LTW.png" width="48" height="48" alt="" />
+									<span>Leatherworker <small>(LTW)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/LTW.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/WVR" data-code="WVR">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/WVR.png" width="48" height="48" alt="" />
+									<span>Weaver <small>(WVR)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/WVR.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/ALC" data-code="ALC">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/ALC.png" width="48" height="48" alt="" />
+									<span>Alchemist <small>(ALC)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/ALC.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/CUL" data-code="CUL">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/CUL.png" width="48" height="48" alt="" />
+									<span>Culinarian <small>(CUL)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/CUL.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+					</ul>
+				</section>
+				<section class="gathering">
+					<div class="role-sheet gathering">
+						<h2><img src="/Assets/images/main/Gatherer.png" width="28" height="28" alt="" />Disciples of the Land</h2>
+						<p>Disciples of the Land — мастера по сбору богатых природных ресурсов Эорзеи. В дикой природе они могут найти драгоценные металлы, собрать свежие ингредиенты и другие полезные предметы, а иногда обнаружить и карты сокровищ (treasure map).</p>
+					</div>
+					<ul>
+						<li>
+							<a class="profession" href="/Page/MIN" data-code="MIN">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/MIN.png" width="48" height="48" alt="" />
+									<span>Miner <small>(MIN)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/MIN.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/BTN" data-code="BTN">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/BTN.png" width="48" height="48" alt="" />
+									<span>Botanist <small>(BTN)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/BTN.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/FSH" data-code="FSH">
+								<span>
+									<img src="/Assets/images/DoWDoM/Job/FSH.png" width="48" height="48" alt="" />
+									<span>Fisher <small>(FSH)</small></span>
+								</span>
+								<img class="trade-art" src="/Assets/images/DoHDoL/FSH.png" width="600" height="900" alt="" />
+							</a>
+						</li>
+					</ul>
+				</section>
 			</div>
-			<div class="job_list_wrapper">
-				<ul class="job_list crafter">
-					<li>
-						<a href="Page/CRP">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/CRP.png" /></i>
-								Carpenter (CRP)
-							</p>
-							<img src="/Assets/images/DoHDoL/CRP.png" />
-						</a>
-					</li>
-					<li>
-						<a href="Page/BSM">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/BSM.png" /></i>
-								Blacksmith (BSM)
-							</p>
-							<img src="/Assets/images/DoHDoL/BSM.png" />
-						</a>
-					</li>
-					<li>
-						<a href="Page/ARM">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/ARM.png" /></i>
-								Armorer (ARM)
-							</p>
-							<img src="/Assets/images/DoHDoL/ARM.png" />
-						</a>
-					</li>
-					<li>
-						<a href="Page/GSM">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/GSM.png" /></i>
-								Goldsmith (GSM)
-							</p>
-							<img src="/Assets/images/DoHDoL/GSM.png" />
-						</a>
-					</li>
-					<li>
-						<a href="Page/LTW">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/LTW.png" /></i>
-								Leatherworker (LTW)
-							</p>
-							<img src="/Assets/images/DoHDoL/LTW.png" />
-						</a>
-					</li>
-					<li>
-						<a href="Page/WVR">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/WVR.png" /></i>
-								Weaver (WVR)
-							</p>
-							<img src="/Assets/images/DoHDoL/WVR.png" />
-						</a>
-					</li>
-					<li>
-						<a href="Page/ALC">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/ALC.png" /></i>
-								Alchemist (ALC)
-							</p>
-							<img src="/Assets/images/DoHDoL/ALC.png" />
-						</a>
-					</li>
-					<li>
-						<a href="Page/CUL">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/CUL.png" /></i>
-								Culinarian (CUL)
-							</p>
-							<img src="/Assets/images/DoHDoL/CUL.png" />
-						</a>
-					</li>
-				</ul>
+			<div id="reference" class="reading">
+				<h2>Ремесло и собирательство</h2>
+				<section>
+					<p>Освойте различные умения и сделайте себе имя, как ремесленник!</p>
+					<p>В дополнение к существующим боевым классам вы можете стать Disciple of the Hand — тем, кто синтезирует новые предметы из подручных материалов, или Disciple of the Land — тем, кто собирает природные ресурсы Эорзеи в полях.</p>
+					<p>Овладев одной из этих дисциплин, вы сможете приобретать или создавать новые предметы, которые помогут в ваших путешествиях.</p>
+				</section>
+				<h2>Disciples of the Hand</h2>
+				<section>
+					<p>Кузнецы (blacksmiths), например, умеют работать с металлами, а кулинары (culinarians) — создавать вкусные блюда.</p>
+				</section>
+				<h2>Disciples of the Land</h2>
+				<section>
+					<p>Существует три вида Disciples of the Land: шахтер (miner), специализирующийся на добыче редкой руды, ботаник (botanist), собирающий растения и травы, и рыбак (fisher), вылавливающий свежий улов из рек и океанов.</p>
+				</section>
 			</div>
-			<div class="content">
-				<h2 class="content_title gatherer">
-					<i><img src="/Assets/images/main/Gatherer.png" /></i>
-					Disciplines of the Hand
-				</h2>
-				<p class="content_text">
-					Disciplines of the Hand - мастера по сбору богатых природных ресурсов Эорзеи. В дикой природе они могут найти драгоценные металлы, собрать свежие ингредиенты и другие полезные предметы, а иногда обнаружить и карты сокровищ (treasure map)
-					<br />
-					<br />
-					Существует три вида Disciplines of the Land: шахтер (miner), специализирующийся на добыче редкой руды; ботаник (botanist), собирающий растения и травы; и рыбак (fisher), вылавливающий свежий улов из рек и океанов.
-				</p>
+			<div id="translation" class="reading">
+				<h2>О переводе</h2>
+				<section>
+					<p>Перевод выполнен Seiffear и <a target="_blank" rel="noopener" href="https://github.com/Morriganna">Morriganna Latrial</a>.</p>
+					<p>Предложения, вопросы и замечания направляйте в Discord: morriganna</p>
+					<p>Большая благодарность всем, кто помогал с данным проектом. Отдельное спасибо: Rei Eltrei, <a target="_blank" rel="noopener" href="https://www.twitch.tv/budan_poly">Budanochka Poly</a>, <a target="_blank" rel="noopener" href="https://www.twitch.tv/gella_zenhat">Gella Zenhat</a>, Kaka Demon, Ken Zattano и Schmelvin Dotan.</p>
+					<p>Перевод выполнен на основе информации с сайта <a href="https://eu.finalfantasyxiv.com/crafting_gathering_guide/">Crafting &amp; Gathering Guide</a>.</p>
+				</section>
 			</div>
-			<div class="job_list_wrapper">
-				<ul class="job_list gatherer">
-					<li>
-						<a href="Page/MIN">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/MIN.png" /></i>
-								Miner (MIN)
-							</p>
-							<img src="/Assets/images/DoHDoL/MIN.png" />
-						</a>
-					</li>
-					<li>
-						<a href="Page/BTN">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/BTN.png" /></i>
-								Botanist (BTN)
-							</p>
-							<img src="/Assets/images/DoHDoL/BTN.png" />
-						</a>
-					</li>
-					<li>
-						<a href="Page/FSH">
-							<p>
-								<i><img src="/Assets/images/DoWDoM/Job/FSH.png" /></i>
-								Fisher (FSH)
-							</p>
-							<img src="/Assets/images/DoHDoL/FSH.png" />
-						</a>
-					</li>
-				</ul>
-			</div>
-		</div>
+		</main>
 		<div class="footer_info"></div>
-		<div class="nome_app_top">
-			<a class="app_top"><img src="/Assets/images/svg/arrow-up.svg" /></a>
-		</div>
+		<div class="nome_app_top"><a class="app_top"><img src="/Assets/images/svg/arrow-up.svg" alt="" /></a></div>
+		<script type="module" src="/Assets/js/main.js?v=2"></script>
+		<script defer src="/Assets/js/Core/CoreJob.js"></script>
+		<script type="module" src="/Assets/js/Modules/JobDirectory.js?v=1"></script>
 	</body>
-	<!--- Script --->
-	<script type="module" src="/Assets/js/main.js"></script>
 </html>

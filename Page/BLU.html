@@ -15,8 +15,9 @@
 		<meta property="og:description" content="Описание умений Blue Mage на русском" />
 		<meta property="og:url" content="https://ff14jobguide.ru/Page/BLU" />
 		<meta property="og:image" content="https://ff14jobguide.ru/Assets/images/DoWDoM/Job/BLU.png" />
-		<meta name="theme-color" content="#732828" />
+		<meta name="theme-color" content="#193963" />
 		<link rel="stylesheet" href="/Assets/css/style.min.css" />
+		<link rel="stylesheet" href="/Assets/css/JobSkills.min.css?v=12" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y6M41KEYQX"></script>
 		<script>
@@ -37,591 +38,306 @@
 			</div>
 			<div class="loader-text">Загрузка...</div>
 		</div>
-		<div class="jobguide job_tank">
+		<div class="jobguide job_tank job-limited">
 			<!-- Top Menu -->
 			<div class="jobguide_menu_wrapper" data-menu-type="MenuDoWDoM"></div>
 			<!-- Header -->
-			<header class="job_header job_blu">
-				<!-- Job Skil Menu -->
-				<div class="job_menu">
-					<div class="nav_floating_icon fixed"></div>
-					<div class="nav_floating_list fixed">
-						<div class="nav_floating_list_wrapper"></div>
-					</div>
-				</div>
-				<div class="job_header_inner">
-					<a href="../JobGuide" class="job_header_guide_top"><span>На главную</span></a>
-					<h1 class="job_header_nome">
-						<img src="/Assets/images/JobHaider/JobBLU.png" />
-						<span class="job_header_role">
-							<img alt="Нет он не танк =)" src="/Assets/images/main/BLU_MRDPS_Tank.png" />
-							Magical Ranged DPS (Лимитная профессия)
-						</span>
-					</h1>
-					<div class="job_header_text">
-						<p>
-							Так называемый маг весьма сомнительного происхождения утверждает, что во время своего путешествия в Новый мир (New World) он овладел необычной формой колдовства, не похожей ни на черную, ни на белую магию.
-							<br />
-							<br />
-							Предположительно, что любой, кто приобретет один из его кристаллов души, сможет научиться подражать эфирной магии (aetherial magicks) диких созданий.
-							<br />
-							<br />
-							Но можно ли ему доверять или он просто мошенник, желающий быстро заработать гили?
-						</p>
-					</div>
-					<div class="job_header_quest">
-						<a class="job_db eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/667c7f49a11/">
-							<span>
-								<img src="/Assets/images/main/quest.png" />
-								Стартовое задание профессии
+			<header class="hero" id="top">
+				<div class="wrap">
+					<a href="/JobGuide" class="job_header_guide_top"><span>На главную</span></a>
+					<div class="job-intro">
+						<h1 class="job-heading job-ranged">
+							<img src="/Assets/images/JobHaider/JobBLU.png" width="480" height="72" alt="Blue Mage" />
+							<span class="job-info">
+								<span class="job-code">BLU <small>Limited Job</small></span>
+								<span class="job-role"><img src="/Assets/images/main/BLU_MRDPS_Tank.png" width="21" height="21" alt="" />Magical Ranged DPS</span>
 							</span>
-						</a>
+						</h1>
+						<div class="job-story">
+							<p>Так называемый маг весьма сомнительного происхождения утверждает, что во время своего путешествия в Новый мир (New World) он овладел необычной формой колдовства, не похожей ни на черную, ни на белую магию.</p>
+							<p>Предположительно, что любой, кто приобретет один из его кристаллов души, сможет научиться подражать эфирной магии (aetherial magicks) диких созданий.</p>
+							<p>Но можно ли ему доверять или он просто мошенник, желающий быстро заработать гили?</p>
+						</div>
+						<div class="job-quests">
+							<a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/667c7f49a11/" target="_blank" rel="noopener">
+								<img src="/Assets/images/main/quest.png" width="26" height="26" alt="" />
+								<span>Стартовое задание профессии</span>
+							</a>
+						</div>
 					</div>
 				</div>
 			</header>
-			<!-- DB Skill List -->
-			<div class="job_skill_list">
-				<ul class="job_tab clearfix">
-					<li class="job_tab--pve js-tab-trigger active" data-tab="guide"><img src="/Assets/images/main/BLUInfo.png" /></li>
-					<li class="job_tab--pvp js-tab-trigger" data-tab="skill"><img src="/Assets/images/main/BLUAction.png" /></li>
-				</ul>
-				<!-- Guide -->
-				<div class="job_skill_db-pve js-tab-content active" data-tab="guide">
-					<p class="job_update" db-value="Update"></p>
-					<p class="job_notes_lvl">Синие маги могут изучать синюю магию у различных противников, что делает их невероятно универсальными в бою.</p>
-					<!-- Content Wrapper -->
-					<div class="bluemage-content">
-						<h2 class="job_title" id="anchor_start">Как открыть?</h2>
-						<p class="bluemage-text">Выполните приведенный ниже квест, чтобы разблокировать ограниченную профессию синего мага.</p>
-						<h3 class="bluemage-quest_title"><a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/667c7f49a11/" class="eorzeadb_link">Out of the Blue</a></h3>
-
-						<div class="bluemage-quest">
-							<div class="bluemage-quest_map">
-								<img src="/Assets/images/promo/TN8NQCY5UoGr1Wd1h7H6jOEiGE.png" width="360" height="" class="" />
-							</div>
-							<ul class="bluemage-quest_detail">
-								<li class="level eu">Disciple of War or Magic уровень 50</li>
-								<li class="pos">Limsa Lominsa Lower Decks (X:9.9 Y:11.0)</li>
-								<li class="npc">Zealous Yellowjacket</li>
-								<li class="condition">
-									Завершите основное задание (main scenario) "
-									<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/2ba6b3e60da/" class="eorzeadb_link">The Ultimate Weapon</a>
-									."
-								</li>
-							</ul>
-						</div>
+			<nav class="mode-strip guide-modes" aria-label="Навигация по профессии">
+				<div class="wrap">
+					<div class="modes" role="group" aria-label="Раздел профессии">
+						<button type="button" data-mode="guide" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>Общая информация</button>
+						<button type="button" data-mode="skill" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.4 6.6L19 12l-6.6 2.4L10 21l-2.4-6.6L1 12l6.6-2.4ZM19 2v5m-2.5-2.5h5m-2 12v4m-2-2h4"/></svg>Умения</button>
 					</div>
-					<!-- Content Wrapper -->
-					<div class="bluemage-content">
-						<h2 class="job_title" id="anchor_limited">Limited Job</h2>
-						<p class="bluemage-text">Синий маг известен как ограниченная профессия. Есть несколько ключевых моментов, которые отличают его от других профессий.</p>
-						<ul class="bluemage-list">
-							<li>Синий маг действует независимо от других классов и профессий, начиная с 1 уровня до максимального уровня 80.</li>
-							<li>
-								Играя синим магом, можно участвовать в подземельях с другими игроками в заранее сформированных (preformed) или неполных (undersized) группах. Однако следующие подземелья останутся недоступными:
+					<button type="button" data-dialog="directory" aria-label="Меню умений" aria-haspopup="dialog" aria-controls="directory" disabled>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>
+						<span>Меню умений</span>
+					</button>
+					<button type="button" id="floatingSearchBtn" aria-haspopup="dialog" aria-label="Поиск по всем профессиям" title="Поиск по всем профессиям (Ctrl + K)">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+					</button>
+				</div>
+			</nav>
+			<article class="job-guide wrap" id="guide-content">
+				<nav class="guide-index" aria-label="Содержание">
+					<h2>Содержание</h2>
+					<p db-value="Update"></p>
+				</nav>
+				<div class="guide-chapters">
+					<section id="anchor_start">
+						<h2>Как открыть профессию</h2>
+						<p>Синий маг изучает заклинания у противников. Чтобы открыть профессию, выполните стартовое задание в Limsa Lominsa.</p>
+						<div class="guide-quest">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Карта · Zealous Yellowjacket" aria-haspopup="dialog"><img src="/Assets/images/promo/TN8NQCY5UoGr1Wd1h7H6jOEiGE.png" width="360" height="360" alt="Карта · Zealous Yellowjacket" /></button>
+							<div>
+								<h3><img src="/Assets/images/main/quest.png" width="26" height="26" alt="" /><a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/667c7f49a11/" target="_blank" rel="noopener">Out of the Blue</a></h3>
 								<ul>
-									<li>Duty Roulettes</li>
-									<li>
-										The Forbidden Land, Eureka / The Bozjan Southern Front / Variant &amp; Criterion Dungeons
-										<br />
-										<span class="bluemage-notes">* Невозможно переключиться на синего мага после входа в подземелье.</span>
-									</li>
-									<li>Squadron Missions</li>
-									<li>Deep Dungeons</li>
-									<li>
-										PvP, включая дуэли
-										<br />
-										<span class="bluemage-notes">* Однако можно войти синим магом в the Wolves' Den.</span>
-									</li>
-									<li>Stone, Sky, Sea</li>
-									<li>Hall of the Novice</li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13 12 5l9 8M3 20l9-8 9 8"/></svg><span><b class="visually-hidden">Уровень </b>Disciple of War or Magic, ур. 50</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg><span><b class="visually-hidden">Место </b>Limsa Lominsa Lower Decks <span class="coordinates">(X:9.9 Y:11.0)</span></span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></svg><span><b class="visually-hidden">Персонаж </b>Zealous Yellowjacket</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 6 6L21 6"/></svg><span><b class="visually-hidden">Условия </b>Завершите задание основного сценария <a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/2ba6b3e60da/" target="_blank" rel="noopener">The Ultimate Weapon</a>.</span></li>
 								</ul>
-							</li>
-							<li>
-								Синие маги получают больше опыта от сражений с противниками в открытом мире, чем другие профессии.
-								<br />
-								<span class="bluemage-notes">* Никаких бонусов к опыту не дается при закрытии FATE или убийстве противников в guildleve.</span>
-							</li>
-							<li>Синий маг не может быть использован для продвижения по основному заданию (main scenario).</li>
-							<li>Retainers не могут получить профессию синего мага.</li>
-						</ul>
-					</div>
-					<!-- Content Wrapper -->
-					<div class="bluemage-content">
-						<h2 class="job_title" id="anchor_learning">Изучение заклинаний</h2>
-						<img src="/Assets/images/promo/7OqKNZaJspayiZ8cFS50lMrqEE.jpg" width="640" height="360" class="bluemage-image" />
-						<p class="bluemage-text">
-							Вместо того чтобы получать новые умения, повышая свой уровень, синие маги изучают их у противников. Для этого нужно сначала увидеть, как противник выполняет специальную атаку в бою. Как только он будет повержен, у персонажа появится
-							шанс получить способность.
-							<br />
-							<span class="bluemage-notes">
-								<br />
-								* Уровень профессии не влияет на время изучения умения.
-							</span>
-						</p>
-					</div>
-					<!-- Content Wrapper -->
-					<div class="bluemage-content">
-						<h2 class="job_title" id="anchor_book">Blue Magic Spellbook</h2>
-						<img src="/Assets/images/promo/rTbD8HgdbmG3ihUjV2W4W1Hucs.jpg" width="640" height="442" class="bluemage-image" />
-						<p class="bluemage-text">Все выученные заклинания записываются в Blue Magic Spellbook. В книге также содержатся подсказки о том, как приобрести другие заклинания.</p>
-					</div>
-					<!-- Content Wrapper -->
-					<div class="bluemage-content">
-						<h2 class="job_title" id="anchor_action">Активные умения</h2>
-						<img src="/Assets/images/promo/PU7Wq6Qa-HANfc0-4IhfFYmUvg.jpg" width="578" height="184" class="bluemage-image" />
-						<p class="bluemage-text">
-							Прежде чем заклинания можно будет установить на хотбар, их нужно выбрать в качестве активных умений. Можно выбрать 24 активных умений за один раз.
-							<br />
-							<span class="bluemage-notes">* Активные умения нельзя менять во время боя или при входе в подземелье.</span>
-						</p>
-						<h3 class="job_sub_title">Активные наборы</h3>
-						<p class="bluemage-text">
-							Активные умения и слоты хотбара Blue Magic можно сохранить в так называемом активном наборе. Можно создать до пяти различных активных наборов, что позволит быстро переключаться между предпочитаемыми комбинациями активных умений и слотов
-							хотбара.
-						</p>
-						<div class="bluemage-indent">
-							<h4 class="bluemage-sub_title">Затронутые слоты хотбара</h4>
-							<p class="bluemage-text">
-								В активном наборе будут сохранены только слоты на хотбарах, эксклюзивных для синих магов. Это означает, что при создании активного набора во время игры за другую профессию/класс эти хотбары не будут сохранены, и расположение хотбаров
-								синего мага останется неизменным. Слоты на общих хотбарах также исключены.
-							</p>
-							<h4 class="bluemage-sub_title">Затронутые умения</h4>
-							<p class="bluemage-text">
-								Схема хотбаров всех заклинаний синего мага, как активных, так и неактивных, будет сохранена в наборе вместе с любыми макросами (macros).
-								<br />
-								<span class="bluemage-notes">※ Все макросы будут сохранены, несмотря на содержимое синей магии.</span>
-							</p>
-							<h4 class="bluemage-sub_title">Загрузка наборов</h4>
-							<p class="bluemage-text">Загрузка активного набора влияет только на хотбары, исключающие синюю магию.</p>
-						</div>
-						<h3 class="job_sub_title">Whalaqee Totems</h3>
-						<p class="bluemage-text">
-							Некоторые заклинания синей магии можно получить только с помощью Whalaqee Totems.
-							<br />
-							<br />
-							Чтобы получить эти предметы, требуется выполнить задание для синих магов "
-							<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/76f63bf2828/" class="eorzeadb_link">Blue Leading the Blue</a>
-							" и определенные достижения, а затем поговорить с Wayward Gaheel Ja в Ul'dah - Steps of Thal (X:12.5 Y:12.9).
-						</p>
-					</div>
-					<!-- Content Wrapper -->
-					<div class="bluemage-content">
-						<h2 class="job_title" id="anchor_carnival">Masked Carnivale</h2>
-						<img src="/Assets/images/promo/j9Kj_mFxEjnJzYAerqxOFDR3dI.jpg" width="640" height="360" class="bluemage-image" />
-						<p class="bluemage-text">Masked Carnivale дает синим магам возможность проверить свои навыки против различных противников.</p>
-
-						<h3 class="job_sub_title">Требования для входа</h3>
-						<h3 class="bluemage-quest_title"><a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/1878e683dfd/" class="eorzeadb_link">The Real Folk Blues</a></h3>
-						<div class="bluemage-quest">
-							<div class="bluemage-quest_map">
-								<img src="/Assets/images/promo/df5j5VpIunxyANYmMdM4-AH2IY.png" width="360" height="" class="" />
 							</div>
-							<ul class="bluemage-quest_detail">
-								<li class="level eu">Синий маг уровень 50</li>
-								<li class="pos">Ul'dah - Steps of Thal (X:12.5 Y:13.0)</li>
-								<li class="npc">Maudlin Latool Ja</li>
-								<li class="condition">
-									Закончить задание для синего мага "
-									<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/ab5c126e9a1/" class="eorzeadb_link">Blue Gold</a>
-									" и выучить заклинания синего мага "Glower".
-								</li>
+						</div>
+					</section>
+					<section id="anchor_limited">
+						<h2>Особенности профессии</h2>
+						<div class="guide-block">
+							<dl class="guide-facts">
+								<div><dt>Уровень</dt><dd>Синий маг относится к ограниченным профессиям (Limited Job). Он развивается независимо от других классов и профессий с 1-го по 80-й уровень.</dd></div>
+								<div><dt>Подземелья</dt><dd>Можно играть в заранее собранной (preformed) или неполной (undersized) группе.</dd></div>
+								<div><dt>Опыт</dt><dd>За сражения в открытом мире синий маг получает больше опыта, чем другие профессии. Бонус не действует при завершении FATE и убийстве противников в заданиях гильдии (guildleves).</dd></div>
+								<div><dt>Ограничения</dt><dd>Синим магом нельзя продвигаться по основному сценарию. Ретейнеры (retainers) не могут получить эту профессию.</dd></div>
+							</dl>
+							<h3>Недоступные режимы и задания</h3>
+							<ul class="guide-rules">
+								<li>Duty Roulettes</li>
+								<li>The Forbidden Land, Eureka / The Bozjan Southern Front / Variant &amp; Criterion Dungeons. После входа нельзя переключиться на синего мага.</li>
+								<li>Squadron Missions</li>
+								<li>Deep Dungeons</li>
+								<li>PvP, включая дуэли. При этом можно войти в Wolves' Den.</li>
+								<li>Stone, Sky, Sea</li>
+								<li>Hall of the Novice</li>
 							</ul>
 						</div>
-						<h3 class="job_sub_title">Как принять участие</h3>
-						<p class="bluemage-text">Поговорите с Celestium attendant в Ul'dah - Steps of Thal (X:11.5 Y:13.2).</p>
-						<div class="bluemage-quest">
-							<div class="bluemage-quest_map">
-								<img src="/Assets/images/promo/6W9Jn9BrH8xTnKMp1kLDGn8tbI.png" width="360" height="" class="" />
+					</section>
+					<section id="anchor_learning">
+						<h2>Изучение заклинаний</h2>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Изучение заклинания после победы над противником" aria-haspopup="dialog"><img src="/Assets/images/promo/7OqKNZaJspayiZ8cFS50lMrqEE.jpg" width="640" height="360" alt="Изучение заклинания после победы над противником" loading="lazy" /></button>
+							<div>
+								<h3>Заклинания противников</h3>
+								<p>Синие маги перенимают заклинания у противников. Чтобы изучить умение, сначала посмотрите, как противник применяет его в бою. После победы над ним появится шанс получить это умение.</p>
+								<p class="guide-note">Уровень профессии не влияет на время изучения умения.</p>
 							</div>
-							<ul class="bluemage-quest_detail">
-								<li class="level eu">Синий маг уровень 50</li>
-								<li class="pos">Ul'dah - Steps of Thal (X:11.5 Y:13.2)</li>
-								<li class="npc">Celestium attendant</li>
-								<li class="condition">
-									Закончить задание для синего мага "
-									<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/1878e683dfd/" class="eorzeadb_link">The Real Folk Blues</a>
-									."
-								</li>
-							</ul>
 						</div>
-						<h3 class="job_sub_title">Этапы</h3>
-						<img src="/Assets/images/promo/NTg0KbYGqr4eUkow8kxw0-sBKY.jpg" width="640" height="520" class="bluemage-image" />
-						<p class="bluemage-text">Masked Carnivale состоит из 31 этапа. Список всех доступных этапов можно посмотреть в разговоре со Celestium attendant. Требуется иметь в виду, что начав этап, нельзя назначить или удалить активные умения.</p>
-						<h3 class="job_sub_title">Слабые стороны противника</h3>
-						<p class="bluemage-text">
-							Многие противники, появляющиеся в Masked Carnivale, слабы к определенному элементу, в чем можно убедиться, просмотрев список этапов. Это можно использовать в своих интересах и выбирать умения соответствующим образом. Слабость
-							противников к стихиям также обозначается значком над их именами на экране.
-						</p>
-						<img src="/Assets/images/promo/2lfSyt94WTV9b6V96KSa9v6JOo.jpg" width="640" height="360" class="bluemage-image_mb" />
-						<h3 class="job_sub_title">Результаты</h3>
-						<p class="bluemage-text">
-							После завершения боя на экране отображается время, затраченное на прохождение, бонусы и результат.
-							<br />
-							<br />
-							Бонусы начисляются за выполнение определенных условий и влияют на результат.
-						</p>
-						<h3 class="job_sub_title">Недельные цели</h3>
-						<p class="bluemage-text">
-							Для определенных боев доступны недельные цели, обозначенные специальным значком.
-							<br />
-							<br />
-							Для недельных целей существует три уровня сложности: начинающий (novice), средний (moderate) и продвинутый (advanced).
-							<br />
-							<br />
-							Чтобы просмотреть условия, выберите бой с недельной целью, отмеченной значком. Эту информацию также можно просмотреть в меню Timers.
-							<br />
-							<span class="bluemage-notes">
-								* Дополнительные награды за выполнение недельной цели можно получить только один раз в неделю.
-								<br />
-								* Недельные цели сбрасываются каждый вторник в 8:00 (GMT) / 18:00 (AEST) / 19:00 (AEDT) / 12:00 (PST).
-							</span>
-						</p>
-						<img src="/Assets/images/promo/ZFnxNvXOSqU7GlkEHgexKQLVxs.jpg" width="400" height="668" class="bluemage-image" />
-					</div>
-					<!-- Content Wrapper -->
-					<div class="bluemage-content">
-						<h2 class="job_title" id="anchor_report">Blue Mage Log</h2>
-						<img src="/Assets/images/promo/f5bnLexJrDM1Zrwx4GdhsX6GDI.jpg" width="640" height="360" class="bluemage-image" />
-						<p class="bluemage-text">Blue mage log позволяет объединяться с другими синими магами и участвовать в выполнении определенных подземелий.</p>
-
-						<h3 class="job_sub_title">Требования для открытия</h3>
-						<h3 class="bluemage-quest_title"><a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/51d8fd972e0/" class="eorzeadb_link">Blue Scream of Death</a></h3>
-						<div class="bluemage-quest">
-							<div class="bluemage-quest_map">
-								<img src="/Assets/images/promo/hi1ikak4hq07eKrquemPGgHcZY.png" width="360" height="" class="" />
+						<div class="guide-block">
+							<h3>Whalaqee Totems</h3>
+							<p>Некоторые заклинания синей магии можно получить только с помощью Whalaqee Totems. Выполните задание <a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/76f63bf2828/" target="_blank" rel="noopener">Blue Leading the Blue</a> и получите необходимые достижения. Затем поговорите с Wayward Gaheel Ja в Ul'dah - Steps of Thal <span class="coordinates">(X:12.5 Y:12.9)</span>.</p>
+						</div>
+					</section>
+					<section id="anchor_book">
+						<h2>Blue Magic Spellbook</h2>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Книга заклинаний Blue Magic Spellbook" aria-haspopup="dialog"><img src="/Assets/images/promo/rTbD8HgdbmG3ihUjV2W4W1Hucs.jpg" width="640" height="442" alt="Книга заклинаний Blue Magic Spellbook" loading="lazy" /></button>
+							<div>
+								<h3>Книга заклинаний</h3>
+								<p>Все выученные заклинания записываются в Blue Magic Spellbook. В книге также есть подсказки о том, как получить остальные заклинания.</p>
 							</div>
-							<ul class="bluemage-quest_detail">
-								<li class="level eu">Синий маг уровень 60</li>
-								<li class="pos">Ul'dah - Steps of Thal (X:12.5 Y:13.0)</li>
-								<li class="npc">Martyn</li>
-								<li class="condition">
-									Закончить задание для синего мага "
-									<a href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/1edc59a0cc9/" class="eorzeadb_link">Blue in the Face</a>
-									" и выучить заклинания синего мага "Frog Legs".
-								</li>
-							</ul>
 						</div>
-						<p class="bluemage-text">Выполнение этого задания открывает blue mage log.</p>
-						<img src="/Assets/images/promo/x11WWC-o4NylthSyDvwjiYysZ0.jpg" width="640" height="402" class="bluemage-image_mb" />
-
-						<h3 class="job_sub_title">Как принять участие</h3>
-						<p class="bluemage-text">
-							В журнале можно просмотреть список доступных подземелий, набрать членов партии и приступить к прохождению. Обратите внимание, что прохождение подземелий засчитывается в прогресс blue mage log только в том случае, если партия
-							соответствует требованиям по размеру. По этой причине рекомендуется избегать использования опции "Undersized Party".
-						</p>
-						<img src="/Assets/images/promo/WKs6qF2zBTW-sKicxJDTau0uEo.jpg" width="640" height="80" class="bluemage-image_mb" />
-
-						<h3 class="job_sub_title">Доступные подземелья</h3>
-						<p class="bluemage-text">
-							Успешное прохождение подземелий, перечисленных в blue mage log, отметит их как завершенные, если вы выполните все требования. По завершении этих подземелий будут выдаваться различные награды. Большую награду можно получить при первом
-							выполнении задания через blue mage log.
-						</p>
-						<img src="/Assets/images/promo/mKl7VsfaBSb75aVo-GulQtHOww.jpg" width="380" height="372" class="bluemage-image_mb" />
-
-						<h3 class="job_sub_title">Недельные цели</h3>
-						<p class="bluemage-text">
-							За выполнение заданий, обозначенных как еженедельные цели (отмечены серебряной звездой), полагается большее вознаграждение.
-							<br />
-							<span class="bluemage-notes">
-								* Дополнительные награды за выполнение еженедельной цели можно получить только один раз в неделю.
-								<br />
-								* Недельные цели сбрасываются каждый вторник в 8:00 (GMT) / 18:00 (AEST) / 19:00 (AEDT) / 12:00 (PST).
-							</span>
-						</p>
-						<p class="bluemage-text"></p>
-						<img src="/Assets/images/promo/NwmoEC8aXUXgmtcY-yyr_Y5HL4.jpg" width="640" height="400" class="bluemage-image_mb" />
-
-						<h3 class="job_sub_title">Основные цели</h3>
-						<p class="bluemage-text">
-							Помимо стандартной еженедельной цели, отмеченной серебряной звездой в списке подземелий, есть еще и главная цель, отмеченная золотой звездой. Хотя главная цель предлагает повышенную награду, ее сложность значительно выше. Подземелья,
-							выбранные в качестве первостепенных, недоступны через blue mage log.
-						</p>
-						<img src="/Assets/images/promo/wUG9Ma6OIxws2PVGJ01zOdJxwU.jpg" width="640" height="400" class="bluemage-image_mb" />
-					</div>
-					<!-- END -->
+					</section>
+					<section id="anchor_action">
+						<h2>Активные умения</h2>
+						<div class="guide-block">
+							<h3>Выбор заклинаний</h3>
+							<p>Чтобы добавить заклинание на хотбар, сначала выберите его в книге как активное умение. Одновременно можно выбрать до <strong>24 умений</strong>.</p>
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Слоты активных умений в Blue Magic Spellbook" aria-haspopup="dialog"><img src="/Assets/images/promo/PU7Wq6Qa-HANfc0-4IhfFYmUvg.jpg" width="578" height="184" alt="Слоты активных умений в Blue Magic Spellbook" loading="lazy" /></button>
+							<p class="guide-note">Активные умения нельзя менять во время боя или при входе в подземелье.</p>
+						</div>
+						<div class="guide-block">
+							<h3>Активные наборы</h3>
+							<p>Активные умения и слоты хотбара Blue Magic можно сохранить в наборе. Создайте до пяти наборов, чтобы быстро переключаться между разными комбинациями.</p>
+							<dl class="guide-facts">
+								<div><dt>Слоты хотбара</dt><dd>В наборе сохраняются только слоты на хотбарах синего мага. Если создать набор за другую профессию или класс, эти хотбары не сохранятся, а расположение умений синего мага останется прежним. Общие хотбары в набор не входят.</dd></div>
+								<div><dt>Умения и макросы</dt><dd>Набор сохраняет расположение всех заклинаний синего мага, активных и неактивных. В него также входят все макросы, даже если они не содержат заклинаний синей магии.</dd></div>
+								<div><dt>Загрузка наборов</dt><dd>Загрузка активного набора влияет только на хотбары, исключающие синюю магию.</dd></div>
+							</dl>
+						</div>
+					</section>
+					<section id="anchor_carnival">
+						<h2>Masked Carnivale</h2>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Арена Masked Carnivale" aria-haspopup="dialog"><img src="/Assets/images/promo/j9Kj_mFxEjnJzYAerqxOFDR3dI.jpg" width="640" height="360" alt="Арена Masked Carnivale" loading="lazy" /></button>
+							<div>
+								<h3>Арена синего мага</h3>
+								<p>В Masked Carnivale синие маги могут проверить свои навыки в боях с различными противниками.</p>
+							</div>
+						</div>
+						<h3>Требования для входа</h3>
+						<div class="guide-quest">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Карта · Maudlin Latool Ja" aria-haspopup="dialog"><img src="/Assets/images/promo/df5j5VpIunxyANYmMdM4-AH2IY.png" width="360" height="360" alt="Карта · Maudlin Latool Ja" loading="lazy" /></button>
+							<div>
+								<h3><img src="/Assets/images/main/quest.png" width="26" height="26" alt="" /><a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/1878e683dfd/" target="_blank" rel="noopener">The Real Folk Blues</a></h3>
+								<ul>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13 12 5l9 8M3 20l9-8 9 8"/></svg><span><b class="visually-hidden">Уровень </b>Синий маг, ур. 50</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg><span><b class="visually-hidden">Место </b>Ul'dah - Steps of Thal <span class="coordinates">(X:12.5 Y:13.0)</span></span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></svg><span><b class="visually-hidden">Персонаж </b>Maudlin Latool Ja</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 6 6L21 6"/></svg><span><b class="visually-hidden">Условия </b>Завершите задание <a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/ab5c126e9a1/" target="_blank" rel="noopener">Blue Gold</a> и изучите заклинание <a class="guide-spell" href="#action_10"><img src="/Assets/images/DoWDoM/BLU/Glower.png" width="20" height="20" alt="" />Glower</a>.</span></li>
+								</ul>
+							</div>
+						</div>
+						<h3>Как принять участие</h3>
+						<div class="guide-quest">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Карта · Celestium attendant" aria-haspopup="dialog"><img src="/Assets/images/promo/6W9Jn9BrH8xTnKMp1kLDGn8tbI.png" width="360" height="360" alt="Карта · Celestium attendant" loading="lazy" /></button>
+							<div>
+								<h3><img src="/Assets/images/main/quest.png" width="26" height="26" alt="" />Вход в Masked Carnivale</h3>
+								<ul>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13 12 5l9 8M3 20l9-8 9 8"/></svg><span><b class="visually-hidden">Уровень </b>Синий маг, ур. 50</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg><span><b class="visually-hidden">Место </b>Ul'dah - Steps of Thal <span class="coordinates">(X:11.5 Y:13.2)</span></span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></svg><span><b class="visually-hidden">Персонаж </b>Поговорите с Celestium attendant</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 6 6L21 6"/></svg><span><b class="visually-hidden">Условия </b>Завершите задание <a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/1878e683dfd/" target="_blank" rel="noopener">The Real Folk Blues</a>.</span></li>
+								</ul>
+							</div>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Список этапов Masked Carnivale" aria-haspopup="dialog"><img src="/Assets/images/promo/NTg0KbYGqr4eUkow8kxw0-sBKY.jpg" width="640" height="520" alt="Список этапов Masked Carnivale" loading="lazy" /></button>
+							<div>
+								<h3>Этапы</h3>
+								<p>В Masked Carnivale 31 этап. Список доступных этапов можно посмотреть в разговоре с Celestium attendant. После начала этапа нельзя назначить или удалить активные умения.</p>
+							</div>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Значки уязвимости к стихиям" aria-haspopup="dialog"><img src="/Assets/images/promo/2lfSyt94WTV9b6V96KSa9v6JOo.jpg" width="640" height="360" alt="Значки уязвимости к стихиям" loading="lazy" /></button>
+							<div>
+								<h3>Слабые стороны противника</h3>
+								<p>Многие противники уязвимы к определённой стихии. Проверьте уязвимости в списке этапов и подберите подходящие заклинания. В бою значок стихии отображается над именем противника.</p>
+							</div>
+						</div>
+						<div class="guide-block">
+							<h3>Результаты</h3>
+							<p>После завершения боя на экране отображаются время прохождения, бонусы и итоговый результат. Бонусы начисляются за выполнение определённых условий и влияют на результат.</p>
+						</div>
+						<div class="guide-block guide-illustrated guide-portrait">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Условия недельных целей в Timers" aria-haspopup="dialog"><img src="/Assets/images/promo/ZFnxNvXOSqU7GlkEHgexKQLVxs.jpg" width="400" height="668" alt="Условия недельных целей в Timers" loading="lazy" /></button>
+							<div>
+								<h3>Недельные цели</h3>
+								<p>Бои с недельными целями отмечены специальным значком. У целей три уровня сложности.</p>
+								<ul class="guide-rules">
+										<li>Начинающий (novice)</li>
+										<li>Средний (moderate)</li>
+										<li>Продвинутый (advanced)</li>
+									</ul>
+								<p>Чтобы узнать условия, выберите отмеченный бой или откройте меню Timers.</p>
+							</div>
+							<p class="guide-note">Дополнительную награду за каждую недельную цель можно получить один раз в неделю. Цели обновляются по вторникам в 8:00 (GMT) / 18:00 (AEST) / 19:00 (AEDT) / 12:00 (PST).</p>
+						</div>
+					</section>
+					<section id="anchor_report">
+						<h2>Blue Mage Log</h2>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Журнал Blue Mage Log" aria-haspopup="dialog"><img src="/Assets/images/promo/f5bnLexJrDM1Zrwx4GdhsX6GDI.jpg" width="640" height="360" alt="Журнал Blue Mage Log" loading="lazy" /></button>
+							<div>
+								<h3>Журнал синего мага</h3>
+								<p>Blue Mage Log позволяет объединяться с другими синими магами для прохождения определённых подземелий.</p>
+							</div>
+						</div>
+						<h3>Как открыть журнал</h3>
+						<div class="guide-quest">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Карта · Martyn" aria-haspopup="dialog"><img src="/Assets/images/promo/hi1ikak4hq07eKrquemPGgHcZY.png" width="360" height="360" alt="Карта · Martyn" loading="lazy" /></button>
+							<div>
+								<h3><img src="/Assets/images/main/quest.png" width="26" height="26" alt="" /><a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/51d8fd972e0/" target="_blank" rel="noopener">Blue Scream of Death</a></h3>
+								<ul>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13 12 5l9 8M3 20l9-8 9 8"/></svg><span><b class="visually-hidden">Уровень </b>Синий маг, ур. 60</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg><span><b class="visually-hidden">Место </b>Ul'dah - Steps of Thal <span class="coordinates">(X:12.5 Y:13.0)</span></span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></svg><span><b class="visually-hidden">Персонаж </b>Martyn</span></li>
+									<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 6 6L21 6"/></svg><span><b class="visually-hidden">Условия </b>Завершите задание <a class="eorzeadb_link" href="https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/1edc59a0cc9/" target="_blank" rel="noopener">Blue in the Face</a> и изучите заклинание <a class="guide-spell" href="#action_62"><img src="/Assets/images/DoWDoM/BLU/Frog_Legs.png" width="20" height="20" alt="" />Frog Legs</a>.</span></li>
+								</ul>
+							</div>
+						</div>
+						<div class="guide-block">
+							<h3>Как принять участие</h3>
+							<p>После выполнения задания откроется Blue Mage Log.</p>
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Открытие журнала синего мага" aria-haspopup="dialog"><img src="/Assets/images/promo/x11WWC-o4NylthSyDvwjiYysZ0.jpg" width="640" height="402" alt="Открытие журнала синего мага" loading="lazy" /></button>
+							<p>В журнале можно просмотреть список подземелий, набрать группу и начать прохождение.</p>
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Выбор подземелья и набор группы" aria-haspopup="dialog"><img src="/Assets/images/promo/WKs6qF2zBTW-sKicxJDTau0uEo.jpg" width="640" height="80" alt="Выбор подземелья и набор группы" loading="lazy" /></button>
+							<p class="guide-note">Прохождение засчитывается в журнале, только если группа соответствует требованиям по численности. Рекомендуется отключить Undersized Party.</p>
+						</div>
+						<div class="guide-block guide-illustrated guide-portrait">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Отметки о прохождении и награды" aria-haspopup="dialog"><img src="/Assets/images/promo/mKl7VsfaBSb75aVo-GulQtHOww.jpg" width="380" height="372" alt="Отметки о прохождении и награды" loading="lazy" /></button>
+							<div>
+								<h3>Доступные подземелья</h3>
+								<p>Если выполнить все требования, подземелье отметится в журнале как пройденное. За прохождение полагается награда, а за первое выполнение через Blue Mage Log она будет больше.</p>
+							</div>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Серебряная звезда недельной цели" aria-haspopup="dialog"><img src="/Assets/images/promo/NwmoEC8aXUXgmtcY-yyr_Y5HL4.jpg" width="640" height="400" alt="Серебряная звезда недельной цели" loading="lazy" /></button>
+							<div>
+								<h3>Недельные цели</h3>
+								<p>Серебряная звезда отмечает недельную цель. За её выполнение полагается повышенная награда.</p>
+							</div>
+							<p class="guide-note">Дополнительную награду за каждую недельную цель можно получить один раз в неделю. Цели обновляются по вторникам в 8:00 (GMT) / 18:00 (AEST) / 19:00 (AEDT) / 12:00 (PST).</p>
+						</div>
+						<div class="guide-block guide-illustrated">
+							<button class="guide-picture" type="button" aria-label="Увеличить изображение · Золотая звезда основной цели" aria-haspopup="dialog"><img src="/Assets/images/promo/wUG9Ma6OIxws2PVGJ01zOdJxwU.jpg" width="640" height="400" alt="Золотая звезда основной цели" loading="lazy" /></button>
+							<div>
+								<h3>Основные цели</h3>
+								<p>Золотая звезда отмечает основную цель. Она значительно сложнее обычной недельной цели и приносит большую награду. Подземелья, выбранные в качестве основных целей, недоступны через Blue Mage Log.</p>
+							</div>
+						</div>
+					</section>
 				</div>
-				<!-- Skill -->
-				<div class="job_skill_db-pvp bluemage_content js-tab-content" data-tab="skill">
-					<p class="job_update" db-value="Update"></p>
-					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title">Активные и пассивные умения</h2>
-						<div class="search">
-							<a>Поиск по умениям:</a>
-							<input type="text" id="searchInput" placeholder="Введите название умения... или его номер" />
-						</div>
-						<h3 class="job_sub_title" id="anchor_pvp_onlyaction">Активные умения</h3>
-						<table class="job_table">
-							<colgroup>
-								<col width="180" />
-								<col width="90" />
-								<col width="99" />
-								<col width="110" />
-								<col width="77" />
-								<col width="78" />
-								<col width="*" />
-							</colgroup>
-							<thead>
-								<tr class="job_thead">
-									<th>
-										<p><span>Название умения</span></p>
-									</th>
-									<th>
-										<p><span>Тип</span></p>
-									</th>
-									<th>
-										<p><span>Длительность применения</span></p>
-									</th>
-									<th>
-										<p><span>Время восстановления</span></p>
-									</th>
-									<th>
-										<p><span>Стоимость MP</span></p>
-									</th>
-									<th>
-										<div>
-											<p><span>Дальность действия</span></p>
-										</div>
-										<hr />
-										<div>
-											<p><span>Радиус</span></p>
-										</div>
-									</th>
-									<th>
-										<p><span>Эффект</span></p>
-									</th>
-								</tr>
-							</thead>
-							<tbody class="job_tbody" data-search="true">
-								<tr id="action_01" db-skill-limited="Action 01"></tr>
-								<tr id="action_02" db-skill-limited="Action 02"></tr>
-								<tr id="action_03" db-skill-limited="Action 03"></tr>
-								<tr id="action_04" db-skill-limited="Action 04"></tr>
-								<tr id="action_05" db-skill-limited="Action 05"></tr>
-								<tr id="action_06" db-skill-limited="Action 06"></tr>
-								<tr id="action_07" db-skill-limited="Action 07"></tr>
-								<tr id="action_08" db-skill-limited="Action 08"></tr>
-								<tr id="action_09" db-skill-limited="Action 09"></tr>
-								<tr id="action_10" db-skill-limited="Action 10"></tr>
-								<tr id="action_11" db-skill-limited="Action 11"></tr>
-								<tr id="action_12" db-skill-limited="Action 12"></tr>
-								<tr id="action_13" db-skill-limited="Action 13"></tr>
-								<tr id="action_14" db-skill-limited="Action 14"></tr>
-								<tr id="action_15" db-skill-limited="Action 15"></tr>
-								<tr id="action_16" db-skill-limited="Action 16"></tr>
-								<tr id="action_17" db-skill-limited="Action 17"></tr>
-								<tr id="action_18" db-skill-limited="Action 18"></tr>
-								<tr id="action_19" db-skill-limited="Action 19"></tr>
-								<tr id="action_20" db-skill-limited="Action 20"></tr>
-								<tr id="action_21" db-skill-limited="Action 21"></tr>
-								<tr id="action_22" db-skill-limited="Action 22"></tr>
-								<tr id="action_23" db-skill-limited="Action 23"></tr>
-								<tr id="action_24" db-skill-limited="Action 24"></tr>
-								<tr id="action_25" db-skill-limited="Action 25"></tr>
-								<tr id="action_26" db-skill-limited="Action 26"></tr>
-								<tr id="action_27" db-skill-limited="Action 27"></tr>
-								<tr id="action_28" db-skill-limited="Action 28"></tr>
-								<tr id="action_29" db-skill-limited="Action 29"></tr>
-								<tr id="action_30" db-skill-limited="Action 30"></tr>
-								<tr id="action_31" db-skill-limited="Action 31"></tr>
-								<tr id="action_32" db-skill-limited="Action 32"></tr>
-								<tr id="action_33" db-skill-limited="Action 33"></tr>
-								<tr id="action_34" db-skill-limited="Action 34"></tr>
-								<tr id="action_35" db-skill-limited="Action 35"></tr>
-								<tr id="action_36" db-skill-limited="Action 36"></tr>
-								<tr id="action_37" db-skill-limited="Action 37"></tr>
-								<tr id="action_38" db-skill-limited="Action 38"></tr>
-								<tr id="action_39" db-skill-limited="Action 39"></tr>
-								<tr id="action_40" db-skill-limited="Action 40"></tr>
-								<tr id="action_41" db-skill-limited="Action 41"></tr>
-								<tr id="action_42" db-skill-limited="Action 42"></tr>
-								<tr id="action_43" db-skill-limited="Action 43"></tr>
-								<tr id="action_44" db-skill-limited="Action 44"></tr>
-								<tr id="action_45" db-skill-limited="Action 45"></tr>
-								<tr id="action_46" db-skill-limited="Action 46"></tr>
-								<tr id="action_47" db-skill-limited="Action 47"></tr>
-								<tr id="action_48" db-skill-limited="Action 48"></tr>
-								<tr id="action_49" db-skill-limited="Action 49"></tr>
-								<tr id="action_50" db-skill-limited="Action 50"></tr>
-								<tr id="action_51" db-skill-limited="Action 51"></tr>
-								<tr id="action_52" db-skill-limited="Action 52"></tr>
-								<tr id="action_53" db-skill-limited="Action 53"></tr>
-								<tr id="action_54" db-skill-limited="Action 54"></tr>
-								<tr id="action_55" db-skill-limited="Action 55"></tr>
-								<tr id="action_56" db-skill-limited="Action 56"></tr>
-								<tr id="action_57" db-skill-limited="Action 57"></tr>
-								<tr id="action_58" db-skill-limited="Action 58"></tr>
-								<tr id="action_59" db-skill-limited="Action 59"></tr>
-								<tr id="action_60" db-skill-limited="Action 60"></tr>
-								<tr id="action_61" db-skill-limited="Action 61"></tr>
-								<tr id="action_62" db-skill-limited="Action 62"></tr>
-								<tr id="action_63" db-skill-limited="Action 63"></tr>
-								<tr id="action_64" db-skill-limited="Action 64"></tr>
-								<tr id="action_65" db-skill-limited="Action 65"></tr>
-								<tr id="action_66" db-skill-limited="Action 66"></tr>
-								<tr id="action_67" db-skill-limited="Action 67"></tr>
-								<tr id="action_68" db-skill-limited="Action 68"></tr>
-								<tr id="action_69" db-skill-limited="Action 69"></tr>
-								<tr id="action_70" db-skill-limited="Action 70"></tr>
-								<tr id="action_71" db-skill-limited="Action 71"></tr>
-								<tr id="action_72" db-skill-limited="Action 72"></tr>
-								<tr id="action_73" db-skill-limited="Action 73"></tr>
-								<tr id="action_74" db-skill-limited="Action 74"></tr>
-								<tr id="action_75" db-skill-limited="Action 75"></tr>
-								<tr id="action_76" db-skill-limited="Action 76"></tr>
-								<tr id="action_77" db-skill-limited="Action 77"></tr>
-								<tr id="action_78" db-skill-limited="Action 78"></tr>
-								<tr id="action_79" db-skill-limited="Action 79"></tr>
-								<tr id="action_80" db-skill-limited="Action 80"></tr>
-								<tr id="action_81" db-skill-limited="Action 81"></tr>
-								<tr id="action_82" db-skill-limited="Action 82"></tr>
-								<tr id="action_83" db-skill-limited="Action 83"></tr>
-								<tr id="action_84" db-skill-limited="Action 84"></tr>
-								<tr id="action_85" db-skill-limited="Action 85"></tr>
-								<tr id="action_86" db-skill-limited="Action 86"></tr>
-								<tr id="action_87" db-skill-limited="Action 87"></tr>
-								<tr id="action_88" db-skill-limited="Action 88"></tr>
-								<tr id="action_89" db-skill-limited="Action 89"></tr>
-								<tr id="action_90" db-skill-limited="Action 90"></tr>
-								<tr id="action_91" db-skill-limited="Action 91"></tr>
-								<tr id="action_92" db-skill-limited="Action 92"></tr>
-								<tr id="action_93" db-skill-limited="Action 93"></tr>
-								<tr id="action_94" db-skill-limited="Action 94"></tr>
-								<tr id="action_95" db-skill-limited="Action 95"></tr>
-								<tr id="action_96" db-skill-limited="Action 96"></tr>
-								<tr id="action_97" db-skill-limited="Action 97"></tr>
-								<tr id="action_98" db-skill-limited="Action 98"></tr>
-								<tr id="action_99" db-skill-limited="Action 99"></tr>
-								<tr id="action_100" db-skill-limited="Action 100"></tr>
-								<tr id="action_101" db-skill-limited="Action 101"></tr>
-								<tr id="action_102" db-skill-limited="Action 102"></tr>
-								<tr id="action_103" db-skill-limited="Action 103"></tr>
-								<tr id="action_104" db-skill-limited="Action 104"></tr>
-								<tr id="action_105" db-skill-limited="Action 105"></tr>
-								<tr id="action_106" db-skill-limited="Action 106"></tr>
-								<tr id="action_107" db-skill-limited="Action 107"></tr>
-								<tr id="action_108" db-skill-limited="Action 108"></tr>
-								<tr id="action_109" db-skill-limited="Action 109"></tr>
-								<tr id="action_110" db-skill-limited="Action 110"></tr>
-								<tr id="action_111" db-skill-limited="Action 111"></tr>
-								<tr id="action_112" db-skill-limited="Action 112"></tr>
-								<tr id="action_113" db-skill-limited="Action 113"></tr>
-								<tr id="action_114" db-skill-limited="Action 114"></tr>
-								<tr id="action_115" db-skill-limited="Action 115"></tr>
-								<tr id="action_116" db-skill-limited="Action 116"></tr>
-								<tr id="action_117" db-skill-limited="Action 117"></tr>
-								<tr id="action_118" db-skill-limited="Action 118"></tr>
-								<tr id="action_119" db-skill-limited="Action 119"></tr>
-								<tr id="action_120" db-skill-limited="Action 120"></tr>
-								<tr id="action_121" db-skill-limited="Action 121"></tr>
-								<tr id="action_122" db-skill-limited="Action 122"></tr>
-								<tr id="action_123" db-skill-limited="Action 123"></tr>
-								<tr id="action_124" db-skill-limited="Action 124"></tr>
-							</tbody>
-						</table>
-					</div>
-					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h3 class="job_sub_title" id="anchor_rollcommonaction">Ролевые умения</h3>
-						<p class="job_text">Ролевые умения - это способности, общие для классов и специализаций с одинаковой ролью.</p>
-						<table class="job_table">
-							<colgroup>
-								<col width="191" />
-								<col width="84" />
-								<col width="74" />
-								<col width="74" />
-								<col width="74" />
-								<col width="74" />
-								<col width="74" />
-								<col width="*" />
-							</colgroup>
-							<thead>
-								<tr class="job_thead">
-									<th>
-										<p><span>Название умения</span></p>
-									</th>
-									<th>
-										<p><span>Уровень получения</span></p>
-									</th>
-									<th>
-										<p><span>Тип</span></p>
-									</th>
-									<th>
-										<p><span>Длительность применения</span></p>
-									</th>
-									<th>
-										<p><span>Время восстановления</span></p>
-									</th>
-									<th>
-										<p><span>Стоимость MP</span></p>
-									</th>
-									<th>
-										<div>
-											<p><span>Дальность действия</span></p>
-										</div>
-										<hr />
-										<div>
-											<p><span>Радиус</span></p>
-										</div>
-									</th>
-									<th>
-										<p><span>Эффект</span></p>
-									</th>
-								</tr>
-							</thead>
-							<tbody class="job_tbody">
-								<tr id="mrange_action_01" db-role-action="Role Action 23"></tr>
-								<tr id="mrange_action_02" db-role-action="Role Action 24"></tr>
-								<tr id="mrange_action_03" db-role-action="Role Action 11"></tr>
-								<tr id="mrange_action_04" db-role-action="Role Action 10"></tr>
-								<tr id="mrange_action_05" db-role-action="Role Action 12"></tr>
-							</tbody>
-						</table>
-					</div>
-					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h3 class="job_sub_title" id="anchor_onlytrait">Пассивные умения</h3>
-						<table class="job_table">
-							<colgroup>
-								<col width="191" />
-								<col width="90" />
-								<col width="659" />
-							</colgroup>
-							<thead>
-								<tr class="job_thead">
-									<th>
-										<p><span>Название умения</span></p>
-									</th>
-									<th>
-										<p><span>Уровень получения</span></p>
-									</th>
-									<th>
-										<p><span>Эффект</span></p>
-									</th>
-								</tr>
-							</thead>
-							<tbody class="job_tbody">
-								<tr id="trait_action_01" db-skill-passive="Trait 01"></tr>
-								<tr id="trait_action_02" db-skill-passive="Trait 02"></tr>
-								<tr id="trait_action_03" db-skill-passive="Trait 03"></tr>
-								<tr id="trait_action_04" db-skill-passive="Trait 04"></tr>
-								<tr id="trait_action_05" db-skill-passive="Trait 05"></tr>
-								<tr id="trait_action_06" db-skill-passive="Trait 06"></tr>
-							</tbody>
-						</table>
+			</article>
+			<main class="skill-panel" id="actions" hidden>
+				<div class="section-title">
+					<div class="wrap">
+						<h2>Умения</h2>
+						<p class="section-update" db-value="Update"></p>
+						<a class="patch" target="_blank" rel="noopener" hidden></a>
 					</div>
 				</div>
-			</div>
+				<div class="skill-controls">
+					<div class="wrap toolbar">
+						<div class="categories" role="group" aria-label="Тип умений"></div>
+						<label class="skill-filter">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+							<input type="search" placeholder="Заклинание или №" aria-label="Поиск по названию, описанию или номеру заклинания" />
+						</label>
+						<div class="views" role="group" aria-label="Вид умений">
+							<button type="button" data-view="list" aria-label="Список" title="Список" aria-pressed="true">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>
+							</button>
+							<button type="button" data-view="grid" aria-label="Сетка" title="Сетка" aria-pressed="false">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>
+							</button>
+						</div>
+					</div>
+				</div>
+				<div class="wrap">
+					<p class="status" role="status">Загрузка умений…</p>
+					<div class="skill-sections" data-skill-cards></div>
+				</div>
+			</main>
 		</div>
+		<dialog class="picker" id="directory" aria-labelledby="directory-title">
+			<div><h2 id="directory-title">Меню умений</h2><button type="button" aria-label="Закрыть">×</button></div>
+			<div class="directory-body">
+				<div class="directory-groups" role="group" aria-label="Разделы умений"></div>
+				<div class="directory-list"></div>
+			</div>
+		</dialog>
 		<div class="footer_info"></div>
 		<div class="nome_app_top">
 			<a class="app_top"><img src="/Assets/images/svg/arrow-up.svg" /></a>
 		</div>
 		<!--- Script --->
-		<script type="module" src="/Assets/js/main.js"></script>
+		<script type="module" src="/Assets/js/main.js?v=2"></script>
+		<script type="module" src="/Assets/js/Modules/JobGuide.js?v=1"></script>
 		<script defer src="/Assets/js/Core/CoreJob.js"></script>
-		<script defer src="/Assets/js/Core/CoreDB.js"></script>
+		<script defer src="/Assets/js/Core/CoreDB.js?v=6"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

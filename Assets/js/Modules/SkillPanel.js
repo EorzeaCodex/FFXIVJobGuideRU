@@ -1,6 +1,8 @@
-import {card, element, groupSkills, measureGrid, sizes, skillIcon} from "../Core/CoreSkills.js?v=5";
+import {card, element, groupSkills, measureGrid, sizes, skillIcon} from "../Core/CoreSkills.js?v=7";
 
 const actions = document.getElementById("actions");
+const guideContent = document.getElementById("guide-content");
+const pveGuide = document.querySelector(".pve-guide");
 const categories = document.querySelector(".categories");
 const search = document.querySelector(".skill-filter input");
 const status = actions.querySelector(".status");
@@ -29,7 +31,8 @@ function measureControls() {
 new ResizeObserver(measureControls).observe(controls, {box: "border-box"});
 
 function revealStart() {
-	const offset = sectionTitle.getBoundingClientRect().bottom - modeStrip.getBoundingClientRect().bottom;
+	const start = mode === "guide" ? guideContent.getBoundingClientRect().top : sectionTitle.getBoundingClientRect().bottom;
+	const offset = start - modeStrip.getBoundingClientRect().bottom;
 	if (offset < 0) window.scrollBy({top: offset, behavior: "instant"});
 }
 
@@ -50,8 +53,8 @@ function buildSection(group) {
 
 	const grid = element("div", "skills");
 	grid.dataset.view = view;
-	group.items.forEach((skill, index) => {
-		const article = card(skill, group, index, skillLink);
+	group.items.forEach(skill => {
+		const article = card(skill, group, skillLink);
 		grid.append(article);
 		sizes.observe(article, {box: "border-box"});
 		registry.set(skill.key, {row: article, skill});
@@ -65,13 +68,17 @@ function buildSection(group) {
 
 function filter() {
 	const query = search.value.trim().toLowerCase();
-	const number = /^#\d+$/.test(query) ? Number(query.slice(1)) : null;
+	const bySpell = JOB.code === "BLU";
+	const match = query.match(bySpell ? /^(?:№|#)?\s*(\d+)$/ : /^#(\d+)$/);
+	const number = match ? Number(match[1]) : null;
 	let count = 0;
 	for (const group of sections[mode]) {
 		let matches = 0;
 		if (!selected || selected === group) {
 			for (const [index, item] of Array.from(group.grid.children).entries()) {
-				item.hidden = number === null ? !item.textContent.toLowerCase().includes(query) : index + 1 !== number;
+				const skill = group.items[index];
+				const ordinal = bySpell && !selected ? skill.number : skill.ordinal;
+				item.hidden = number === null ? !item.textContent.toLowerCase().includes(query) : Number(ordinal) !== number;
 				if (!item.hidden) matches++;
 			}
 		}
@@ -92,13 +99,20 @@ function categoryButton(title, onClick) {
 }
 
 function show(nextMode, group = null) {
-	if (mode !== nextMode) {
-		mode = nextMode;
-		select(modes, modes.querySelector('[data-mode="' + mode + '"]'));
-		document.querySelector(".pve-guide").hidden = mode !== "pve";
+	const modeChanged = mode !== nextMode;
+	mode = nextMode;
+	selected = group;
+	if (modeChanged) select(modes, modes.querySelector('[data-mode="' + mode + '"]'));
+	if (guideContent) {
+		guideContent.hidden = mode !== "guide";
+		actions.hidden = mode === "guide";
+		if (actions.hidden) return;
+	}
+	if (modeChanged) {
+		if (pveGuide) pveGuide.hidden = mode !== "pve";
 		for (const link of document.querySelectorAll(".mode-strip a")) link.hidden = mode !== "pve";
 		for (const el of actions.querySelectorAll("[db-value]")) {
-			el.hidden = el.getAttribute("db-value") !== mode.toUpperCase() + " Update";
+			el.hidden = el.getAttribute("db-value") !== (mode === "skill" ? "Update" : mode.toUpperCase() + " Update");
 		}
 		const groups = sections[mode];
 		container.replaceChildren(...groups.map(entry => entry.section));
@@ -111,7 +125,6 @@ function show(nextMode, group = null) {
 			})
 		);
 	}
-	selected = group;
 	const active = categories.children[sections[mode].indexOf(group) + 1];
 	select(categories, active);
 	if (categories.scrollWidth > categories.clientWidth) {
@@ -165,7 +178,11 @@ function navigate(anchor, {keepSkill = false, fromCombo = false} = {}) {
 		if (mode !== "pve") show("pve");
 		syncModeUrl();
 		target.scrollIntoView();
-	} else if (anchor === "pve" || anchor === "pvp") {
+	} else if (guideContent?.contains(document.getElementById(anchor))) {
+		show("guide");
+		syncModeUrl();
+		document.getElementById(anchor).scrollIntoView();
+	} else if (Object.hasOwn(sections, anchor) || (guideContent && anchor === "guide")) {
 		show(anchor);
 	}
 }
@@ -204,20 +221,20 @@ export function markCard(article, status) {
 }
 
 function renderDirectory() {
-	const groups = sections[mode];
+	const groups = sections[mode] ?? sections.skill;
 	const tabs = directory.querySelector(".directory-groups");
 	const list = directory.querySelector(".directory-list");
-	document.getElementById("directory-title").textContent = "Меню умений · " + (mode === "pve" ? "PvE" : "PvP");
+	document.getElementById("directory-title").textContent = "Меню умений · " + (guideContent ? JOB.code : mode === "pve" ? "PvE" : "PvP");
 
 	function showLinks(group) {
 		select(tabs, tabs.children[groups.indexOf(group)]);
-		list.replaceChildren(...group.items.map((skill, index) => {
-			const link = skillLink(skill, "");
+		list.replaceChildren(...group.items.map(skill => {
+			const link = skillLink(skill, "", skill.requires ? skill.name + " · " + skill.requires : skill.name);
 			link.setAttribute("db-skill-menu", skill.key);
 			const classes = registry.get(skill.key).row.classList;
 			if (classes.contains("skill_update")) link.classList.add("menu_update");
 			if (classes.contains("skill_new")) link.classList.add("menu_new");
-			link.append(element("span", "number", "#" + String(index + 1).padStart(2, "0")));
+			link.append(element("span", "number", "#" + skill.ordinal));
 			return link;
 		}));
 		list.scrollTop = 0;
@@ -251,7 +268,7 @@ function setView(next) {
 	if (next === view) return;
 	view = next;
 	select(views, views.querySelector('[data-view="' + view + '"]'));
-	if (!mode) return;
+	if (!mode || mode === "guide") return;
 
 	const edge = controls.getBoundingClientRect().bottom;
 	const first = Array.from(container.querySelectorAll("article")).find(item => {
@@ -290,9 +307,10 @@ for (const button of views.querySelectorAll("button")) {
 }
 
 export function initSkillPanel(db) {
-	sections = groupSkills(db, JOB.role);
-	if (!sections.pve[0].items.length) throw new Error("Нет активных умений " + JOB.code);
-	if (!sections.pve.some(group => group.attribute === "db-role-action" && group.items.length)) {
+	sections = groupSkills(db, JOB.role, JOB.code);
+	const primary = sections.pve ?? sections.skill;
+	if (!primary[0].items.length) throw new Error("Нет активных умений " + JOB.code);
+	if (JOB.files.roleActions && !primary.some(group => group.attribute === "db-role-action" && group.items.length)) {
 		const warning = element("p", "context", "Не удалось загрузить ролевые умения. Обновите страницу.");
 		status.before(warning);
 	}
@@ -304,7 +322,8 @@ export function initSkillPanel(db) {
 		}
 	}
 	for (const link of modeStrip.querySelectorAll("a")) bindSkillLink(link);
-	show("pve");
+	guideContent?.querySelectorAll('a[href^="#"]').forEach(bindSkillLink);
+	show(modes.querySelector('[aria-pressed="true"]')?.dataset.mode ?? "pve");
 	search.addEventListener("input", () => {
 		filter();
 		revealStart();

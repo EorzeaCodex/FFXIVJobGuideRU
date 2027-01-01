@@ -40,6 +40,8 @@ const roleNames = {
 	PhysicalDPS: "Physical Ranged DPS",
 	MagicalDPS: "Magical Ranged DPS",
 	LimitedJob: "Limited Job",
+	Craft: "Disciples of the Hand",
+	Gathering: "Disciples of the Land",
 };
 
 function jobRole(code) {
@@ -48,7 +50,7 @@ function jobRole(code) {
 
 function finderRole(code) {
 	const role = jobRole(code);
-	if (role === "Tank" || role === "Healer") return role.toLowerCase();
+	if (["Tank", "Healer", "Craft", "Gathering"].includes(role)) return role.toLowerCase();
 	// В списке профессий Limited Job оформлены в цветах DPS.
 	return role && (role.endsWith("DPS") || role === "LimitedJob") ? "dps" : "";
 }
@@ -83,6 +85,38 @@ function createFinderDialog() {
 	return dialog;
 }
 
+async function fetchCatalog(url) {
+	const response = await fetch(url);
+	if (!response.ok) throw new Error(`HTTP ${response.status}: ${url}`);
+	return response.json();
+}
+
+async function loadCraftCatalog() {
+	// У ремесленников одна общая база, у собирателей отдельная база только для Fisher.
+	const files = new Map();
+	const links = [...document.querySelectorAll(".trades .profession[data-code]")];
+	return Promise.all(links.map(async link => {
+		const {code, name, role, files: paths} = getJob(link.dataset.code);
+		const url = `${paths.skills}?v=${CONFIG.VERSION.DB}`;
+		if (!files.has(url)) files.set(url, fetchCatalog(url));
+		const db = await files.get(url);
+		const value = field => typeof field === "string" ? field : field?.[code];
+		const actions = [];
+		for (const [key, entry] of Object.entries(db)) {
+			const skill = value(entry.name);
+			if (!skill) continue;
+			actions.push({
+				"db-skill": key,
+				skill,
+				icon: value(entry.skill_icon),
+				level: "Ур. " + entry.level,
+				mode: role === "Craft" ? "DoH" : "DoL",
+			});
+		}
+		return {job: name, page_job: code, skills: actions};
+	}));
+}
+
 function initFinder(launcher) {
 	const pageRole = finderRole(document.body.id);
 	launcher.dataset.finderRole = pageRole;
@@ -95,10 +129,11 @@ function initFinder(launcher) {
 	const chip = root.querySelector(".finder-job");
 	const count = root.querySelector(".finder-count");
 	const feedback = root.querySelector(".finder-feedback");
-	root.querySelector(".finder-modes").innerHTML = `
-		<button type="button" data-mode="" aria-pressed="true">Все</button>
-		<button type="button" data-mode="PvE" aria-pressed="false">PvE</button>
-		<button type="button" data-mode="PvP" aria-pressed="false">PvP</button>`;
+	const crafting = launcher.dataset.catalog === "crafting";
+	const filters = crafting ? ["", "DoH", "DoL"] : ["", "PvE", "PvP"];
+	root.querySelector(".finder-modes").innerHTML = filters.map(value =>
+		`<button type="button" data-mode="${value}" aria-pressed="${!value}">${value || "Все"}</button>`
+	).join("");
 	const modes = root.querySelectorAll("[data-mode]");
 	let catalog, loading, selectedJob, timer;
 	let mode = "", active = -1, matches = [];
@@ -280,9 +315,9 @@ function initFinder(launcher) {
 		count.textContent = "Загрузка…";
 		list.replaceChildren();
 		try {
-			const response = await fetch(cdnUrl(CONFIG.CDN.SEARCH) + "?v=" + Date.now());
-			if (!response.ok) throw new Error("HTTP " + response.status);
-			const data = await response.json();
+			const data = crafting
+				? await loadCraftCatalog()
+				: await fetchCatalog(cdnUrl(CONFIG.CDN.SEARCH) + "?v=" + Date.now());
 			catalog = data.map(job => ({
 				...job,
 				palette: finderRole(job.page_job),
@@ -290,7 +325,7 @@ function initFinder(launcher) {
 					...skill,
 					code: job.page_job,
 					job: job.job,
-					mode: skill["db-skill"].startsWith("PVP Skill ") ? "PvP" : "PvE",
+					mode: crafting ? skill.mode : skill["db-skill"].startsWith("PVP Skill ") ? "PvP" : "PvE",
 					search: [skill.skill, job.job, job.page_job].join(" ").toLowerCase(),
 				})),
 			}));

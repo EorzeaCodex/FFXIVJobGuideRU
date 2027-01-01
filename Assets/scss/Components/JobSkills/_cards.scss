@@ -184,7 +184,7 @@ $phone: 540px;
 			white-space: nowrap;
 		}
 	}
-	dl {
+	.summary dl {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
 		margin-top: 12px;
@@ -210,6 +210,14 @@ $phone: 540px;
 		strong { color: var(--gold); font-weight: 650; }
 		.label { color: var(--accent); font-weight: 600; }
 		.note { margin-top: 9px; color: var(--muted); font-size: 13px; }
+		.spell-source {
+			border-top: 1px solid var(--stroke);
+			margin-top: 12px;
+			padding-top: 10px;
+			color: var(--muted);
+			font-size: 14px;
+			.label { display: block; margin-bottom: 4px; }
+		}
 	}
 	.description, .gauge {
 		.combo-link {
@@ -258,7 +266,7 @@ $phone: 540px;
 		}
 	}
 	@container (width < 370px) {
-		dl:has(.cost) {
+		.summary dl:has(.cost) {
 			grid-template-columns: repeat(3, 1fr);
 			row-gap: 8px;
 			.cost {
@@ -270,7 +278,7 @@ $phone: 540px;
 		}
 	}
 	@container (width < 340px) {
-		dl {
+		.summary dl {
 			grid-template-columns: repeat(2, 1fr);
 			row-gap: 8px;
 			&:not(:has(.cost)) > div:nth-child(odd) { border: 0; }

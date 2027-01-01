@@ -1,0 +1,350 @@
+@use "Components/JobSkills/cards";
+@use "Components/directory";
+@use "Base/image" as art;
+@use "Pages/trades";
+
+.battle-banner {
+	--cover: url("#{art.$DoWDoM-header}");
+	&.crafting-banner::before {
+		// У иллюстрации по бокам широкие поля с узором.
+		--cover: url("#{art.$DoHDoL-header}");
+		max-width: 1120px;
+		background-size: auto, auto, auto, 192% auto;
+		background-position: center, center, center, center 43%;
+	}
+	height: clamp(224px, 20vw, 286px);
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 50px 0 0;
+		z-index: -1;
+		max-width: 1920px;
+		margin: auto;
+		background:
+			linear-gradient(180deg, #0b13254d, transparent 26%, transparent 65%, #0b1425b3),
+			linear-gradient(90deg, var(--banner), transparent 26% 74%, var(--banner)),
+			radial-gradient(ellipse 20% 85% at 50% 50%, #111322ad, transparent),
+			var(--cover) center 23% / clamp(1260px, 116vw, 1920px) auto no-repeat;
+	}
+	h1 {
+		width: clamp(535px, 53vw, 700px);
+		line-height: 0;
+		filter: drop-shadow(0 3px 5px #0e0a13c9);
+		img { width: 100%; height: auto; }
+	}
+}
+
+.catalog-nav {
+	position: sticky;
+	top: 0;
+	z-index: 4;
+	background: var(--bar);
+	color: var(--bar-text);
+	border-block: 1px solid var(--stroke);
+	box-shadow: 0 4px 12px #080f1c0d;
+	.frame, a { @include cards.row(8px); }
+	a {
+		justify-content: center;
+		height: 50px;
+		padding-inline: 16px;
+		color: inherit;
+		font-weight: 600;
+		svg { @include directory.symbol(18px); }
+		&:hover { color: var(--active); }
+		&[aria-current] {
+			box-shadow: inset 0 -3px var(--active);
+			background: linear-gradient(transparent, color-mix(in srgb, var(--active) 14%, transparent));
+			color: var(--ink);
+			svg { color: var(--active); }
+		}
+	}
+	.patch { margin-left: auto; padding: 0; font-size: 13px; }
+}
+
+main > [id] { scroll-margin-top: 80px; }
+
+.reading {
+	font-size: 15px;
+	line-height: 1.65;
+	> p:first-child { margin-top: var(--gutter); }
+	h2 {
+		@include cards.row(14px);
+		margin-block: 22px 12px;
+		font-size: 23px;
+		color: var(--ink);
+		&::after { content: ""; flex: 1; height: 1px; background: var(--stroke); }
+	}
+	dl {
+		display: grid;
+		gap: 12px;
+		margin-block: 16px;
+		grid-template-columns: repeat(3, 1fr);
+	}
+	section, dl > div {
+		padding: 16px 20px;
+		border-radius: 12px;
+		border: 1px solid var(--stroke);
+		background: var(--surface);
+	}
+	section > * + * { margin-top: 10px; }
+	dt, a { color: var(--accent); font-weight: 600; }
+	a:hover { text-decoration: underline; }
+}
+
+@media (max-width: 860px) {
+	.catalog-nav a { padding-inline: 9px; font-size: 14px; }
+	.catalog-nav .patch { font-size: 12px; }
+}
+@media (max-width: 720px) {
+	.catalog-nav {
+		.frame { gap: 0; justify-content: center; flex-wrap: wrap; }
+		a { height: 42px; }
+		.patch { width: 100%; margin-left: 0; height: 28px; }
+	}
+}
+
+@media (max-width: 560px) {
+	.catalog-nav a {
+		padding-inline: 7px;
+		font-size: clamp(12px, 3.45vw, 14px);
+		svg { display: none; }
+	}
+	.reading dl { grid-template-columns: 1fr; }
+}
+
+main .guide-search {
+	&:is(:not([data-finder-role]), [data-finder-role=""]) {
+		--finder-base: #2a4269;
+		--finder-bg: #171f2d;
+		--finder-bar: #293750;
+		--finder-footer: #101725;
+		--finder-border: var(--stroke);
+		--finder-accent: #ffd88e;
+
+		.guide-search-field {
+			background: var(--field);
+			color: var(--text);
+			.search-input { color: var(--ink); }
+			.search-input::placeholder, .finder-count, > svg { color: var(--muted); }
+			.finder-modes {
+				background: var(--summary);
+				border-color: var(--stroke);
+				button { color: var(--muted); }
+				button:hover { color: var(--ink); }
+				button[aria-pressed="true"] { color: var(--accent); background: var(--tint); }
+			}
+			.guide-search-toggle:is(:hover, [aria-expanded="true"]) { color: var(--accent); background: var(--tint); }
+		}
+	}
+	margin-bottom: 0;
+	border-radius: 12px;
+	border: 1px solid var(--finder-border);
+	box-shadow: 0 3px 10px var(--shadow);
+	&:focus-within { border-color: var(--accent); }
+	&:has(#guide-search-panel:not([hidden])) .guide-search-field > kbd { display: none; }
+	&[data-finder-role]:not([data-finder-role=""]) .guide-search-field > kbd { color: inherit; }
+	.guide-search-field {
+		min-height: 56px;
+		gap: 12px;
+		padding-inline: 18px 10px;
+		> svg { @include directory.symbol(21px); }
+		> kbd {
+			padding: 2px 6px;
+			color: var(--muted);
+			border: 1px solid var(--stroke);
+			border-radius: 5px;
+			font: 12px/1.5 var(--font);
+		}
+		.finder-count:empty { display: none; }
+		.search-input {
+			width: 0;
+			color-scheme: normal;
+			&:focus-visible { outline: none; }
+		}
+	}
+	.finder-modes {
+		padding: 3px;
+		border-radius: 9px;
+		border: 1px solid #ffffff20;
+		background: #0002;
+		button {
+			min-height: 28px;
+			padding-inline: 14px;
+			border-radius: 6px;
+			font-weight: 600;
+		}
+	}
+}
+
+.tank { --tone: #2c5eac; --bright: #abcaff; }
+.healer { --tone: #20734b; --bright: #95e1b5; }
+.dps { --tone: #9b3742; --bright: #ffaba7; }
+
+.craft, [data-finder-role="craft"] { --tone: #65439c; --bright: #cdb5ff; }
+.gathering, [data-finder-role="gathering"] { --tone: #806327; --bright: #f3cf86; }
+[data-finder-role="craft"], [data-finder-role="gathering"] {
+	--finder-base: var(--tone);
+	--finder-accent: var(--bright);
+	a span {
+		color: var(--finder-accent);
+		background: color-mix(in srgb, var(--tone) 42%, transparent);
+	}
+}
+
+.directory {
+	display: grid;
+	margin-top: var(--gutter);
+	gap: var(--gutter);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.role-sheet {
+	--role: var(--tone);
+	--border: color-mix(in srgb, var(--tone) 23%, var(--stroke));
+	--paper: color-mix(in srgb, var(--tone) 3%, var(--surface));
+	--heading: color-mix(in srgb, var(--tone) 14%, var(--surface));
+	position: relative;
+	isolation: isolate;
+	border: 1px solid var(--border);
+	border-radius: 13px;
+	overflow: hidden;
+	background: linear-gradient(120deg, var(--surface), var(--paper));
+	box-shadow: 0 3px 8px var(--shadow);
+	display: flex;
+	flex-direction: column;
+	padding-bottom: 10px;
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--sketch) right bottom / auto 260px no-repeat;
+		mix-blend-mode: multiply;
+		// У исходных иллюстраций светло-серый фон.
+		filter: brightness(1.055);
+	}
+	@each $role, $art in (tank: Tank, healer: Healer, dps: DPS) {
+		&.#{$role} {
+			--sketch: url("/Assets/images/DoWDoM/#{$art}.jpg");
+			--sketch-dark: url("/Assets/images/DoWDoM/Dark/#{$art}.png");
+		}
+	}
+	:root[data-theme="dark"] & {
+		--role: var(--bright);
+		--paper: color-mix(in srgb, var(--tone) 12%, var(--surface));
+		--heading: color-mix(in srgb, var(--tone) 38%, var(--surface));
+		&::before {
+			background-image: var(--sketch-dark);
+			mix-blend-mode: screen;
+			filter: invert(1);
+			opacity: .44;
+		}
+	}
+	h2, h3 { @include cards.row(9px); font-weight: 700; }
+	h2 {
+		padding: 10px var(--gutter);
+		font-size: 19px;
+		color: var(--role);
+		background: linear-gradient(95deg, var(--heading), color-mix(in srgb, var(--heading) 52%, var(--paper)));
+		border-bottom: 1px solid var(--border);
+	}
+	h3 {
+		margin: var(--gutter) var(--gutter) 0;
+		color: var(--ink);
+		font-size: 17px;
+		&::after { content: ""; flex: 1; background: var(--border); height: 1px; }
+	}
+	p { margin: 13px var(--gutter) 10px; font-size: 14px; }
+	> p { flex: 1; }
+	ul { padding-inline: 8px; }
+	li + li { position: relative; }
+	li + li::before {
+		content: "";
+		position: absolute;
+		inset: 0 12px auto;
+		height: 1px;
+		background: linear-gradient(90deg, var(--border), transparent 82%);
+	}
+	&.dps {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		h2 { grid-column: 1 / -1; }
+		@media (min-width: 721px) {
+			> div {
+				display: grid;
+				grid-row: 2 / span 3;
+				grid-template-rows: subgrid;
+			}
+		}
+		.dps-lists {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+		> div + div { border-left: 1px solid var(--border); }
+	}
+}
+
+.directory .profession {
+	@include cards.row(11px);
+	padding: 7px calc(var(--gutter) - 8px);
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 16px;
+	color: var(--ink);
+	img { filter: drop-shadow(0 1px 2px #07112240); }
+	small {
+		color: var(--role);
+		margin-left: 10px;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: .06em;
+	}
+	svg { @include directory.symbol(16px); margin-left: auto; color: var(--role); opacity: .6; }
+	&:is(:hover, :focus-visible) {
+		background: color-mix(in srgb, var(--role) 11%, transparent);
+		color: var(--role);
+		svg { opacity: 1; transform: translateX(3px); }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		transition: color .18s, background-color .18s;
+		svg { transition: transform .18s, opacity .18s; }
+	}
+}
+
+@media (max-width: 860px) {
+	.battle-banner {
+		height: 206px;
+		h1 { width: min(535px, 72vw); }
+		&::before { background-size: auto, auto, auto, 1150px auto; }
+	}
+	main .guide-search-field > kbd { display: none; }
+}
+@media (max-width: 720px) {
+	.directory { grid-template-columns: 1fr; }
+	.role-sheet.dps {
+		grid-template-columns: 1fr;
+		> div + div { border-left: 0; }
+	}
+	.battle-banner {
+		height: clamp(164px, 30vw, 206px);
+		&::before { background-size: auto, auto, auto, max(730px, 162vw) auto; }
+		h1 { width: 77vw; }
+	}
+	main .guide-search {
+		.guide-search-field { padding-inline: 10px; gap: 7px; }
+		.finder-modes button { padding-inline: 9px; }
+	}
+}
+
+@media (max-width: 560px) {
+	main .guide-search {
+		.guide-search-field { flex-wrap: wrap; }
+		.finder-modes { display: none; }
+		&:has(#guide-search-panel:not([hidden])) .finder-modes { display: flex; order: 2; width: 100%; }
+		.finder-modes button { flex: 1; }
+		.finder-job { max-width: 37%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+		.search-input::placeholder { font-size: clamp(12px, 3.4vw, 15px); }
+	}
+}

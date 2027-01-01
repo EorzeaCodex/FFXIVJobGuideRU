@@ -58,22 +58,11 @@ $palettes: (
 	.footer_info { color: var(--secondary); }
 	.preloader { background-color: var(--color-set-3); }
 	.error_info { background-color: #321f28; }
-	.warning_info { background: #723947; }
 }
 
 @mixin directories {
-	.main_header {
-		background-image: linear-gradient(#10141c26, #10141c70), url(art.$header);
-	}
-	.main_header_text, .link_btn { background-color: #101621db; }
+	.link_btn { background-color: #101621db; }
 	.link_btn:hover { background-color: #191f2a; }
-	.news { background: var(--panel); }
-	#main_news {
-		border-color: var(--link);
-		span { color: var(--secondary); }
-	}
-	#newsPopup { background: #151b26fa; }
-	.app_page a:hover { filter: drop-shadow(0 0 6px #f2d39944); }
 	.jobguide_catch { background: #492832; }
 	.job--DoHDoL ~ .jobguide_catch { background: #213e34; }
 	.jobguide_text a, .content_text a, .job_notes_lvl a { color: var(--guide-link); }

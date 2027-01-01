@@ -172,6 +172,7 @@
 		}
 		.wrap {
 			@include row(6px);
+			white-space: nowrap;
 			> a:not([hidden]) {
 				position: relative;
 				&::before {

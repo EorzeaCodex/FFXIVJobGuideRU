@@ -7,12 +7,6 @@ $two-columns: repeat(2, minmax(0, 1fr));
 
 // Подключается после базовых стилей, чтобы не повышать специфичность селекторов.
 @mixin responsive {
-	@media (max-width: 768px), (min-width: 992px) {
-		.warning_info {
-			display: none;
-		}
-	}
-
 	@media (max-width: $mobile-max) {
 		html {
 			text-size-adjust: 100%;
@@ -25,7 +19,7 @@ $two-columns: repeat(2, minmax(0, 1fr));
 			outline: 3px solid #b58027;
 			outline-offset: 2px;
 		}
-		.main_app, .jobguide, .footer_info {
+		.jobguide, .footer_info {
 			min-width: 0;
 			overflow-wrap: anywhere;
 		}
@@ -40,22 +34,6 @@ $two-columns: repeat(2, minmax(0, 1fr));
 		@include profession;
 		@include skill-cards;
 		@include diagrams;
-	}
-
-	@media (max-width: 768px) {
-		.app_page a {
-			padding: 5px;
-
-			img {
-				border-radius: 8px;
-			}
-		}
-		#newsPopup {
-			padding: 15px;
-		}
-		#newsContent {
-			font-size: 13px;
-		}
 	}
 
 	@media (max-width: $small-screen) {
@@ -79,12 +57,12 @@ $two-columns: repeat(2, minmax(0, 1fr));
 }
 
 @mixin directories {
-	.main_header, .jobguide_header, .job_header {
+	.jobguide_header, .job_header {
 		height: auto;
 		background-attachment: scroll;
 		background-size: cover;
 	}
-	.main_header_alignment, .jobguide_header .jobguide_header_inner {
+	.jobguide_header .jobguide_header_inner {
 		box-sizing: border-box;
 		width: 100%;
 		height: auto;
@@ -92,23 +70,15 @@ $two-columns: repeat(2, minmax(0, 1fr));
 		gap: 14px;
 		padding: 12px;
 	}
-	.main_header_img, .jobguide_header .jobguide_header_inner h1 {
+	.jobguide_header .jobguide_header_inner h1 {
 		width: 100%;
 		height: auto;
 		text-align: center;
 	}
-	.main_header_img img, .jobguide_header_inner h1 img {
+	.jobguide_header_inner h1 img {
 		@include fluid-image;
 		max-height: 210px;
 		transform: none;
-	}
-	.main_header_text {
-		max-width: 620px;
-		line-height: 1.5;
-
-		p {
-			font-size: 14px;
-		}
 	}
 	.link_info {
 		width: 100%;
@@ -130,16 +100,6 @@ $two-columns: repeat(2, minmax(0, 1fr));
 	.link_update {
 		width: auto;
 		text-align: center;
-	}
-	.app_page a {
-		box-sizing: border-box;
-		width: min(100%, 460px);
-	}
-	#newsPopup {
-		box-sizing: border-box;
-		width: 94%;
-		max-height: 85vh;
-		overflow-y: auto;
 	}
 
 	.jobguide {

@@ -8,7 +8,7 @@
 	WHM: 82%, SCH: 53%, AST: 82%, SGE: 31%,
 	MNK: 38%, DRG: 57%, NIN: 36%, SAM: 55%, RPR: 47%, VPR: 36%,
 	BRD: 34%, MCH: 67%, DNC: 48%,
-	BLM: 78%, SMN: 66%, RDM: 65%, PCT: 83%
+	BLM: 78%, SMN: 66%, RDM: 65%, PCT: 83%, BLU: 66%, BST: 86%
 ) {
 	##{$code} .hero {
 		--job-art: url("/Assets/images/JobHaider/haider_#{string.to-lower-case($code)}.jpg");
@@ -55,24 +55,35 @@
 	.job-quests a:not(:first-child) { background: #1b4033e6; }
 }
 
+.job_bst_color .hero {
+	--hero-base: #0e2029;
+	--hero-shade: #0c2831ef;
+	--hero-mobile: #0c2831e0;
+	--hero-fade: #113b45d6;
+	.job-role { color: #a4e8df; }
+	.job-story { background: #071d2399; color: #eaf5f3; }
+}
+
 .job_dps .hero {
 	--hero-base: #2b141b;
 	--hero-shade: #381821ef;
 	--hero-mobile: #381821e0;
 	--hero-fade: #411e29d6;
-	.job-role { color: #ffc4bb; white-space: nowrap; }
+	.job-role { color: #ffc4bb; }
 	.job-story { background: #210f16a6; color: #fff1ee; }
 	.job-quests a:not(:first-child) { background: #48232ce6; }
 }
 
 .job-intro {
+	container-type: inline-size;
 	width: min(54%, 560px);
 	padding: 8px 0 24px;
 }
 .job-heading {
 	display: grid;
-	grid-template-columns: min(var(--title-width), 100% - var(--role-space, 88px)) 1fr;
-	&.job-ranged { --role-space: 196px; }
+	// Длинная роль занимает свою ширину, а надпись профессии уменьшается.
+	grid-template-columns: minmax(0, min(var(--title-width), 100% - var(--role-space, 88px))) minmax(max-content, 1fr);
+	&.job-ranged, .job-limited & { --role-space: 196px; }
 	width: min(480px, 100%);
 	aspect-ratio: 480 / 72;
 	align-items: center;
@@ -88,6 +99,7 @@
 .job-info {
 	grid-area: 1 / 2;
 	display: grid;
+	white-space: nowrap;
 	align-content: center;
 	gap: 5px;
 	height: 78%;
@@ -98,9 +110,19 @@
 	text-shadow: 0 1px 4px #071834;
 }
 .job-code {
+	@include row(8px);
 	color: var(--gilt);
 	font-size: 20px;
 	letter-spacing: .1em;
+	small {
+		line-height: 1.1;
+		font-size: 11px;
+		letter-spacing: .03em;
+		padding: 2px 6px;
+		border: 1px solid #f0d39a66;
+		border-radius: 5px;
+		white-space: nowrap;
+	}
 }
 .job-role {
 	@include row(5px);
@@ -207,6 +229,8 @@ html {
 		padding: 7px 10px;
 		font-size: 14px;
 		line-height: 1.35;
+		// В узкой колонке название требуемого класса может занять две строки.
+		@container (width < 550px) { min-height: calc(2lh + 16px); }
 		font-weight: 600;
 		color: #f0f4fc;
 		background: #1c304de6;
@@ -226,40 +250,42 @@ html {
 @media (width < $stack) {
 	.hero::before {
 		height: 260px;
-		background-position: center, center, 43% top;
+		background-position: center, center, 55% top;
 		background-image:
 			linear-gradient(0deg, var(--hero-base) 2%, transparent 50%),
 			linear-gradient(90deg, var(--hero-base) 4%, var(--hero-mobile) 31%, transparent 85%),
 			var(--job-art);
 	}
 	.job-intro { width: 100%; padding: 18px 0 22px; }
-	.job-heading { width: min(480px, 95%); }
-	.job-story { margin-top: 86px; }
+	.job-heading {
+		aspect-ratio: auto;
+		grid-template-columns: min(var(--title-width), 57%, 282px) 1fr;
+		grid-template-rows: min(72px, 15cqi) auto;
+		row-gap: 6px;
+	}
+	.job-info {
+		grid-area: 2 / 1 / 3 / -1;
+		justify-self: start;
+		height: auto;
+		padding: 0;
+		margin: 0;
+		border: 0;
+		text-shadow: 0 1px 3px #071d16, 0 0 6px #071d16;
+	}
+	.job-story { margin-top: 32px; }
 }
 @media (max-width: $phone) {
 	.hero::before {
 		height: 212px;
-		background-position: center, center, calc(50% + 26px) top;
-	}
-	.job-heading { width: 100%; grid-template-columns: min(var(--title-width), 100% - 72px) 1fr; }
-	.job_healer, .job_dps {
-		.hero::before { background-position: center, center, 55% top; }
-		.job-heading { grid-template-columns: min(var(--title-width), 100% - var(--role-space, 82px)) 1fr; }
-		.job-ranged { --role-space: 164px; }
-		.job-info { text-shadow: 0 1px 3px #071d16, 0 0 6px #071d16; }
 	}
 	.job-heading { filter: drop-shadow(0 1px 4px #071834); }
-	.job-info { gap: 2px; margin-left: 10px; padding-left: 10px; line-height: 1; }
-	.job-code { font-size: clamp(14px, 4vw, 18px); }
+	.job-code { font-size: clamp(14px, 4vw, 18px); line-height: 20px; }
 	.job-role {
 		gap: 3px;
 		font-size: 12px;
 		img { width: clamp(14px, 4vw, 16px); height: auto; }
 	}
-	@media (max-width: 360px) {
-		.job-info { gap: 1px; }
-	}
-	.job-story { height: calc(4lh + 76px); margin-top: 78px; padding: 12px; }
+	.job-story { height: calc(4lh + 76px); padding: 12px; }
 	.job-quests {
 		gap: 8px;
 		a {

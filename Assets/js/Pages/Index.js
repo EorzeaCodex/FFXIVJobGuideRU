@@ -1,84 +1,36 @@
-import "../main.js";
+import {loadChangelog} from "../main.js?v=3";
 
-document.addEventListener("DOMContentLoaded", () => {
-	const mainContent = document.querySelector(".main_content");
-	if (!mainContent) return;
+const journal = document.querySelector(".journal");
+const updates = journal.querySelector(".updates");
+const template = document.getElementById("update");
 
-	fetch(dbUrl(CONFIG.DB.CHANGELOG))
-		.then((response) => response.json())
-		.then((news) => {
-			const newsMaxCount = 4;
-			const newsCount = Math.min(news.length, newsMaxCount);
+function addUpdate(patch) {
+	const entry = template.content.cloneNode(true);
+	const date = entry.querySelector("time");
+	date.dateTime = patch.patch_date.split(".").reverse().join("-");
+	date.textContent = patch.patch_date;
+	entry.querySelector("summary span").textContent = `${patch.patch_name || "Обновление до патча"} ${patch.patch_version}`;
 
-			const newsHTML = `
-                <div class="news">
-                    <span>ЖУРНАЛ ИЗМЕНЕНИЙ</span>
-                    <div id="main_news"></div>
-                    <div class="warn_info"></div>
-                </div>
-                <div class="news_popup">
-                    <div id="newsPopup" style="display: none;">
-                        <h2 id="newsTitle"></h2>
-                        <pre id="newsContent"></pre>
-                    </div>
-                </div>
-            `;
+	const list = entry.querySelector("ul");
+	for (const text of patch.patch_changelog) {
+		const item = document.createElement("li");
+		item.textContent = text.replace(/^-\s*/, "");
+		list.append(item);
+	}
+	if (patch.patch_link) {
+		const link = entry.querySelector("a");
+		link.href = patch.patch_link;
+		link.hidden = false;
+	}
+	updates.append(entry);
+}
 
-			mainContent.insertAdjacentHTML("afterbegin", newsHTML);
-
-			if (!document.getElementById("overlay")) {
-				mainContent.insertAdjacentHTML("beforeend", '<div id="overlay" style="display: none;"></div>');
-			}
-
-			let linksHTML = "";
-			for (let i = news.length - 1; i >= news.length - newsCount; i--) {
-				const patch = news[i];
-				const date = patch.patch_date;
-				const title = `${patch.patch_name || "Обновление до патча"} ${patch.patch_version}`;
-
-				linksHTML += `<div><span>${date} - </span><a class="news-link" data-index="${i}">${title}</a></div>`;
-			}
-
-			const mainNewsContainer = document.getElementById("main_news");
-			if (mainNewsContainer) {
-				mainNewsContainer.innerHTML = linksHTML;
-			}
-
-			const newsLinks = document.querySelectorAll(".news-link");
-			const newsPopup = document.getElementById("newsPopup");
-			const overlay = document.getElementById("overlay");
-			const newsTitle = document.getElementById("newsTitle");
-			const newsContent = document.getElementById("newsContent");
-
-			newsLinks.forEach((link) => {
-				link.addEventListener("click", (event) => {
-					event.preventDefault();
-
-					const index = link.getAttribute("data-index");
-					const currentPatch = news[index];
-
-					newsTitle.textContent = `Обновление до патча ${currentPatch.patch_version}`;
-					newsContent.textContent = currentPatch.patch_changelog.join("\n");
-
-					if (newsPopup) newsPopup.style.display = "block";
-					if (overlay) overlay.style.display = "block";
-				});
-			});
-		})
-		.catch(() => {
-			const mainNewsContainer = document.getElementById("main_news");
-			if (mainNewsContainer) {
-				mainNewsContainer.innerHTML = "";
-			}
-		});
-
-	document.addEventListener("click", (event) => {
-		if (event.target.id === "overlay") {
-			const newsPopup = document.getElementById("newsPopup");
-			const overlay = document.getElementById("overlay");
-
-			if (newsPopup) newsPopup.style.display = "none";
-			if (overlay) overlay.style.display = "none";
-		}
-	});
+loadChangelog().then((patches) => {
+	for (const patch of patches.slice(-4).reverse()) addUpdate(patch);
+	journal.hidden = !updates.childElementCount;
+}).catch(() => {
+	journal.hidden = false;
+	const message = document.createElement("p");
+	message.textContent = "Не удалось загрузить журнал изменений.";
+	updates.replaceChildren(message);
 });

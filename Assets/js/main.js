@@ -65,16 +65,26 @@ function initJobStory() {
 	});
 }
 
+let changelog;
+
+// Дата в шапке и журнал на главной используют один ответ.
+export function loadChangelog() {
+	return changelog ??= fetch(`${dbUrl(CONFIG.DB.CHANGELOG)}?v=${Date.now()}`).then((response) => {
+		if (!response.ok) throw new Error(`changelog.json HTTP ${response.status}`);
+		return response.json();
+	});
+}
+
 function initGlobal() {
-	fetch(`${dbUrl(CONFIG.DB.CHANGELOG)}?v=${Date.now()}`)
-		.then((response) => response.json())
+	loadChangelog()
 		.then((data) => {
 			const latestPatch = data.at(-1);
+			if (!latestPatch) return;
 			const linkUpdate = document.querySelector(".link_update");
 			const patchLink = document.querySelector(".skill-panel .patch");
-			if (patchLink && latestPatch) {
-				patchLink.href = latestPatch.patch_link;
-				patchLink.textContent = "Патч " + latestPatch.patch_version + " · " + latestPatch.patch_date + " ↗";
+			if (patchLink) {
+				if (latestPatch.patch_link) patchLink.href = latestPatch.patch_link;
+				patchLink.textContent = "Патч " + latestPatch.patch_version + " · " + latestPatch.patch_date + (latestPatch.patch_link ? " ↗" : "");
 				patchLink.hidden = false;
 			}
 			const patchInfo = document.getElementById("patch_info");

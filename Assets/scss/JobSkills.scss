@@ -2,6 +2,7 @@
 @use "Components/JobSkills/header";
 @use "Components/JobSkills/cards" as cards;
 @use "Components/JobSkills/panel" as panel;
+@use "Components/JobSkills/guide";
 
 $menu-height: 48px;
 $mode-height: 50px;
@@ -12,6 +13,7 @@ html {
 }
 
 .jobguide { display: block; }
+.job-guide { --navigation-height: #{$menu-height + $mode-height}; }
 .wrap {
 	width: min(940px, 94%);
 	margin-inline: auto;
@@ -25,7 +27,7 @@ html {
 		.job-intro { width: min(59%, 560px); }
 	}
 }
-.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel {
+.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel, .job-guide {
 	@include cards.light;
 	:root[data-theme="dark"] & { @include cards.dark; }
 	&, * { box-sizing: border-box; }
@@ -68,6 +70,46 @@ body:has(> .job_healer) {
 	}
 }
 
+body:has(> .job_bst_color) {
+	:is(.mode-strip, .skill-panel, .picker, .job-guide) {
+		--accent: #006971;
+		--tint: #d7edeb;
+		--ink: #14383a;
+		--text: #284747;
+		--muted: #506c70;
+		--stroke: #c6dedb;
+		--summary: #f3faf9;
+	}
+	:root[data-theme="dark"] & {
+		:is(.mode-strip, .skill-panel, .picker, .job-guide) {
+			--accent: #86e2da;
+			--tint: #214848;
+			--ink: #effbf9;
+			--text: #d1e6e5;
+			--muted: #a2c2c1;
+			--stroke: #334e50;
+			--surface: #182628;
+			--summary: #1d3234;
+		}
+		.mode-strip, .section-title, .skill-controls {
+			background: #0d2225;
+			color: #d6efeb;
+		}
+	}
+	.job-story-dialog {
+		background: #11292e;
+		border-color: #3a6565;
+		.story-heading { background: #1c3b3e; border-color: #334e50; }
+	}
+	.toolbar {
+		.categories button { font-size: 13px; padding-inline: 8px; }
+		@media (721px <= width < 960px) {
+			.categories button { padding-inline: 5px; }
+			.skill-filter input { font-size: 13px; }
+		}
+	}
+}
+
 body:has(> .job_dps) {
 	:is(.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel) {
 		--accent: #983b43;
@@ -105,7 +147,7 @@ body:has(> .job_dps) {
 	@media (max-width: 650px) {
 		.modes button { width: clamp(42px, 12vw, 72px); }
 	}
-	@media (max-width: 520px) {
+	@media (max-width: 600px) {
 		[data-dialog] span { display: none; }
 		.wrap > a:not([hidden]), .wrap > button, #floatingSearchBtn { padding-inline: 5px; }
 	}

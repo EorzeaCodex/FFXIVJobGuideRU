@@ -12,18 +12,45 @@ const roleSkills = {
 	},
 };
 
-export function groupSkills(db, role) {
-	const {prefix, pve = [], pvp, icon = role} = roleSkills[role];
+export function groupSkills(db, role, code) {
 	const keys = Object.keys(db);
+	function group(title, anchor, id, attribute, order, {hint = "", fallback = "", heading = title + " умения", tab = title} = {}) {
+		const items = order.filter(key => db[key]).map((key, index) => {
+			// В книге синей магии номер закреплён за заклинанием.
+			const ordinal = String(db[key].number ?? index + 1).padStart(2, "0");
+			return {...db[key], key, ordinal, anchor: id + "_" + ordinal};
+		});
+		return {title, tab, heading, anchor, attribute, items, hint, fallback};
+	}
+	const traits = group("Пассивные", "anchor_onlytrait", "trait_action", "db-skill-passive",
+		keys.filter(key => /^Trait \d+$/.test(key)), {tab: "Пассивы", fallback: "Пассивное"});
+	if (code === "BST") {
+		const limited = (title, anchor, id, pattern, options) =>
+			group(title, anchor, id, "db-skill-limited", keys.filter(key => pattern.test(key)), options);
+		return {skill: [
+			limited("Активные", "anchor_pvp_onlyaction", "action", /^Action \d+$/),
+			limited("Trick", "anchor_trick", "trick_action", /^Trick \d+$/, {heading: "Trick"}),
+			limited("Tempered Release", "anchor_release", "release_action", /^Familiar Release \d+$/, {heading: "Tempered Release"}),
+			// В старой базе варианты Borrow получили ключи TemperedRelease. Сохраняем их и старые ссылки.
+			limited("Borrow", "anchor_rollcommonaction", "mrange_action", /^TemperedRelease \d+$/, {heading: "Borrow"}),
+			limited("Crucible", "anchor_crucible", "duty_action", /^Duty Action \d+$/,
+				{heading: "Crucible of the Unbroken"}),
+			limited("Команды", "anchor_pet", "pet_action", /^Pet Action \d+$/, {heading: "Команды фамильяра"}),
+			traits,
+		]};
+	}
+	const {prefix, pve = [], pvp, icon = role} = roleSkills[code === "BLU" ? "MagicalDPS" : role];
 	const forRole = key => [db[key].job_class_01, db[key].job_class_02, db[key].job_class_03].includes(icon);
 	const actions = keys.filter(key => /^Role Action \d+$/.test(key) && forRole(key))
 		.sort((a, b) => Number(db[a].level) - Number(db[b].level));
 	const orderedActions = [...pve.filter(key => actions.includes(key)), ...actions.filter(key => !pve.includes(key))];
-	function group(title, anchor, id, attribute, order, {hint = "", fallback = "", heading = title + " умения", tab = title} = {}) {
-		const items = order.filter(key => db[key]).map((key, index) => ({
-			...db[key], key, anchor: id + "_" + String(index + 1).padStart(2, "0"),
-		}));
-		return {title, tab, heading, anchor, attribute, items, hint, fallback};
+	const common = group("Ролевые", "anchor_rollcommonaction", prefix + "_action", "db-role-action", orderedActions,
+		{hint: "Эти умения доступны всем профессиям той же роли."});
+	if (code === "BLU") {
+		const spells = keys.filter(key => /^Action \d+$/.test(key)).sort((a, b) => db[a].number - db[b].number);
+		const active = group("Заклинания", "anchor_pvp_onlyaction", "action", "db-skill-limited", spells,
+			{heading: "Синяя магия"});
+		return {skill: [active, common, traits]};
 	}
 	return {
 		pve: [
@@ -44,10 +71,8 @@ export function groupSkills(db, role) {
 				keys.filter(key => /^Jyutsu \d+$/.test(key)), {heading: "Iaijutsu"}),
 			group("Шаги", "anchor_dancer_onlyaction", "pve_jyutsu_action", "db-skill",
 				keys.filter(key => /^Step Actions \d+$/.test(key)), {heading: "Шаги танца"}),
-			group("Ролевые", "anchor_rollcommonaction", prefix + "_action", "db-role-action", orderedActions,
-				{hint: "Эти умения доступны всем профессиям той же роли."}),
-			group("Пассивные", "anchor_onlytrait", "trait_action", "db-skill-passive",
-				keys.filter(key => /^Trait \d+$/.test(key)), {tab: "Пассивы", fallback: "Пассивное"}),
+			common,
+			traits,
 			group("Ролевые пассивные", "anchor_rollcommontrait", prefix + "_trait", "db-role-traits",
 				keys.filter(key => role === "PhysicalDPS" ? key.startsWith("RT ") && forRole(key)
 					: key === "RT " + role || key.startsWith("RT " + role + " ")),
@@ -123,6 +148,7 @@ function identity(skill, fallback, number) {
 	name.append(element("span", "ordinal", "#" + number));
 	title.append(name);
 	const meta = element("div", "meta");
+	if (skill.requires) meta.append(element("span", "level", skill.requires));
 	if (skill.job_icon) meta.append(image(`/Assets/images/DoWDoM/Job/${skill.job_icon}.png`, skill.job_icon));
 	for (const role of [skill.job_class_01, skill.job_class_02, skill.job_class_03]) {
 		if (role) meta.append(image(`/Assets/images/main/${role}.png`, role));
@@ -174,7 +200,7 @@ function description(content, links, skillLink) {
 		const label = line.match(/^([^:]{1,42}:)\s*/)?.[0] || "";
 		if (label) paragraph.append(element("span", "label", label));
 		const value = line.slice(label.length);
-		const previous = /^Комбо[- ](?:действие|умение):$/i.test(label.trim()) && links.find(skill => skill.name === value.trim());
+		const previous = /^(?:Комбо[- ](?:действие|умение)|Combo Action):$/i.test(label.trim()) && links.find(skill => skill.name === value.trim());
 		if (previous) {
 			paragraph.append(skillLink(previous, "combo-link"));
 		} else {
@@ -187,17 +213,26 @@ function description(content, links, skillLink) {
 	return body;
 }
 
-export function card(skill, group, index, skillLink) {
-	const number = String(index + 1).padStart(2, "0");
+export function card(skill, group, skillLink) {
 	const article = element("article");
 	article.id = skill.anchor;
 	article.setAttribute(group.attribute, skill.key);
 	article.tabIndex = -1;
-	article.setAttribute("aria-label", `№ ${number} ${skill.name}`);
+	article.setAttribute("aria-label", `№ ${skill.ordinal} ${skill.name}` + (skill.requires ? " · " + skill.requires : ""));
 	const summary = element("div", "summary");
-	summary.append(identity(skill, group.fallback, number));
+	summary.append(identity(skill, group.fallback, skill.ordinal));
 	const stats = parameters(skill);
 	if (stats.childElementCount) summary.append(stats);
-	article.append(summary, description(skill.content ?? "", group.items, skillLink));
+	const [effect, source] = (skill.content ?? "").split(/※Где изучается:\s*<br\s*\/?>/i);
+	const body = description(effect, group.items, skillLink);
+	if (source) {
+		const location = element("div", "spell-source");
+		location.append(element("span", "label", "Где изучается"));
+		for (const place of source.split(/<br\s*\/?>/i)) {
+			if (place.trim()) location.append(element("p", "", place.trim()));
+		}
+		body.append(location);
+	}
+	article.append(summary, body);
 	return article;
 }

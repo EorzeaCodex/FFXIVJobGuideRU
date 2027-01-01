@@ -1,0 +1,109 @@
+@use "JobSkills/cards";
+
+:root {
+	@include cards.light;
+	--bar: #fafaf6;
+	--bar-text: #314462;
+	--active: #875813;
+	--field: #fff;
+	scrollbar-gutter: stable;
+
+	&[data-theme="dark"] {
+		@include cards.dark;
+		--bar: #111d31;
+		--bar-text: #c9d6ec;
+		--active: #f0cb8b;
+		--field: #192333;
+	}
+}
+
+body {
+	--font: "Segoe UI", "Noto Sans", sans-serif;
+	font: 15px/1.55 var(--font);
+	background: var(--color-set-3);
+	color: var(--text);
+}
+
+.battle-banner, .catalog-nav, main {
+	&, * { box-sizing: border-box; }
+	a { text-decoration: none; }
+	a:focus-visible { outline: 2px solid var(--active); outline-offset: 3px; }
+	[hidden] { display: none; }
+}
+.frame {
+	width: min(940px, 94%);
+	margin-inline: auto;
+}
+main.frame {
+	--gutter: 18px;
+	flex: 1;
+	padding-block: 22px 40px;
+}
+
+@mixin symbol($size) {
+	width: $size;
+	height: $size;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	fill: none;
+	flex: none;
+}
+
+.battle-banner {
+	--active: #ffda95;
+	--banner: #101725;
+	position: relative;
+	isolation: isolate;
+	background: var(--banner);
+	padding-top: 50px;
+	display: grid;
+	place-items: center;
+	.utilities {
+		@include cards.row(8px);
+		position: absolute;
+		top: 8px;
+		img { width: 18px; height: 18px; }
+		.brand {
+			@include cards.row(9px);
+			margin-right: auto;
+			font-weight: 700;
+			color: #fff;
+			img { width: 25px; height: 25px; border-radius: 6px; }
+		}
+		a {
+			@include cards.row(7px);
+			justify-content: center;
+			padding-inline: 10px;
+			background: #0c1523ad;
+			border: 1px solid #ffffff30;
+			border-radius: 8px;
+			color: #f3f6fd;
+			font-size: 13px;
+			font-weight: 600;
+			min-height: 34px;
+			&:hover { color: var(--active); border-color: var(--active); }
+		}
+		.home-link {
+			width: 36px;
+			padding: 0;
+			img { width: 21px; height: 21px; }
+		}
+	}
+}
+
+.footer_info { font-family: var(--font); }
+
+@media (max-width: 720px) {
+	main.frame { --gutter: 14px; padding-block: 14px 28px; }
+	.battle-banner .utilities a {
+		width: 36px;
+		padding: 0;
+		span { display: none; }
+	}
+}
+
+@media (max-width: 480px) {
+	.battle-banner .utilities .brand { font-size: 14px; }
+}
