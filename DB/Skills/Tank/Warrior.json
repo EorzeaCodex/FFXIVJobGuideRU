@@ -30,7 +30,7 @@
 	"PVE Skill 03": {
 		"name": "Berserk",
 		"id": 38,
-		"skill_icon": "c5a2c3896b62318a88ea9e48159ff7efd0962be1.png",
+		"skill_icon": "56790feb3c64d9c129e2ab42aca7bb9e26a34a58.png",
 		"job_icon": "MRD",
 		"level": "6",
 		"classification": "Способность",
@@ -484,7 +484,7 @@
 		"name": "The Beast Within",
 		"id": 249,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/0a4aa18f8ce/",
-		"skill_icon": "1d10b3734c0ac46bf83e4b6dadeb2776fcbab0be.png",
+		"skill_icon": "4b4e33ba619362d9c7948304ea76ceda030dd09f.png",
 		"job_icon": "WAR",
 		"level": "35",
 		"content": "Увеличивает шкалу Beast Gauge при успешном выполнении Maim или Storm's Path в комбо."
@@ -493,7 +493,7 @@
 		"name": "Inner Beast Mastery",
 		"id": 265,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/3a541cff74e/",
-		"skill_icon": "0348d86d64f3ad4c3903ee9eff727f49929d05c8.png",
+		"skill_icon": "26e455245f152ec13be06beb6d6a5328b1348486.png",
 		"job_icon": "WAR",
 		"level": "54",
 		"content": "Улучшает умение Inner Beast до Fell Cleave."
@@ -502,7 +502,7 @@
 		"name": "Steel Cyclone Mastery",
 		"id": 266,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/6079bd110a1/",
-		"skill_icon": "2ac33bbd12953a4d539f46bf5118f8e4529ca698.png",
+		"skill_icon": "e7098fa47fd1a5f998d18c1f75b598406ed95944.png",
 		"job_icon": "WAR",
 		"level": "60",
 		"content": "Улучшает умение Steel Cyclone до Decimate."
@@ -510,7 +510,7 @@
 	"Trait 05": {
 		"name": "Enhanced Infuriate",
 		"id": 157,
-		"skill_icon": "1a5dae6cb0b5d7b7158bfa730936a4bac168de52.png",
+		"skill_icon": "7ea26f775407c6c8ebd3c0b1871fd3a1331c743d.png",
 		"job_icon": "WAR",
 		"level": "66",
 		"content": "Сокращает время восстановления Infuriate на 5 сек. при успешном попадании Fell Cleave или Decimate по большинству целей."
@@ -519,7 +519,7 @@
 		"name": "Berserk Mastery",
 		"id": 218,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/02aed005346/",
-		"skill_icon": "c31fbc72ed1bf1ab02e77a17a42cd6f2327df8e2.png",
+		"skill_icon": "013254d6a0b180462689c51972b68ca6c50db1c4.png",
 		"job_icon": "WAR",
 		"level": "70",
 		"content": "Улучшает умение Berserk до Inner Release."
@@ -527,7 +527,7 @@
 	"Trait 07": {
 		"name": "Nascent Chaos",
 		"id": 267,
-		"skill_icon": "825adb90166b2a7a0b9ccc5f399392d895337565.png",
+		"skill_icon": "3aac50ac94cf5b5ce0cfe679f05296975b79aa11.png",
 		"job_icon": "WAR",
 		"level": "72",
 		"content": "Infuriate накладывает эффект Nascent Chaos, улучшающий Decimate до Chaotic Cyclone при наличии 50 и более единиц Beast Gauge. При достижении 80 уровня, эффект Nascent Chaos также улучшает Fell Cleave до Inner Chaos.<br/>Продолжительность: 30 сек."
@@ -535,7 +535,7 @@
 	"Trait 08": {
 		"name": "Mastering the Beast",
 		"id": 268,
-		"skill_icon": "840b30e9758509963bad58c3f9bee151efab466d.png",
+		"skill_icon": "f9eb63f83db1e0a94d793593f4863315fd1822d2.png",
 		"job_icon": "WAR",
 		"level": "74",
 		"content": "Увеличивает шкалу Beast Gauge при успешном выполнении Mythril Tempest в комбо."
@@ -543,7 +543,7 @@
 	"Trait 09": {
 		"name": "Enhanced Shake It Off",
 		"id": 417,
-		"skill_icon": "57bdf03782fbb632a57f9eeae29c7b7a995f2392.png",
+		"skill_icon": "c5b476d6db4f81b69438625b1c4a9d337e1d655c.png",
 		"job_icon": "WAR",
 		"level": "76",
 		"content": "Добавляет эффект исцеления к Shake It Off.<br/>Сила исцеления: 300"
@@ -551,7 +551,7 @@
 	"Trait 10": {
 		"name": "Enhanced Thrill of Battle",
 		"id": 269,
-		"skill_icon": "52be11902b062536721be4257c7d5bcb35f8bc57.png",
+		"skill_icon": "1322bbfb5553b3483195a74f9841d451f6dc98dc.png",
 		"job_icon": "WAR",
 		"level": "78",
 		"content": "Добавляет к Thrill of Battle эффект, увеличивающий восстановление HP при использовании исцеляющих умений на 20%."
@@ -559,7 +559,7 @@
 	"Trait 11": {
 		"name": "Raw Intuition Mastery",
 		"id": 418,
-		"skill_icon": "1244d605cbfb73e04b30ff6d51e918a069a4da83.png",
+		"skill_icon": "a76f45c171324bf94119e2b2ac2445816e61c506.png",
 		"job_icon": "WAR",
 		"level": "82",
 		"content": "Улучшает умение Raw Intuition до Bloodwhetting."
@@ -567,7 +567,7 @@
 	"Trait 12": {
 		"name": "Enhanced Nascent Flash",
 		"id": 419,
-		"skill_icon": "dad6571de24248dac73a723d1a9359f95dca8a99.png",
+		"skill_icon": "1f9589b1a81216f46f467c16d3748cf92c0aa748.png",
 		"job_icon": "WAR",
 		"level": "82",
 		"content": "Увеличивает продолжительность Nascent Flash и Nascent Glint до 8 сек.<br/>Накладывает на цель эффект Stem the Flow, снижающий получаемый урон на 10%.<br/>Продолжительность: 4 сек.<br/>Накладывает на цель эффект Stem the Tide, поглощающий урон в размере силы исцеления 400.<br/>Продолжительность: 20 сек."
@@ -575,7 +575,7 @@
 	"Trait 13": {
 		"name": "Enhanced Equilibrium",
 		"id": 420,
-		"skill_icon": "492bd21d22da975f17ad7a993a71f36bc201a32f.png",
+		"skill_icon": "1aced782d4ca5cfd789cf0d8740ff6d7a0346780.png",
 		"job_icon": "WAR",
 		"level": "84",
 		"content": "Накладывает на персонажа эффект периодического восстановления HP.<br/>Сила исцеления: 200<br/>Продолжительность: 15 сек."
@@ -591,7 +591,7 @@
 	"Trait 15": {
 		"name": "Enhanced Onslaught",
 		"id": 421,
-		"skill_icon": "9e25aa37d3494d7045013593b3af7793616dc6d7.png",
+		"skill_icon": "d89412878d7bb1a04c77932ae620dae4387c9e12.png",
 		"job_icon": "WAR",
 		"level": "88",
 		"content": "Добавляет третий заряд для умения Onslaught."

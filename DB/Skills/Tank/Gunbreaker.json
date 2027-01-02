@@ -543,7 +543,7 @@
 	"Trait 02": {
 		"name": "Cartridge Charge",
 		"id": 257,
-		"skill_icon": "e4e638d735e97d969ad1bbb6558ac8a8abe7fe15.png",
+		"skill_icon": "11948a1a61f6f38021f06d5a5d9b3188901fec8e.png",
 		"job_icon": "GNB",
 		"level": "30",
 		"content": "Добавляет Cartridge в шкалу Powder Gauge после успешного использования комбо с Solid Barrel.<br/>Максимум: 2 Cartridge"
@@ -559,7 +559,7 @@
 	"Trait 04": {
 		"name": "Enhanced Brutal Shell",
 		"id": 258,
-		"skill_icon": "f222fb36167954d21f86b99d1e24a5c11eebd0d4.png",
+		"skill_icon": "1be87971a88bd555a0f8f10870ec95274f69bddd.png",
 		"job_icon": "GNB",
 		"level": "52",
 		"content": "Позволяет наложить эффект Brutal Shell после успешного использования комбо с Brutal Shell.<br/>Продолжительность: 30 сек."
@@ -567,7 +567,7 @@
 	"Trait 05": {
 		"name": "Danger Zone Mastery",
 		"id": 259,
-		"skill_icon": "14b8867b1e317ddf820ff1ce4ef6a5590643a108.png",
+		"skill_icon": "7a6799e747f18b8a140b49efcae52989529ef940.png",
 		"job_icon": "GNB",
 		"level": "80",
 		"content": "Улучшает умение Danger Zone до Blasting Zone."
@@ -575,7 +575,7 @@
 	"Trait 06": {
 		"name": "Heart of Stone Mastery",
 		"id": 424,
-		"skill_icon": "ef3d170a508f2962c68fd2c95bdb606244b7f7b5.png",
+		"skill_icon": "ab4288b724522d84ce41790205657d4232a36988.png",
 		"job_icon": "GNB",
 		"level": "82",
 		"content": "Улучшает Heart of Stone до Heart of Corundum."
@@ -583,7 +583,7 @@
 	"Trait 07": {
 		"name": "Enhanced Aurora",
 		"id": 425,
-		"skill_icon": "cdab08fb238d0ea0fb5fdafb684504d9f9b39d41.png",
+		"skill_icon": "2c9949808bd1a1212daa03f8a78227cfd433d7e8.png",
 		"job_icon": "GNB",
 		"level": "84",
 		"content": "Позволяет накапливать заряды для последовательного использования Aurora.<br/>Максимум зарядов: 2"
@@ -607,7 +607,7 @@
 	"Trait 10": {
 		"name": "Cartridge Charge II",
 		"id": 427,
-		"skill_icon": "d4133f5308e1fc0c138ce0659e65ba3797dc31bd.png",
+		"skill_icon": "53c346a7c9f28f4160c0be6addeed6f4afe3b2ec.png",
 		"job_icon": "GNB",
 		"level": "88",
 		"content": "Увеличивает вместимость шкалы Powder Gauge до 3 Cartridges.<br/>Позволяет заряжать 3 Cartridges при использовании умения Bloodfest, увеличивая максимальную вместимость до 6 патронов.<br/>При применении Bloodfest в магазине остается 3 Cartridges."

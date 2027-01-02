@@ -92,7 +92,7 @@
 	"PVE Skill 07": {
 		"name": "Release Iron Will",
 		"id": 28,
-		"skill_icon": "0b880866e9d45ac7b9b664dcf536acc46ecb4679.png",
+		"skill_icon": "d0f7e831c1ea14fb804be476f4f767cdaba36e8c.png",
 		"job_icon": "GLA",
 		"level": "10",
 		"classification": "Способность",
@@ -433,7 +433,7 @@
 	"PVE Skill 29": {
 		"name": "Supplication",
 		"id": 36918,
-		"skill_icon": "a13b67a351de7eaf60e51a8662e722785ec3826f.png",
+		"skill_icon": "84b8b0edf9224089778fee101194efff21d040de.png",
 		"job_icon": "PLD",
 		"level": "76",
 		"classification": "Боевой навык",
@@ -448,7 +448,7 @@
 	"PVE Skill 30": {
 		"name": "Sepulchre",
 		"id": 36919,
-		"skill_icon": "445847900654988d4b1a2950d57f69793a425d00.png",
+		"skill_icon": "faebd31e958e3a880bfd0d4df08370419881fb0a.png",
 		"job_icon": "PLD",
 		"level": "76",
 		"classification": "Боевой навык",
@@ -478,7 +478,7 @@
 	"PVE Skill 32": {
 		"name": "Holy Sheltron",
 		"id": 25746,
-		"skill_icon": "c856abb6dac68e4bfd6cbb98b309360cb6162ced.png",
+		"skill_icon": "14b024e300783025b7601464e5656b4650a44ba6.png",
 		"job_icon": "PLD",
 		"level": "82",
 		"classification": "Способность",
@@ -493,7 +493,7 @@
 	"PVE Skill 33": {
 		"name": "Expiacion",
 		"id": 25747,
-		"skill_icon": "5e4beef5d32f45954a62524cdebb8d535de32921.png",
+		"skill_icon": "83f192d9d24c16d893a153b1bdc2d9044c5afdf8.png",
 		"job_icon": "PLD",
 		"level": "86",
 		"classification": "Способность",
@@ -508,7 +508,7 @@
 	"PVE Skill 34": {
 		"name": "Blade of Faith",
 		"id": 25748,
-		"skill_icon": "004ab8b8fc5c3fe5b362bf7f0e35f9ab9a91918a.png",
+		"skill_icon": "da000e2e4522b9fd7af04e34af3c44b47539f903.png",
 		"job_icon": "PLD",
 		"level": "90",
 		"classification": "Заклинание",
@@ -523,7 +523,7 @@
 	"PVE Skill 35": {
 		"name": "Blade of Truth",
 		"id": 25749,
-		"skill_icon": "31fd8e8a1827a2f830335a67cf52abb191d62485.png",
+		"skill_icon": "0bf0b65c83df6a8b4a9581c6540c71905d08fd35.png",
 		"job_icon": "PLD",
 		"level": "90",
 		"classification": "Заклинание",
@@ -538,7 +538,7 @@
 	"PVE Skill 36": {
 		"name": "Blade of Valor",
 		"id": 25750,
-		"skill_icon": "289629a47afee95a9d05e38bcc68a2b7fdd1cacd.png",
+		"skill_icon": "4a853788cdd79f2e8904b6d1f37764e1ffd505d3.png",
 		"job_icon": "PLD",
 		"level": "90",
 		"classification": "Заклинание",
@@ -553,7 +553,7 @@
 	"PVE Skill 37": {
 		"name": "Guardian",
 		"id": 36920,
-		"skill_icon": "4c5945e5decd30562898378c54cc3308aa210ff1.png",
+		"skill_icon": "1550b2df3ba6e48e78fe6f2dcebffb75bbe96588.png",
 		"job_icon": "PLD",
 		"level": "92",
 		"classification": "Способность",

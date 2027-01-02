@@ -2,7 +2,7 @@
 	"PVE Skill 01": {
 		"name": "Spinning Edge",
 		"id": 2240,
-		"skill_icon": "657b568d32fd379339d365704c75ee7ca7e0cbd9.png",
+		"skill_icon": "150bf30be1a1ae0bcb2716d0ee4db448b71609c6.png",
 		"job_icon": "ROG",
 		"level": "1",
 		"classification": "Боевой навык",
@@ -16,7 +16,7 @@
 	"PVE Skill 02": {
 		"name": "Shade Shift",
 		"id": 2241,
-		"skill_icon": "533a4a3e924aaf268ee89a9c58845941bb73bad1.png",
+		"skill_icon": "cad6fe9181335338ed411e0d9a2357a6e8496efc.png",
 		"job_icon": "ROG",
 		"level": "2",
 		"classification": "Способность",
@@ -30,7 +30,7 @@
 	"PVE Skill 03": {
 		"name": "Gust Slash",
 		"id": 2242,
-		"skill_icon": "3b3414364511f0fa913d25a989b88668c6152a90.png",
+		"skill_icon": "7891f6fad42ffdcf2a4f2b1fa37570c9a1f3a1a9.png",
 		"job_icon": "ROG",
 		"level": "4",
 		"classification": "Боевой навык",
@@ -44,7 +44,7 @@
 	"PVE Skill 04": {
 		"name": "Hide",
 		"id": 2245,
-		"skill_icon": "2dc011be7f8180f6559af70db7dc93c4b0229d95.png",
+		"skill_icon": "5b5c3b6be21935b60b3e60b8b2b473fd3c0a7530.png",
 		"job_icon": "ROG",
 		"level": "10",
 		"classification": "Способность",
@@ -59,7 +59,7 @@
 		"name": "Throwing Dagger",
 		"id": 2247,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/9bb819456d7/",
-		"skill_icon": "e874766b966c4e6a786b58a35d76d3c0bd25b973.png",
+		"skill_icon": "e3d6094d93d1e6f8cb9034229a9f4bed0571471b.png",
 		"job_icon": "ROG",
 		"level": "15",
 		"classification": "Боевой навык",
@@ -74,7 +74,7 @@
 		"name": "Mug",
 		"id": 2248,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/3551bcd013b/",
-		"skill_icon": "61a5e5150f8d24fa8d9d5dfbefceb5ec53fe4045.png",
+		"skill_icon": "b36d71590151a6f7f3d5fd616933f452bc9eeb68.png",
 		"job_icon": "ROG",
 		"level": "15",
 		"classification": "Способность",
@@ -88,7 +88,7 @@
 	"PVE Skill 07": {
 		"name": "Trick Attack",
 		"id": 2258,
-		"skill_icon": "fb4232c3fd76ce4d889759ec7ef7bffb15b78ede.png",
+		"skill_icon": "820c1eb36bd9488505973d7141d73e7fa1c3d1db.png",
 		"job_icon": "ROG",
 		"level": "18",
 		"classification": "Способность",
@@ -102,7 +102,7 @@
 	"PVE Skill 08": {
 		"name": "Aeolian Edge",
 		"id": 2255,
-		"skill_icon": "e68ade763da71adb1e8401db79a08e1df6f4d9e1.png",
+		"skill_icon": "c2741e8be4448134b1497cf59fa8a32d096cb91e.png",
 		"job_icon": "ROG",
 		"level": "26",
 		"classification": "Боевой навык",
@@ -160,7 +160,7 @@
 	"PVE Skill 12": {
 		"name": "Death Blossom",
 		"id": 2254,
-		"skill_icon": "d40b78dd5c99076b25086882f27de295f8a609af.png",
+		"skill_icon": "08a91ba599c83a9fdbe791137d57f411f130bcc3.png",
 		"job_icon": "ROG",
 		"level": "38",
 		"classification": "Боевой навык",
@@ -174,7 +174,7 @@
 	"PVE Skill 13": {
 		"name": "Assassinate",
 		"id": 2246,
-		"skill_icon": "99d0c3688cb4d3fafd0df210199783bcadc74cc2.png",
+		"skill_icon": "c8f030128bce9d193521eb5cfcd9ff4636bbea61.png",
 		"job_icon": "NIN",
 		"level": "40",
 		"classification": "Способность",
@@ -349,7 +349,7 @@
 	"PVE Skill 25": {
 		"name": "Bunshin",
 		"id": 16493,
-		"skill_icon": "0469d406babef3b172ba2a567f748b6ff8e11860.png",
+		"skill_icon": "d74531599ce1fc1886de7c5302265b73dd45accb.png",
 		"job_icon": "NIN",
 		"level": "80",
 		"classification": "Способность",
@@ -363,7 +363,7 @@
 	"PVE Skill 26": {
 		"name": "Phantom Kamaitachi",
 		"id": 25774,
-		"skill_icon": "45a5ef76e62a78c0c0fcf1feeefb4b992ab82346.png",
+		"skill_icon": "384071d47821ff848b0433515b14bce679ca72ae.png",
 		"job_icon": "NIN",
 		"level": "82",
 		"classification": "Боевой навык",
@@ -377,7 +377,7 @@
 	"PVE Skill 27": {
 		"name": "Hollow Nozuchi",
 		"id": 25776,
-		"skill_icon": "54d329bd6de61295054388e35afdd610561884ca.png",
+		"skill_icon": "2be5fb388f3fa8857567e83e22b8b97ad17aeb0d.png",
 		"job_icon": "NIN",
 		"level": "86",
 		"classification": "Способность",
@@ -391,7 +391,7 @@
 	"PVE Skill 28": {
 		"name": "Forked Raiju",
 		"id": 25777,
-		"skill_icon": "9ab20d782e03641292336da9b2453f426435a3b0.png",
+		"skill_icon": "5eb233e8637d859bc6c0803ffef792f272692176.png",
 		"job_icon": "NIN",
 		"level": "90",
 		"classification": "Боевой навык",
@@ -405,7 +405,7 @@
 	"PVE Skill 29": {
 		"name": "Fleeting Raiju",
 		"id": 25778,
-		"skill_icon": "aaf631010c04fc9685247fe855060f640dff89f7.png",
+		"skill_icon": "5b620ecc1931b456fea19bbc787a7848a9ce77a6.png",
 		"job_icon": "NIN",
 		"level": "90",
 		"classification": "Боевой навык",
@@ -565,7 +565,7 @@
 	},
 	"Ninjutsu 08": {
 		"name": "Goka Mekkyaku",
-		"skill_icon": "289a0bd6679306c587cb3bcf2f90a1ed6bfb1897.png",
+		"skill_icon": "42f7335959286b3409ae67dc35b603f5225fc488.png",
 		"job_icon": "NIN",
 		"level": "76",
 		"classification": "Способность",
@@ -578,7 +578,7 @@
 	},
 	"Ninjutsu 09": {
 		"name": "Hyosho Ranryu",
-		"skill_icon": "a700c6a595b5f5ee272b5a3452f680497df8fabe.png",
+		"skill_icon": "226d8c495bf3b742618ba71f4cb9ff80b63b4752.png",
 		"job_icon": "NIN",
 		"level": "76",
 		"classification": "Способность",
@@ -592,7 +592,7 @@
 	"Trait 01": {
 		"name": "All Fours",
 		"id": 90,
-		"skill_icon": "7c99182c1513f1a387f6a0b8d25ec630f3109fb9.png",
+		"skill_icon": "1fd819651f2279e1fe98f4824352620713d446a6.png",
 		"job_icon": "ROG",
 		"level": "14",
 		"content": "Снижает получаемый при падении урон."
@@ -600,7 +600,7 @@
 	"Trait 02": {
 		"name": "Fleet of Foot",
 		"id": 93,
-		"skill_icon": "a6cdfeaa6ad9084494fd2ad0eaea1e9701386e3c.png",
+		"skill_icon": "7d94c302e9fb661ef889d8ef58c4c694fa6564ea.png",
 		"job_icon": "ROG",
 		"level": "20",
 		"content": "Увеличивает скорость передвижения."
@@ -617,7 +617,7 @@
 		"name": "Adept Assassination",
 		"id": 515,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/51342498a4d/",
-		"skill_icon": "b87e949a34c52ddeba48178f74445dd578b6d8c9.png",
+		"skill_icon": "8e20e43cf11fb9e8170c5b2ed11630aabc2ca1dd.png",
 		"job_icon": "NIN",
 		"level": "56",
 		"content": "Улучшает умение Assassinate до Dream Within a Dream."
@@ -625,7 +625,7 @@
 	"Trait 05": {
 		"name": "Shukiho",
 		"id": 165,
-		"skill_icon": "ed4979c9bfae8fed8e478ff2ce14e88961c7d014.png",
+		"skill_icon": "fef32445cd44c56bf6a9500314912ebc67d73e4f.png",
 		"job_icon": "NIN",
 		"level": "62",
 		"content": "Восполняет шкалу Ninki Gauge на 5 после успешного использования определенных боевых умений или завершения определенных комбо."
@@ -633,7 +633,7 @@
 	"Trait 06": {
 		"name": "Enhanced Shukuchi",
 		"id": 166,
-		"skill_icon": "947645f8d561b8bc9d8102189d9c36d7bbf5a5b1.png",
+		"skill_icon": "ce513d4222cc5512ff25b458264517338e847220.png",
 		"job_icon": "NIN",
 		"level": "64",
 		"content": "Сбрасывает время восстановления Shukuchi после использования Katon, Raiton или Hyoton по большинству целей."
@@ -641,7 +641,7 @@
 	"Trait 07": {
 		"name": "Mug Mastery",
 		"id": 585,
-		"skill_icon": "f8789bead06bbb86cf1961b04271a275413ca68e.png",
+		"skill_icon": "16bc1bf7b920888ca93bcbb4d53c7e5a8b59cb9c.png",
 		"job_icon": "NIN",
 		"level": "66",
 		"content": "Улучшает умение Mug до Dokumori."
@@ -649,7 +649,7 @@
 	"Trait 08": {
 		"name": "Enhanced Shukuchi II",
 		"id": 279,
-		"skill_icon": "0360c16afed0561315ba7bc311e7f4e29e061ddc.png",
+		"skill_icon": "b5d1357c43c6f9935d3de67584eadd79e08c1cff.png",
 		"job_icon": "NIN",
 		"level": "74",
 		"content": "Позволяет накапливать заряды для последовательного использования Shukuchi.<br/>Максимум зарядов: 2"
@@ -665,7 +665,7 @@
 	"Trait 10": {
 		"name": "Enhanced Kassatsu",
 		"id": 250,
-		"skill_icon": "d579d27b0f2e059f63390cb5bcc22bac26365149.png",
+		"skill_icon": "92a5951f7dfce5eeeb154be45c61581bdc2c1479.png",
 		"job_icon": "NIN",
 		"level": "76",
 		"content": "Улучшает умения Katon и Hyoton до Goka Mekkyaku и Hyosho Ranryu под действием эффекта Kassatsu."
@@ -673,7 +673,7 @@
 	"Trait 11": {
 		"name": "Shukiho II",
 		"id": 280,
-		"skill_icon": "f907e0c1b9b1d0a739cf2438986fcd4a3b51175a.png",
+		"skill_icon": "68d3162b002738b64629b49b9380d8c1a1a4a7dc.png",
 		"job_icon": "NIN",
 		"level": "78",
 		"content": "Восполняет Ninki Gauge на 10 при успешном завершении комбо с Aeolian Edge или Armor Crush."
@@ -681,7 +681,7 @@
 	"Trait 12": {
 		"name": "Shukiho III",
 		"id": 439,
-		"skill_icon": "d4af7caeb6ccefc6db10dcc03953e90b24824950.png",
+		"skill_icon": "554f6b82d072acfae267f4f7e46b113303a2f318.png",
 		"job_icon": "NIN",
 		"level": "84",
 		"content": "Восполняет Ninki Gauge на 15 при успешном завершении комбо с Aeolian Edge или Armor Crush."
@@ -689,7 +689,7 @@
 	"Trait 13": {
 		"name": "Melee Mastery II",
 		"id": 522,
-		"skill_icon": "eb2173170fff9f761a656135293703a149717ede.png",
+		"skill_icon": "b60557edca3b093463f0f0c0c04dc3895855e9f8.png",
 		"job_icon": "NIN",
 		"level": "84",
 		"content": "Увеличивает силу атаки Spinning Edge до 220 и Gust Slash до 160."
@@ -697,7 +697,7 @@
 	"Trait 14": {
 		"name": "Enhanced Meisui",
 		"id": 440,
-		"skill_icon": "c47e82ddc2a4148f8b8dbdcbad6277e8ff1c73e4.png",
+		"skill_icon": "d937810c86fa7fd6eebe009864850eafee3e1c12.png",
 		"job_icon": "NIN",
 		"level": "88",
 		"content": "Увеличивает силу атаки Bhavacakra до 500, пока персонаж находится под эффектом Meisui.<br/>Продолжительность: 30 сек."
@@ -705,7 +705,7 @@
 	"Trait 15": {
 		"name": "Enhanced Raiton",
 		"id": 441,
-		"skill_icon": "347d3667b142103093c59bc61db363a7f089ca69.png",
+		"skill_icon": "70738b6b6497ca53a7dea280a6650c7025af88b9.png",
 		"job_icon": "NIN",
 		"level": "90",
 		"content": "Накладывает стак Raiju Ready при использовании Raiton.<br/>Максимум стаков: 3<br/>Продолжительность: 30 сек.<br/>Эффект Raiju Ready заканчивается при использовании любого боевого навыка ближнего боя."

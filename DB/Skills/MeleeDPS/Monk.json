@@ -2,7 +2,7 @@
 	"PVE Skill 01": {
 		"name": "Bootshine",
 		"id": 53,
-		"skill_icon": "042e3be3ea0a054e9fa9cb7db61dd0a14a3622f7.png",
+		"skill_icon": "7079a2bf92e2473c4a28b582850a44b5b8d2d9aa.png",
 		"job_icon": "PGL",
 		"level": "1",
 		"classification": "Боевой навык",
@@ -16,7 +16,7 @@
 	"PVE Skill 02": {
 		"name": "True Strike",
 		"id": 54,
-		"skill_icon": "af7b18aed7033e61d761f6103f46160923ce4dba.png",
+		"skill_icon": "f0ebdb32af553d84dfd59abb4d868c6be17bf334.png",
 		"job_icon": "PGL",
 		"level": "4",
 		"classification": "Боевой навык",
@@ -30,7 +30,7 @@
 	"PVE Skill 03": {
 		"name": "Snap Punch",
 		"id": 56,
-		"skill_icon": "a0723660e32d9a35961de3002386736a3f97f9aa.png",
+		"skill_icon": "eea79a3861a427c42750d650af3b17c611ac1f73.png",
 		"job_icon": "PGL",
 		"level": "6",
 		"classification": "Боевой навык",
@@ -58,7 +58,7 @@
 	"PVE Skill 05": {
 		"name": "Steel Peak",
 		"id": 25761,
-		"skill_icon": "bf14821955a0b22662b2ad2f939f5d25e28ddfbe.png",
+		"skill_icon": "c5bf98a4d13a858dc2c4932408eefe77c4f173c1.png",
 		"job_icon": "PGL",
 		"level": "15",
 		"classification": "Способность",
@@ -72,7 +72,7 @@
 	"PVE Skill 06": {
 		"name": "Twin Snakes",
 		"id": 61,
-		"skill_icon": "30f4acde19a2b7da96a18abfb609bf41f1d140dd.png",
+		"skill_icon": "d649439b0004da7643cbeaafe73e4e93f2572e61.png",
 		"job_icon": "PGL",
 		"level": "18",
 		"classification": "Боевой навык",
@@ -86,7 +86,7 @@
 	"PVE Skill 07": {
 		"name": "Arm of the Destroyer",
 		"id": 62,
-		"skill_icon": "44aeab1317ba946482cfcb3db020495c82b2adaf.png",
+		"skill_icon": "92b45621e9e88401316dc9bede7253b10d4facd8.png",
 		"job_icon": "PGL",
 		"level": "26",
 		"classification": "Боевой навык",
@@ -101,7 +101,7 @@
 		"name": "Demolish",
 		"id": 66,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/a9f57cdec57/",
-		"skill_icon": "478fe9db14cb870f97bd5c97e94d6c330a52e625.png",
+		"skill_icon": "883edfbb5dec0daed23aa0447d6e7b28cf16b8d3.png",
 		"job_icon": "PGL",
 		"level": "30",
 		"classification": "Боевой навык",
@@ -116,7 +116,7 @@
 		"name": "Rockbreaker",
 		"id": 70,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/4480af45c8c/",
-		"skill_icon": "6f757660279f936fff7f7b46f415c50ffa8ab08a.png",
+		"skill_icon": "5a0f246b748bb726d3626d3713bc71138f6bb86f.png",
 		"job_icon": "MNK",
 		"level": "30",
 		"classification": "Боевой навык",
@@ -131,7 +131,7 @@
 		"name": "Thunderclap",
 		"id": 25762,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/fc024563e92/",
-		"skill_icon": "3cd306065005282605a77162e9158092ba2a75b1.png",
+		"skill_icon": "9a4a20e6ff8843d06e066fd0ffb6f8f6944acac4.png",
 		"job_icon": "MNK",
 		"level": "35",
 		"classification": "Способность",
@@ -160,7 +160,7 @@
 		"name": "Howling Fist",
 		"id": 25763,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/2c6c07794c6/",
-		"skill_icon": "b5e5c9978cca1e84dd3dfd44bf37acb9aa875c13.png",
+		"skill_icon": "d5392c32b9d05bda3c0a4ee45c1d13cce2dee9e1.png",
 		"job_icon": "MNK",
 		"level": "40",
 		"classification": "Способность",
@@ -174,7 +174,7 @@
 	"PVE Skill 13": {
 		"name": "Mantra",
 		"id": 65,
-		"skill_icon": "87f8bb6f1bcc8aa169c04e15c7d526d9d6e3dc55.png",
+		"skill_icon": "576fee56715e5d7a353c36daab4c4e3a5546738e.png",
 		"job_icon": "PGL",
 		"level": "42",
 		"classification": "Способность",
@@ -189,7 +189,7 @@
 		"name": "Four-point Fury",
 		"id": 16473,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/ef40194d56f/",
-		"skill_icon": "2e982c5bcdf7073f54f478d072d76eb8fc7ebd73.png",
+		"skill_icon": "fe6108fe3ff3591e8a6d3155c5764e53baf41397.png",
 		"job_icon": "MNK",
 		"level": "45",
 		"classification": "Боевой навык",
@@ -203,7 +203,7 @@
 	"PVE Skill 15": {
 		"name": "Dragon Kick",
 		"id": 74,
-		"skill_icon": "b28fd0b73c9131439b9d376ea443532892876681.png",
+		"skill_icon": "a6e218fec5415ba80ebdf6364458022bbd5b32d2.png",
 		"job_icon": "PGL",
 		"level": "50",
 		"classification": "Боевой навык",
@@ -218,7 +218,7 @@
 		"name": "Perfect Balance",
 		"id": 69,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/c297c0c3578/",
-		"skill_icon": "08bf418da9242f2ad395422bd474f9f4b8819b29.png",
+		"skill_icon": "a66c7c878615dad8345d7dce2aced30714572312.png",
 		"job_icon": "MNK",
 		"level": "50",
 		"classification": "Способность",
@@ -233,7 +233,7 @@
 		"name": "Form Shift",
 		"id": 4262,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/0c3856b6bc3/",
-		"skill_icon": "f48ad79820696829faea1b43c94a9e70a1b84ce9.png",
+		"skill_icon": "da141fe139c2b20081a175704336a0af21f0f801.png",
 		"job_icon": "MNK",
 		"level": "52",
 		"classification": "Боевой навык",
@@ -262,7 +262,7 @@
 		"name": "The Forbidden Chakra",
 		"id": 3547,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/401f59c6a53/",
-		"skill_icon": "cbe79f033c767f053b625ec72de22bee654722b8.png",
+		"skill_icon": "20a6e6104d8cad0e109bd0f56e1d26689017b871.png",
 		"job_icon": "MNK",
 		"level": "54",
 		"classification": "Способность",
@@ -277,7 +277,7 @@
 		"name": "Masterful Blitz",
 		"id": 25764,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/718bc0561cb/",
-		"skill_icon": "00cd52fc4dd2849210bea04ee05cd62a921f1cfb.png",
+		"skill_icon": "e42e291b8a444b9daf5c4bed5170e92d5c11872e.png",
 		"job_icon": "MNK",
 		"level": "60",
 		"classification": "Боевой навык",
@@ -291,7 +291,7 @@
 	"PVE Skill 21": {
 		"name": "Tornado Kick",
 		"id": 3543,
-		"skill_icon": "e5c7d0867c9b53f33bd8b319379946e7b9c27ba1.png",
+		"skill_icon": "c048e791bb8e3acbc39aed1eaf2e413c79367d23.png",
 		"job_icon": "MNK",
 		"level": "60",
 		"classification": "Боевой навык",
@@ -305,7 +305,7 @@
 	"PVE Skill 22": {
 		"name": "Elixir Field",
 		"id": 3545,
-		"skill_icon": "c3b8c8cd51562f2117d6ee72ee44c6cb7a9ed497.png",
+		"skill_icon": "86593521c943c9be34dd6bcf4bbcaf805b38ab3b.png",
 		"job_icon": "MNK",
 		"level": "60",
 		"classification": "Боевой навык",
@@ -319,7 +319,7 @@
 	"PVE Skill 23": {
 		"name": "Celestial Revolution",
 		"id": 25765,
-		"skill_icon": "c9d2b58e28943b3309db19b112d998246d1b79b2.png",
+		"skill_icon": "5d44a1b394d5fe9d8ace8edcc742233d93127baa.png",
 		"job_icon": "MNK",
 		"level": "60",
 		"classification": "Боевой навык",
@@ -333,7 +333,7 @@
 	"PVE Skill 24": {
 		"name": "Flint Strike",
 		"id": 25882,
-		"skill_icon": "4a4c381e589645018bad71d48508a65e340035ca.png",
+		"skill_icon": "56b3a643f6f021d073e372428af662f204d82eb5.png",
 		"job_icon": "MNK",
 		"level": "60",
 		"classification": "Боевой навык",
@@ -347,7 +347,7 @@
 	"PVE Skill 25": {
 		"name": "Riddle of Earth",
 		"id": 7394,
-		"skill_icon": "84e3e679f5393f9a83e3b8204aad5192ecc483d1.png",
+		"skill_icon": "9297680db2fae6085ff7c4607b7f593f1445d0ee.png",
 		"job_icon": "MNK",
 		"level": "64",
 		"classification": "Способность",
@@ -375,7 +375,7 @@
 	"PVE Skill 27": {
 		"name": "Riddle of Fire",
 		"id": 7395,
-		"skill_icon": "1bc71b7e13b0634a6242026cd6ae29e018add98a.png",
+		"skill_icon": "615580fd49ed973d96fa084493f79bc87a2199a6.png",
 		"job_icon": "MNK",
 		"level": "68",
 		"classification": "Способность",
@@ -390,7 +390,7 @@
 		"name": "Brotherhood",
 		"id": 7396,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/c85116d60e5/",
-		"skill_icon": "a744e79fae56358a44e1d1f253a8be12d0ebaf8f.png",
+		"skill_icon": "ab70fce75ed41f0bbaa02e4bc4b5c4a2ff39d07d.png",
 		"job_icon": "MNK",
 		"level": "70",
 		"classification": "Способность",
@@ -404,7 +404,7 @@
 	"PVE Skill 29": {
 		"name": "Riddle of Wind",
 		"id": 25766,
-		"skill_icon": "793d43f2460d5b36044a6926484d73bf8670190f.png",
+		"skill_icon": "5cfa2c17de4b6ddd285e621423f92b68d61cdf65.png",
 		"job_icon": "MNK",
 		"level": "72",
 		"classification": "Способность",
@@ -432,7 +432,7 @@
 	"PVE Skill 31": {
 		"name": "Enlightenment",
 		"id": 16474,
-		"skill_icon": "f258ec9d84566ca80f061e58a8ba3993a7b735a3.png",
+		"skill_icon": "4609c042377d4e8c7cfd87920d95f2d48993dd3d.png",
 		"job_icon": "MNK",
 		"level": "74",
 		"classification": "Способность",
@@ -446,7 +446,7 @@
 	"PVE Skill 32": {
 		"name": "Six-sided Star",
 		"id": 16476,
-		"skill_icon": "eaa1b242a96d4dd9511d690e7d7aa1e1ea985e5a.png",
+		"skill_icon": "2e88997084591670e9454c1f089c14ccdb98a285.png",
 		"job_icon": "MNK",
 		"level": "80",
 		"classification": "Боевой навык",
@@ -460,7 +460,7 @@
 	"PVE Skill 33": {
 		"name": "Shadow of the Destroyer",
 		"id": 25767,
-		"skill_icon": "5166f89f6382d21ffd65cb45b3537c507f7d55de.png",
+		"skill_icon": "747483adb10812567df5653fbd0d333c179fa3dc.png",
 		"job_icon": "MNK",
 		"level": "82",
 		"classification": "Боевой навык",
@@ -474,7 +474,7 @@
 	"PVE Skill 34": {
 		"name": "Rising Phoenix",
 		"id": 25768,
-		"skill_icon": "2ab98b9212f6d5a8d56cf74d904b3f15eda79d52.png",
+		"skill_icon": "3823c3483384694af79cd67f1b7740fb3e1636c7.png",
 		"job_icon": "MNK",
 		"level": "86",
 		"classification": "Боевой навык",
@@ -488,7 +488,7 @@
 	"PVE Skill 35": {
 		"name": "Phantom Rush",
 		"id": 25769,
-		"skill_icon": "47555f213252da857e3c68acb669cdb7f2c3d78d.png",
+		"skill_icon": "99e2472d285987b1eeefc2d693796a266d120078.png",
 		"job_icon": "MNK",
 		"level": "90",
 		"classification": "Боевой навык",
@@ -586,7 +586,7 @@
 	"Trait 01": {
 		"name": "Greased Lightning",
 		"id": 364,
-		"skill_icon": "1c068309f8a71e83a87f15b96f6c2d6abc543a83.png",
+		"skill_icon": "1242a4d2fe8af56a62e75a1000531a88feea9e79.png",
 		"job_icon": "PGL",
 		"level": "1",
 		"content": "Уменьшает время длительности применения и время восстановления боевых навыков и заклинаний, а также промежуток между авто атаками на 5%."
@@ -594,7 +594,7 @@
 	"Trait 02": {
 		"name": "Enhanced Greased Lightning",
 		"id": 365,
-		"skill_icon": "0ec2b9d599b31df85a165ae15d9d28c7ffed0d7b.png",
+		"skill_icon": "f9c9b11440b158d1673d0d6e73be564ee3a1739d.png",
 		"job_icon": "PGL",
 		"level": "20",
 		"content": "Уменьшает время длительности применения и время восстановления боевых навыков и заклинаний, а также промежуток между авто атаками на 10%."
@@ -602,7 +602,7 @@
 	"Trait 03": {
 		"name": "Deep Meditation",
 		"id": 160,
-		"skill_icon": "e4c442dfc2030eb7e7bc365b251acd77b79d058a.png",
+		"skill_icon": "1fcc57a368d5c174df67fa0d9b1b52a8a46d095d.png",
 		"job_icon": "MNK",
 		"level": "38",
 		"content": "Дает 80% шанс того, что чакра откроется при нанесении боевым умением критического урона."
@@ -610,7 +610,7 @@
 	"Trait 04": {
 		"name": "Enhanced Greased Lightning II",
 		"id": 366,
-		"skill_icon": "e25c3c9c590fc63a386fb3492cb998aff23c19b8.png",
+		"skill_icon": "c722533782523fde71657d9b1da71ec39391d486.png",
 		"job_icon": "MNK",
 		"level": "40",
 		"content": "Уменьшает время длительности применения и время восстановления боевых навыков и заклинаний, а также промежуток между авто атаками на 15%."
@@ -619,7 +619,7 @@
 		"name": "Steel Peak Mastery",
 		"id": 428,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/401f59c6a53/",
-		"skill_icon": "e0030e047f082e09274b12e49adaf06ff088a3fd.png",
+		"skill_icon": "c0369facfcb90d94cd3e519fa0d770f89bfaabd4.png",
 		"job_icon": "MNK",
 		"level": "54",
 		"content": "Улучшает умение Steeled Meditation до Forbidden Meditation и Steel Peak до The Forbidden Chakra."
@@ -628,7 +628,7 @@
 		"name": "Enhanced Perfect Balance",
 		"id": 433,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/718bc0561cb/",
-		"skill_icon": "3c4b7d740d86fbb56c459884cd3c52fe30a55d6d.png",
+		"skill_icon": "d3bfa3f6acfdaf5e631396c2d4f60b5d16e9eeeb.png",
 		"job_icon": "MNK",
 		"level": "60",
 		"content": "Когда персонаж находится под эффектом Perfect Balance, он получает Beast Chakra в соответствии с формой, которая обычно требуется для выполнения боевых навыков.<br/>Боевые навыки, требующие формы opo-opo, также дают Opo-opo Chakra.<br/>Боевые навыки, требующие формы coeurl, также дают Coeurl Chakra.<br/>Боевые навыки, требующие формы raptor, также дают Raptor Chakra."
@@ -636,7 +636,7 @@
 	"Trait 07": {
 		"name": "Deep Meditation II",
 		"id": 245,
-		"skill_icon": "8a5b1c57a2e11d0e8f30df9848db1dafbeecf906.png",
+		"skill_icon": "883f2e334ece7ce39a8676efe7dc725a2dff404c.png",
 		"job_icon": "MNK",
 		"level": "74",
 		"content": "Гарантирует, что чакра откроется при нанесении боевым умением критического урона."
@@ -644,7 +644,7 @@
 	"Trait 08": {
 		"name": "Howling Fist Mastery",
 		"id": 429,
-		"skill_icon": "b1e3b7ae734c31fced05be1a0b2fd15f03c1a245.png",
+		"skill_icon": "cb2125dcefa5ad35158eac67b6081f315fcafbe1.png",
 		"job_icon": "MNK",
 		"level": "74",
 		"content": "Улучшает умение Inspirited Meditation до Enlightened Meditation и Howling Fist до Enlightenment."
@@ -652,7 +652,7 @@
 	"Trait 09": {
 		"name": "Enhanced Greased Lightning III",
 		"id": 367,
-		"skill_icon": "85b59350c1cf08e9396d8f7f69156998efeee7ae.png",
+		"skill_icon": "61ff7327b6bb6e92d08415f15a656180f4ce0bc2.png",
 		"job_icon": "MNK",
 		"level": "76",
 		"content": "Уменьшает время применения и время восстановления боевых навыков и заклинаний, а также задержку между авто атаками на 20%."
@@ -660,7 +660,7 @@
 	"Trait 10": {
 		"name": "Arm of the Destroyer Mastery",
 		"id": 430,
-		"skill_icon": "60a9a7542216180a206ebba580f89899b2978ec0.png",
+		"skill_icon": "c3284ece30744b936194114cfa0c84d304508fd2.png",
 		"job_icon": "MNK",
 		"level": "82",
 		"content": "Улучшает умение Arm of the Destroyer до Shadow of the Destroyer."
@@ -668,7 +668,7 @@
 	"Trait 11": {
 		"name": "Enhanced Thunderclap",
 		"id": 431,
-		"skill_icon": "a4e3cef1786273e7635c04b66cd8b2fb7459f983.png",
+		"skill_icon": "99008f22bb1e8a5118d39fb1aed9a15ccde08e02.png",
 		"job_icon": "MNK",
 		"level": "84",
 		"content": "Позволяет использовать третий заряд Thunderclap."
@@ -684,7 +684,7 @@
 	"Trait 13": {
 		"name": "Flint Strike Mastery",
 		"id": 512,
-		"skill_icon": "e00c6d101ec7bf712cb9c46a499ff69266044b9f.png",
+		"skill_icon": "2b633010b4060c9e4dcdb5b6f5719e5474904f58.png",
 		"job_icon": "MNK",
 		"level": "86",
 		"content": "Улучшает умение Flint Strike до Rising Phoenix."
@@ -692,7 +692,7 @@
 	"Trait 14": {
 		"name": "Enhanced Brotherhood",
 		"id": 432,
-		"skill_icon": "25a9150b179ba0d9d53fefa92df4032e4d82e02b.png",
+		"skill_icon": "de4667d29a9eea3463eb0dfca6c9f08ee3a82974.png",
 		"job_icon": "MNK",
 		"level": "88",
 		"content": "Гарантирует открытие чакры, когда персонаж находится под эффектом Meditative Brotherhood при использовании боевого навыка или заклинания."
@@ -700,7 +700,7 @@
 	"Trait 15": {
 		"name": "Tornado Kick Mastery",
 		"id": 513,
-		"skill_icon": "0ea4fdc3ccaf0005e85c113865dbcfb0cf51a354.png",
+		"skill_icon": "d414efb84014697b1d6122949797e5874763c842.png",
 		"job_icon": "MNK",
 		"level": "90",
 		"content": "Улучшает умение Tornado Kick до Phantom Rush."

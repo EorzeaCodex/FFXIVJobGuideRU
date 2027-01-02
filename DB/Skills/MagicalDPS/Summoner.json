@@ -122,7 +122,7 @@
 	"PVE Skill 09": {
 		"name": "Fester",
 		"id": 181,
-		"skill_icon": "b2df31cca5d00be7bba89943c76b799ae82aba8d.png",
+		"skill_icon": "34e34cc7ee016c8dc1493838cefc523aea784378.png",
 		"job_icon": "ACN",
 		"level": "10",
 		"classification": "Способность",
@@ -228,7 +228,7 @@
 	"PVE Skill 16": {
 		"name": "Outburst",
 		"id": 16511,
-		"skill_icon": "aa5a6e6d676d222c70ac9c001132276cd401a140.png",
+		"skill_icon": "2b85c12f6f9b3f7bd5d4599d9fb2d88f42e7d551.png",
 		"job_icon": "ACN",
 		"level": "26",
 		"classification": "Заклинание",
@@ -258,7 +258,7 @@
 	"PVE Skill 18": {
 		"name": "Ruby Outburst",
 		"id": 25814,
-		"skill_icon": "aa5a6e6d676d222c70ac9c001132276cd401a140.png",
+		"skill_icon": "2b85c12f6f9b3f7bd5d4599d9fb2d88f42e7d551.png",
 		"job_icon": "ACN",
 		"level": "26",
 		"classification": "Заклинание",
@@ -273,7 +273,7 @@
 	"PVE Skill 19": {
 		"name": "Topaz Outburst",
 		"id": 25815,
-		"skill_icon": "aa5a6e6d676d222c70ac9c001132276cd401a140.png",
+		"skill_icon": "2b85c12f6f9b3f7bd5d4599d9fb2d88f42e7d551.png",
 		"job_icon": "ACN",
 		"level": "26",
 		"classification": "Заклинание",
@@ -288,7 +288,7 @@
 	"PVE Skill 20": {
 		"name": "Emerald Outburst",
 		"id": 25816,
-		"skill_icon": "aa5a6e6d676d222c70ac9c001132276cd401a140.png",
+		"skill_icon": "2b85c12f6f9b3f7bd5d4599d9fb2d88f42e7d551.png",
 		"job_icon": "ACN",
 		"level": "26",
 		"classification": "Заклинание",
@@ -320,7 +320,7 @@
 		"name": "Summon Ifrit",
 		"id": 25805,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/4bb5af1e8a9/",
-		"skill_icon": "5e826d0c09e4894638df5676fc15863cce8d5182.png",
+		"skill_icon": "715b4b554a74c32f7c76258400c2e254c6b9d401.png",
 		"job_icon": "SMN",
 		"level": "30",
 		"classification": "Заклинание",
@@ -397,7 +397,7 @@
 		"name": "Painflare",
 		"id": 3578,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/722e85adea5/",
-		"skill_icon": "0d06f6fcf4a18fc6dcf2e084098a5acecf958f28.png",
+		"skill_icon": "f9335b8757ce19d93307eb4686a8271552de608d.png",
 		"job_icon": "SMN",
 		"level": "40",
 		"classification": "Способность",
@@ -429,7 +429,7 @@
 		"name": "Energy Siphon",
 		"id": 16510,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/7beee5ac856/",
-		"skill_icon": "9a6ba0bc2e8f682c23f8c2d9241a2ed4bf6a637c.png",
+		"skill_icon": "f7611746e0238a496d85af166ef6da7cff071f43.png",
 		"job_icon": "SMN",
 		"level": "52",
 		"classification": "Способность",
@@ -445,7 +445,7 @@
 		"name": "Ruin III",
 		"id": 3579,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/c2839ee8c3d/",
-		"skill_icon": "5d2d65267abd378e60f7f9e832ee92be084ff6d7.png",
+		"skill_icon": "d133d1c9ecf315375c76bc25ddd5c01d9ce56512.png",
 		"job_icon": "SMN",
 		"level": "54",
 		"classification": "Заклинание",
@@ -460,7 +460,7 @@
 	"PVE Skill 31": {
 		"name": "Ruby Ruin III",
 		"id": 25817,
-		"skill_icon": "5d2d65267abd378e60f7f9e832ee92be084ff6d7.png",
+		"skill_icon": "d133d1c9ecf315375c76bc25ddd5c01d9ce56512.png",
 		"job_icon": "SMN",
 		"level": "54",
 		"classification": "Заклинание",
@@ -475,7 +475,7 @@
 	"PVE Skill 32": {
 		"name": "Topaz Ruin III",
 		"id": 25818,
-		"skill_icon": "5d2d65267abd378e60f7f9e832ee92be084ff6d7.png",
+		"skill_icon": "d133d1c9ecf315375c76bc25ddd5c01d9ce56512.png",
 		"job_icon": "SMN",
 		"level": "54",
 		"classification": "Заклинание",
@@ -490,7 +490,7 @@
 	"PVE Skill 33": {
 		"name": "Emerald Ruin III",
 		"id": 25819,
-		"skill_icon": "5d2d65267abd378e60f7f9e832ee92be084ff6d7.png",
+		"skill_icon": "d133d1c9ecf315375c76bc25ddd5c01d9ce56512.png",
 		"job_icon": "SMN",
 		"level": "54",
 		"classification": "Заклинание",
@@ -506,7 +506,7 @@
 		"name": "Dreadwyrm Trance",
 		"id": 3581,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/565ec60b81e/",
-		"skill_icon": "629a0b7a52fe0aad68cf3d0a7a0d40ab0d9c45bf.png",
+		"skill_icon": "7509846b70611448faedd354f58cb626c90fe0b5.png",
 		"job_icon": "SMN",
 		"level": "58",
 		"classification": "Заклинание",
@@ -567,7 +567,7 @@
 	"PVE Skill 38": {
 		"name": "Deathflare",
 		"id": 3582,
-		"skill_icon": "710d60dfcdf5a59cb192084786c7c37bff62fb99.png",
+		"skill_icon": "e88a1de4bbb8cdaa4c08ef5717797c2872bb42dd.png",
 		"job_icon": "SMN",
 		"level": "60",
 		"classification": "Способность",
@@ -582,7 +582,7 @@
 	"PVE Skill 39": {
 		"name": "Ruin IV",
 		"id": 7426,
-		"skill_icon": "84226db4cce94d2c2c686af2c6fca01dfc6a63f9.png",
+		"skill_icon": "289900e8f6153efeabb601c5cce046b80eed4c88.png",
 		"job_icon": "SMN",
 		"level": "62",
 		"classification": "Заклинание",
@@ -613,7 +613,7 @@
 		"name": "Summon Bahamut",
 		"id": 7427,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/a1074a175f6/",
-		"skill_icon": "2e961ffd2e67115c99ad1b4863fc29d5064c4fe9.png",
+		"skill_icon": "88e476ec7f35cfb0f94120dc2ef1b7ed0c00768a.png",
 		"job_icon": "SMN",
 		"level": "70",
 		"classification": "Заклинание",
@@ -628,7 +628,7 @@
 	"PVE Skill 42": {
 		"name": "Wyrmwave",
 		"id": 7428,
-		"skill_icon": "d2234447db9cad86e7f87d6af71b7088e5fee400.png",
+		"skill_icon": "0e7bcb6dd7b20399f831c58338994005b10da6b3.png",
 		"job_icon": "SMN",
 		"level": "70",
 		"classification": "Заклинание",
@@ -643,7 +643,7 @@
 	"PVE Skill 43": {
 		"name": "Enkindle Bahamut",
 		"id": 7429,
-		"skill_icon": "cbf72c7579e45d4a64a7232be3fa7d38a34b703f.png",
+		"skill_icon": "7841102eeddcd359b9bc0af66a8c51aee6c7b258.png",
 		"job_icon": "SMN",
 		"level": "70",
 		"classification": "Способность",
@@ -658,7 +658,7 @@
 	"PVE Skill 44": {
 		"name": "Akh Morn",
 		"id": 7449,
-		"skill_icon": "bdea704b3466837dbf634ca8fa4b21e80cddf833.png",
+		"skill_icon": "ffbcb07b5ee81884939776d358768995cb4083ae.png",
 		"job_icon": "SMN",
 		"level": "70",
 		"classification": "Способность",
@@ -1242,7 +1242,7 @@
 		"name": "Enhanced Aethercharge",
 		"id": 466,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/c6975b0e58d/",
-		"skill_icon": "0d5f1b0f41d84fb376bb973d3d453f1ed48a9ca2.png",
+		"skill_icon": "833fb7a7289adc987612c6fe7ec7c0c52f1ca023.png",
 		"job_icon": "ACN",
 		"level": "15",
 		"content": "Накладывает эффекты Ruby Arcanum и Topaz Arcanum при использовании Aethercharge."
@@ -1258,7 +1258,7 @@
 	"Trait 03": {
 		"name": "Enhanced Aethercharge II",
 		"id": 467,
-		"skill_icon": "df55a50ece90bf55a6df3e1029d3c6ee481527fb.png",
+		"skill_icon": "d9ea40e15cdc9ca551e6f6cd3c37e79c41b0f7d4.png",
 		"job_icon": "ACN",
 		"level": "22",
 		"content": "Накладывает эффект Ruby Arcanum, Topaz Arcanum и Emerald Arcanum после использования Aethercharge."
@@ -1267,7 +1267,7 @@
 		"name": "Ruin Mastery",
 		"id": 217,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/45ea45aff3a/",
-		"skill_icon": "c168e6c62a3af11ff0e563c27ebe4ce647be6fd3.png",
+		"skill_icon": "c9c9593424873cebf5410f30102cde070a67b4ef.png",
 		"job_icon": "ACN",
 		"level": "30",
 		"content": "Улучшает умение Ruin до Ruin II."
@@ -1276,7 +1276,7 @@
 		"name": "Ruby Summoning Mastery",
 		"id": 468,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/4bb5af1e8a9/",
-		"skill_icon": "ab4d285d509b54780c84520c65ce899550edb7ba.png",
+		"skill_icon": "87cdc3ebbd71bec68467522fd39ab574c96b8a8c.png",
 		"job_icon": "SMN",
 		"level": "30",
 		"content": "Улучшает Summon Ruby до Summon Ifrit."
@@ -1285,7 +1285,7 @@
 		"name": "Topaz Summoning Mastery",
 		"id": 469,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/46cfc4f4ead/",
-		"skill_icon": "5352a72c327a0d3f663cf4dd75dfec7cc6dbd8bc.png",
+		"skill_icon": "4dd5cef826208f1d99ceaed3795fbb6228c5b7f7.png",
 		"job_icon": "SMN",
 		"level": "35",
 		"content": "Улучшает Summon Topaz до Summon Titan."
@@ -1302,7 +1302,7 @@
 		"name": "Emerald Summoning Mastery",
 		"id": 470,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/20d0b7fc492/",
-		"skill_icon": "f4f08c3219769e18eb45db731619e58bff42c137.png",
+		"skill_icon": "95e9ac235eaad597ff4c7e534c859c59045f5fc8.png",
 		"job_icon": "SMN",
 		"level": "45",
 		"content": "Улучшает Summon Emerald до Summon Garuda."
@@ -1311,7 +1311,7 @@
 		"name": "Enkindle",
 		"id": 471,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/7fcd8e13916/",
-		"skill_icon": "e9c0aec5b67359dfa8fcd1b5cdd72000d94705b6.png",
+		"skill_icon": "2d90dbe61dd6ffc1cca8872d8e1948168a353459.png",
 		"job_icon": "SMN",
 		"level": "50",
 		"content": "Усиливает основную атаку призываемых существ, улучшая Ifrit-Egi's Burning Strike до Inferno, Titan-Egi's Rock Buster до Earthen Fury и Garuda-Egi's Aerial Slash до Aerial Blast."
@@ -1320,7 +1320,7 @@
 		"name": "Ruin Mastery II",
 		"id": 473,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/c2839ee8c3d/",
-		"skill_icon": "922e9f98625dbd32de2731c34566f15d168d987d.png",
+		"skill_icon": "d4ea457991d066ae3bc15e62c2f68d34411c16cf.png",
 		"job_icon": "SMN",
 		"level": "54",
 		"content": "Улучшает умение Ruin II до Ruin III."
@@ -1329,7 +1329,7 @@
 		"name": "Aethercharge Mastery",
 		"id": 474,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/565ec60b81e/",
-		"skill_icon": "8b4a2b42cc234681fc17f9c6896ee86fe590077a.png",
+		"skill_icon": "7eb19b3383fa7a5695f77d1b0a43fe3345cbf1bf.png",
 		"job_icon": "SMN",
 		"level": "58",
 		"content": "Улучшает умение Aethercharge до Dreadwyrm Trance."
@@ -1337,7 +1337,7 @@
 	"Trait 12": {
 		"name": "Enhanced Energy Siphon",
 		"id": 475,
-		"skill_icon": "53ddce372333beca80631fa8666b8c55f2d1828e.png",
+		"skill_icon": "256ecd04c595d81c1a829323df4363bce875669b.png",
 		"job_icon": "SMN",
 		"level": "62",
 		"content": "Накладывает эффект Further Ruin после использования Energy Drain или Energy Siphon."
@@ -1346,7 +1346,7 @@
 		"name": "Enhanced Dreadwyrm Trance",
 		"id": 178,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/a1074a175f6/",
-		"skill_icon": "8eed8e90cb9b2303b53bca1d58495492b16a5b6f.png",
+		"skill_icon": "b74dac96842d894ce48a836a547a9740f43ac5fd.png",
 		"job_icon": "SMN",
 		"level": "70",
 		"content": "Улучшает умение Dreadwyrm Trance до Summon Bahamut."
@@ -1354,7 +1354,7 @@
 	"Trait 14": {
 		"name": "Ruin Mastery III",
 		"id": 476,
-		"skill_icon": "878a70f208dc7cc5bd6adbbfa406c94cb4703203.png",
+		"skill_icon": "0c4b8afc7743c94419459a8c769684c18f9b45da.png",
 		"job_icon": "SMN",
 		"level": "72",
 		"content": "Усиливает Gemshine в соответствии с текущей активной стихией.<br/>Улучшение Fire Attunement: Ruby Rite<br/>Улучшение Earth Attunement: Topaz Rite<br/>Улучшение Wind Attunement: Emerald Rite"
@@ -1362,7 +1362,7 @@
 	"Trait 15": {
 		"name": "Outburst Mastery",
 		"id": 477,
-		"skill_icon": "4a041cbfab769ce247b1e8845cb9f766eb435a89.png",
+		"skill_icon": "23c503aa80bd76d21530f3315437c0a508a00728.png",
 		"job_icon": "SMN",
 		"level": "74",
 		"content": "Улучшает умение Outburst до Tri-disaster."
@@ -1370,7 +1370,7 @@
 	"Trait 16": {
 		"name": "Enhanced Summon Bahamut",
 		"id": 502,
-		"skill_icon": "8b01009ce2128991d557d23ac60c016fa5f77a68.png",
+		"skill_icon": "ffa880b9e6fa7885cd1a189c65407b7684193713.png",
 		"job_icon": "SMN",
 		"level": "80",
 		"content": "Улучшает Summon Bahamut до Summon Phoenix, когда Demi-Bahamut возвращается после призыва."
@@ -1378,7 +1378,7 @@
 	"Trait 17": {
 		"name": "Outburst Mastery II",
 		"id": 478,
-		"skill_icon": "cb628fc19fa6edbd36ec1c3f10ae2c511a574873.png",
+		"skill_icon": "448eb6e9ab2d87010ba3b5a68d34811a257bf508.png",
 		"job_icon": "SMN",
 		"level": "82",
 		"content": "Усиливает Precious Brilliance в соответствии с текущей активной стихией.<br/>Улучшение Fire Attunement: Ruby Catastrophe<br/>Улучшение Earth Attunement: Topaz Catastrophe<br/>Улучшение Wind Attunement: Emerald Catastrophe"
@@ -1386,7 +1386,7 @@
 	"Trait 18": {
 		"name": "Ruin Mastery IV",
 		"id": 479,
-		"skill_icon": "d74d04bc18a9d70697cc89b5172335a2a8efd55f.png",
+		"skill_icon": "0cc6b901ac12a7f7e940cef007a0c1e4f10fb92f.png",
 		"job_icon": "SMN",
 		"level": "84",
 		"content": "Увеличивает силу атаки Ruin III до 310, Ruby Rite до 510, Topaz Rite до 330 и Emerald Rite до 230."
@@ -1394,7 +1394,7 @@
 	"Trait 19": {
 		"name": "Elemental Mastery",
 		"id": 503,
-		"skill_icon": "416d78494cf0fff59953835015c798594957d3fa.png",
+		"skill_icon": "716d563631b5801b1f84e2b425b59a425090d1cd.png",
 		"job_icon": "SMN",
 		"level": "86",
 		"content": "Накладывает Ifrit's Favor после использования Summon Ifrit, Titan's Favor после использования Topaz Rite или Topaz Catastrophe и Garuda's Favor после использования Summon Garuda.<br/>Усиливает Astral Flow в соответствии с благосклонностью на персонаже.<br/>Улучшение Ifrit's Favor: Crimson Cyclone<br/>Улучшение Titan's Favor: Mountain Buster<br/>Улучшение Garuda's Favor: Slipstream"
@@ -1402,7 +1402,7 @@
 	"Trait 20": {
 		"name": "Enhanced Radiant Aegis",
 		"id": 480,
-		"skill_icon": "e7fa7ae2aa1f0c0fc8ee4623545a07e592a62e75.png",
+		"skill_icon": "9dde5b48a5a7ec709bafd340ac139865a7108c10.png",
 		"job_icon": "SMN",
 		"level": "88",
 		"content": "Позволяет накапливать заряды для последовательного использования Radiant Aegis.<br/>Максимум зарядов: 2"
@@ -1410,7 +1410,7 @@
 	"Trait 21": {
 		"name": "Enkindle II",
 		"id": 481,
-		"skill_icon": "e9ffce052261a486d77cc418e7a220293b8d0d35.png",
+		"skill_icon": "b5dc1990c0140d8e9012af3816de515f30f17359.png",
 		"job_icon": "SMN",
 		"level": "90",
 		"content": "Улучшает Summon Ifrit до Summon Ifrit II, Summon Titan до Summon Titan II и Summon Garuda до Summon Garuda II."

@@ -554,7 +554,7 @@
 	"Trait 01": {
 		"name": "Stone Mastery",
 		"id": 179,
-		"skill_icon": "ec59af21d4783ec07af93ded5382036016d67ade.png",
+		"skill_icon": "eee743eaa9a48499a802772a8f6e392b02947507.png",
 		"job_icon": "CNJ",
 		"level": "18",
 		"content": "Улучшает умение Stone до Stone II."
@@ -570,7 +570,7 @@
 	"Trait 03": {
 		"name": "Freecure",
 		"id": 25,
-		"skill_icon": "a3a57f7b7aa0de5e6da5e5696661ad29a4888e7f.png",
+		"skill_icon": "084fb61928a402e06ca7fd073a0498ab7d868713.png",
 		"job_icon": "CNJ",
 		"level": "32",
 		"content": "Дает 15% шанс, что после использования Cure, стоимость следующего Cure II будет равна 0 MP.<br/>Продолжительность: 15 сек."
@@ -586,7 +586,7 @@
 	"Trait 05": {
 		"name": "Aero Mastery",
 		"id": 180,
-		"skill_icon": "bfb73b26584ff1beea3c051df995efb2057f9746.png",
+		"skill_icon": "9598f5c14059bfdf4cc722d43b802cf597724fb7.png",
 		"job_icon": "CNJ",
 		"level": "46",
 		"content": "Улучшает умение Aero до Aero II."
@@ -595,7 +595,7 @@
 		"name": "Secret of the Lily",
 		"id": 196,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/a8b01c03e71/",
-		"skill_icon": "9d84d98cec3b373c4d288036197345815b0079a5.png",
+		"skill_icon": "34366bab466583c729548a1a3b38b05e840bfc20.png",
 		"job_icon": "WHM",
 		"level": "52",
 		"content": "Добавляет Lily на Healing Gauge персонажа каждые 20 секунд при нахождении в бою. Максимум 3 Lily."
@@ -604,7 +604,7 @@
 		"name": "Stone Mastery II",
 		"id": 181,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/0c34c7f08e8/",
-		"skill_icon": "7700f3365453c8581b17b771446e0ceb253d2482.png",
+		"skill_icon": "79a82ed816d05621ecd85ed4e73d10df427172ea.png",
 		"job_icon": "WHM",
 		"level": "54",
 		"content": "Улучшает умение Stone II до Stone III."
@@ -612,7 +612,7 @@
 	"Trait 08": {
 		"name": "Stone Mastery III",
 		"id": 182,
-		"skill_icon": "0dece0a812fe1229b768f235340926de1be3a4d9.png",
+		"skill_icon": "03942f4479ece15d8ebcca2d63e59d153d66ca6e.png",
 		"job_icon": "WHM",
 		"level": "64",
 		"content": "Улучшает умение Stone III до Stone IV."
@@ -620,7 +620,7 @@
 	"Trait 09": {
 		"name": "Aero Mastery II",
 		"id": 307,
-		"skill_icon": "7f5083e44cab6be3c440d2db89c35be3242d340d.png",
+		"skill_icon": "a458f1d50b52692a7a8609dd7d25aad886f7a974.png",
 		"job_icon": "WHM",
 		"level": "72",
 		"content": "Улучшает умение Aero II до Dia."
@@ -628,7 +628,7 @@
 	"Trait 10": {
 		"name": "Stone Mastery IV",
 		"id": 308,
-		"skill_icon": "092e5ba991784873f9b5f9a92db364956029657a.png",
+		"skill_icon": "d1d3d76f113ecb831b1790ef56d9e8768ba913a0.png",
 		"job_icon": "WHM",
 		"level": "72",
 		"content": "Улучшает умение Stone IV до Glare."
@@ -636,7 +636,7 @@
 	"Trait 11": {
 		"name": "Transcendent Afflatus",
 		"id": 309,
-		"skill_icon": "df2fd48f77f5355c6ddc3580504abf58b9aa69ea.png",
+		"skill_icon": "d83b90cfc0c1d31c162ff67ec89a89aa4f132bf9.png",
 		"job_icon": "WHM",
 		"level": "74",
 		"content": "Добавляет Blood Lily к Healing Gauge, которая расцветает после трех применений Afflatus Solace или Afflatus Rapture."
@@ -644,7 +644,7 @@
 	"Trait 12": {
 		"name": "Enhanced Asylum",
 		"id": 310,
-		"skill_icon": "b340f8eedf09a0058e1a6d74bf129a6c0cfff5d1.png",
+		"skill_icon": "dab58a0a13acd49f93a277d3cc5558cadb9556d6.png",
 		"job_icon": "WHM",
 		"level": "78",
 		"content": "Добавляет дополнительный эффект умению Asylum, увеличивающий силу умений восстанавливающих HP на 10%."
@@ -652,7 +652,7 @@
 	"Trait 13": {
 		"name": "Glare Mastery",
 		"id": 487,
-		"skill_icon": "4a78ef89a46bfc230651382c1326ea848696bf4f.png",
+		"skill_icon": "809856fd9785cddf95b3eaddb31349a63eb6b8d0.png",
 		"job_icon": "WHM",
 		"level": "82",
 		"content": "Улучшает умение Glare to Glare III."
@@ -660,7 +660,7 @@
 	"Trait 14": {
 		"name": "Holy Mastery",
 		"id": 488,
-		"skill_icon": "8754d08e1d361478839e1a220369134a71a28d0a.png",
+		"skill_icon": "6bb21672dec00d6bdce52caa0bd66e6386e7041d.png",
 		"job_icon": "WHM",
 		"level": "82",
 		"content": "Улучшает умение Holy да Holy III."
@@ -668,7 +668,7 @@
 	"Trait 15": {
 		"name": "Enhanced Healing Magic",
 		"id": 489,
-		"skill_icon": "a24e5cd23307348ea0119062908b5153b2b84ca2.png",
+		"skill_icon": "889c5ea6067c8a9f387840a91f54c110ca6f023e.png",
 		"job_icon": "WHM",
 		"level": "85",
 		"content": "Увеличивает силу исцеляющих умений Cure до 500, Medica до 400, Cure II до 800, Regen до 250, Cure III до 600, Medica II до 250, эффект периодического лечения Medica II (regen) до 150, Afflatus Solace до 800 и Afflatus Rapture до 400."
@@ -676,7 +676,7 @@
 	"Trait 16": {
 		"name": "Enhanced Divine Benison",
 		"id": 490,
-		"skill_icon": "70956bb631d282deba1787b5497f70b9540eeaa5.png",
+		"skill_icon": "5cb0ca9fcdbdab5375317c386ba68cc3885bef0c.png",
 		"job_icon": "WHM",
 		"level": "88",
 		"content": "Позволяет накапливать заряды для последовательного использования Divine Benison.<br/>Максимум зарядов: 2"

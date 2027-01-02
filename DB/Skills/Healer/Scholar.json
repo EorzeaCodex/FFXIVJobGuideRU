@@ -492,7 +492,7 @@
 	"PVE Skill 33": {
 		"name": "Broil IV",
 		"id": 25865,
-		"skill_icon": "ec2463dfb6a287aaf59d57acf7620690fb92606e.png",
+		"skill_icon": "7bf8e98c4a2078b2a0c1e113deb2ffbecaf125ac.png",
 		"job_icon": "SCH",
 		"level": "82",
 		"classification": "Заклинание",
@@ -507,7 +507,7 @@
 	"PVE Skill 34": {
 		"name": "Art of War II",
 		"id": 25866,
-		"skill_icon": "ec9b2021f0cbe6165173334f9081ce3be52c92d2.png",
+		"skill_icon": "b05c06909651d83ec9806ea19ad6cbf328809a1b.png",
 		"job_icon": "SCH",
 		"level": "82",
 		"classification": "Заклинание",
@@ -522,7 +522,7 @@
 	"PVE Skill 35": {
 		"name": "Protraction",
 		"id": 25867,
-		"skill_icon": "4960cc6d3b31acfe657bfbdca97021bc546aada0.png",
+		"skill_icon": "a46c7dccd2bb9a8fe7a472766acf8138f2ada3e8.png",
 		"job_icon": "SCH",
 		"level": "86",
 		"classification": "Способность",
@@ -537,7 +537,7 @@
 	"PVE Skill 36": {
 		"name": "Expedient",
 		"id": 25868,
-		"skill_icon": "b9eb7f8aed74850abe24b753549fc676af9db2c8.png",
+		"skill_icon": "023d8827b75a8d5d6682a81acf1016371366f8e8.png",
 		"job_icon": "SCH",
 		"level": "90",
 		"classification": "Способность",
@@ -782,7 +782,7 @@
 	"Trait 02": {
 		"name": "Corruption Mastery",
 		"id": 324,
-		"skill_icon": "fd4ddaac3d4898d0689365d5038649a6e0beb2f5.png",
+		"skill_icon": "0f39eba82638e7ec21a71a2dc85a90d16988bcb8.png",
 		"job_icon": "SCH",
 		"level": "26",
 		"content": "Улучшает умение Bio до Bio II."
@@ -799,7 +799,7 @@
 		"name": "Broil Mastery",
 		"id": 214,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/e7491bf50a9/",
-		"skill_icon": "1ef0bbff5fb269b52268453973e2b7fa93f67781.png",
+		"skill_icon": "687cae181f73b9e80f3aabf2f8c8ab9941d18389.png",
 		"job_icon": "SCH",
 		"level": "54",
 		"content": "Улучшает умение Ruin до Broil и увеличивает силу атаки Ruin II до 160 и Art of War до 165."
@@ -807,7 +807,7 @@
 	"Trait 05": {
 		"name": "Broil Mastery II",
 		"id": 184,
-		"skill_icon": "36b142f4c46cc7055a73a4a440e4dc84f36d2292.png",
+		"skill_icon": "71d1738f45b711c361d800be0b471fe794f057b8.png",
 		"job_icon": "SCH",
 		"level": "64",
 		"content": "Улучшает умение Broil до Broil II и увеличивает силу атаки Ruin II до 180."
@@ -815,7 +815,7 @@
 	"Trait 06": {
 		"name": "Corruption Mastery II",
 		"id": 311,
-		"skill_icon": "ff3a29ed186d5e46a9a2abbb5a84d771b75de7d0.png",
+		"skill_icon": "138c7127cfe40a93bea3f3e2df53e623251837f3.png",
 		"job_icon": "SCH",
 		"level": "72",
 		"content": "Улучшает умение Bio II до Biolysis."
@@ -823,7 +823,7 @@
 	"Trait 07": {
 		"name": "Broil Mastery III",
 		"id": 312,
-		"skill_icon": "c9a4609b0f6fee0a67c7a77da9c65dc0131c0e71.png",
+		"skill_icon": "957954d748a84bfa8f2a0bd28476d3a239e10fad.png",
 		"job_icon": "SCH",
 		"level": "72",
 		"content": "Улучшает умение Broil II до Broil III и увеличивает силу атаки Ruin II до 200."
@@ -831,7 +831,7 @@
 	"Trait 08": {
 		"name": "Enhanced Sacred Soil",
 		"id": 313,
-		"skill_icon": "d4ca0ba1f12bb4295af4b02e6cf5c14b1662478c.png",
+		"skill_icon": "85d3a47cfa61348d06257ee6c4110d1d2f92e57e.png",
 		"job_icon": "SCH",
 		"level": "78",
 		"content": "Наделяет дополнительным эффектом Sacred Soil, который периодически восстанавливает HP."
@@ -839,7 +839,7 @@
 	"Trait 09": {
 		"name": "Broil Mastery IV",
 		"id": 491,
-		"skill_icon": "eb3e1565b48bbfe93ed55ba61fec2a20634eb6c4.png",
+		"skill_icon": "dd7f6f833033a06f220f34096d3107d3be34d58b.png",
 		"job_icon": "SCH",
 		"level": "82",
 		"content": "Улучшает Broil III до Broil IV и увеличивает силу атаки Ruin II до 220."
@@ -847,7 +847,7 @@
 	"Trait 10": {
 		"name": "Art of War Mastery",
 		"id": 492,
-		"skill_icon": "2f128fa215622f4f48891b6f590a043b84916c85.png",
+		"skill_icon": "313a47d2c187d96f10375ab954e71bfc82df59e8.png",
 		"job_icon": "SCH",
 		"level": "82",
 		"content": "Улучшает умение Art of War до Art of War II."
@@ -855,7 +855,7 @@
 	"Trait 11": {
 		"name": "Enhanced Healing Magic",
 		"id": 493,
-		"skill_icon": "a24e5cd23307348ea0119062908b5153b2b84ca2.png",
+		"skill_icon": "889c5ea6067c8a9f387840a91f54c110ca6f023e.png",
 		"job_icon": "SCH",
 		"level": "85",
 		"content": "Увеличивает силу лечения умений Physick до 450, Embrace до 180 и Seraphic Veil до 180.<br/>Увеличивает прочность барьеров умений Adloquium до 180% от восстановленного HP и Succor до 160% от восстановленного HP."
@@ -863,7 +863,7 @@
 	"Trait 12": {
 		"name": "Enhanced Deployment Tactics",
 		"id": 494,
-		"skill_icon": "588edc8bc960ee211bf98b7c7a7d4c475b8aa12e.png",
+		"skill_icon": "76b8ce632650a837a520b088ff4cc0eeb9ddc868.png",
 		"job_icon": "SCH",
 		"level": "88",
 		"content": "Уменьшает время восстановления умения Deployment Tactics до 90 сек."
@@ -1023,7 +1023,7 @@
 	"PVP Skill LB 01": {
 		"name": "Seraphism",
 		"id": 41502,
-		"skill_icon": "4718502b9fd4f9ed2848fb3cbcb42015f7d70440.png",
+		"skill_icon": "fb3ffdaf3d55f8c9813f1a0d827a7cc736cd8802.png",
 		"cast": "Мгновенная",
 		"recast": "10 сек.",
 		"range": "0y",

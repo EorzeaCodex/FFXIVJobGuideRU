@@ -597,7 +597,7 @@
 	"Trait 08": {
 		"name": "Way of the Samurai II",
 		"id": 521,
-		"skill_icon": "eb2173170fff9f761a656135293703a149717ede.png",
+		"skill_icon": "b60557edca3b093463f0f0c0c04dc3895855e9f8.png",
 		"job_icon": "SAM",
 		"level": "84",
 		"content": "Увеличивает силу атаки Gekko, Kasha и Yukikaze до 120."
@@ -613,7 +613,7 @@
 	"Trait 10": {
 		"name": "Enhanced Ikishoten",
 		"id": 514,
-		"skill_icon": "0a505b3bd0761c6075c5e0d9564fe6c4a54d8f70.png",
+		"skill_icon": "e17f401df2cf302d92a4f83ba2b3921a10c59226.png",
 		"job_icon": "SAM",
 		"level": "90",
 		"content": "Накладывает Ogi Namikiri Ready после использования Ikishoten.<br/>Продолжительность: 30 сек."

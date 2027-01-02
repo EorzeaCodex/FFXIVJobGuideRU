@@ -92,7 +92,7 @@
 	"PVE Skill 07": {
 		"name": "Verthunder II",
 		"id": 16524,
-		"skill_icon": "e81a0ede20ee59190bd71e6e1e0398449a3d9b54.png",
+		"skill_icon": "949abe2a408930b92fc5bc34881a60396909e623.png",
 		"job_icon": "RDM",
 		"level": "18",
 		"classification": "Заклинание",
@@ -107,7 +107,7 @@
 	"PVE Skill 08": {
 		"name": "Veraero II",
 		"id": 16525,
-		"skill_icon": "bd4b649f82039bd9b028dc8bafacef3eb671da79.png",
+		"skill_icon": "272b22305a75f5649d2dbe16e733e2a714b8a1c4.png",
 		"job_icon": "RDM",
 		"level": "22",
 		"classification": "Заклинание",
@@ -182,7 +182,7 @@
 	"PVE Skill 13": {
 		"name": "Engagement",
 		"id": 16527,
-		"skill_icon": "341778a835813d9d96dd39d0a4f67e13b6c09527.png",
+		"skill_icon": "f07faaccae974c9f7fdd16072a406c81db81b3ad.png",
 		"job_icon": "RDM",
 		"level": "40",
 		"classification": "Способность",
@@ -394,7 +394,7 @@
 	"PVE Skill 27": {
 		"name": "Reprise",
 		"id": 16529,
-		"skill_icon": "5a263708112bc6c8cbada8c40c34e97811874caf.png",
+		"skill_icon": "26403c905bb62b3221f7b1930e64efdd1fe13619.png",
 		"job_icon": "RDM",
 		"level": "76",
 		"classification": "Боевой навык",
@@ -409,7 +409,7 @@
 	"PVE Skill 28": {
 		"name": "Scorch",
 		"id": 16530,
-		"skill_icon": "ebe66b332de0465570b50147ee257968cfd77d0e.png",
+		"skill_icon": "fa744aa271e8cb2fae5bbe2cdb55ccf70d4685e8.png",
 		"job_icon": "RDM",
 		"level": "80",
 		"classification": "Заклинание",
@@ -424,7 +424,7 @@
 	"PVE Skill 29": {
 		"name": "Verthunder III",
 		"id": 25855,
-		"skill_icon": "8753ec70302b5e3613d8f95980f6d80d30c8ee9d.png",
+		"skill_icon": "f2798af149d31668d8e35541a3b33422478013f2.png",
 		"job_icon": "RDM",
 		"level": "82",
 		"classification": "Заклинание",
@@ -439,7 +439,7 @@
 	"PVE Skill 30": {
 		"name": "Veraero III",
 		"id": 25856,
-		"skill_icon": "d9d556c8c08c0704176d7239be8de27e2c1f4aba.png",
+		"skill_icon": "1149d6e897c6342f2880c3ad304fc2aef09f93d5.png",
 		"job_icon": "RDM",
 		"level": "82",
 		"classification": "Заклинание",
@@ -469,7 +469,7 @@
 	"PVE Skill 32": {
 		"name": "Magick Barrier",
 		"id": 25857,
-		"skill_icon": "76814235b2963003889ec3f3fc8c4857d82d3177.png",
+		"skill_icon": "5c95999b6491dcc5714cd7f926b03fc56b5c88dc.png",
 		"job_icon": "RDM",
 		"level": "86",
 		"classification": "Способность",
@@ -484,7 +484,7 @@
 	"PVE Skill 33": {
 		"name": "Resolution",
 		"id": 25858,
-		"skill_icon": "3683481bcc4bf11a5c0d8d2b979d3109eb2664f7.png",
+		"skill_icon": "cfcb133bdbe85392f1fedadfe93b14ff5aed8b32.png",
 		"job_icon": "RDM",
 		"level": "90",
 		"classification": "Заклинание",
@@ -544,7 +544,7 @@
 	"PVE Skill 37": {
 		"name": "Enchanted Riposte",
 		"id": 7527,
-		"skill_icon": "f3b5d72daa982d01b469e4d45a73b184b7056154.png",
+		"skill_icon": "bc05c7159bffb94c061a5d64130da539350bbc6e.png",
 		"job_icon": "RDM",
 		"level": "1",
 		"classification": "Боевой навык",
@@ -559,7 +559,7 @@
 	"PVE Skill 38": {
 		"name": "Enchanted Zwerchhau",
 		"id": 7528,
-		"skill_icon": "4740dd6eac66424c4d1b236f9002b979f7f993e7.png",
+		"skill_icon": "5ca771d95d91f9eec6795ec72317da6fc77029f3.png",
 		"job_icon": "RDM",
 		"level": "35",
 		"classification": "Боевой навык",
@@ -574,7 +574,7 @@
 	"PVE Skill 39": {
 		"name": "Enchanted Redoublement",
 		"id": 7529,
-		"skill_icon": "12329935fdf53d176f290194929c91b4f96c5212.png",
+		"skill_icon": "ef85b6e60966279a1352b01b582c9bc3bfae5646.png",
 		"job_icon": "RDM",
 		"level": "50",
 		"classification": "Боевой навык",
@@ -589,7 +589,7 @@
 	"PVE Skill 40": {
 		"name": "Enchanted Moulinet",
 		"id": 7530,
-		"skill_icon": "078ff2ecf682fbabebea07caf8631619a223a774.png",
+		"skill_icon": "4698cb3715e5b08d30ae8d80cb30c4b22daf3573.png",
 		"job_icon": "RDM",
 		"level": "52",
 		"classification": "Боевой навык",
@@ -634,7 +634,7 @@
 	"PVE Skill 43": {
 		"name": "Enchanted Reprise",
 		"id": 16528,
-		"skill_icon": "a6e98885e3a5709ef22ba5ea9ad2991f3015752e.png",
+		"skill_icon": "18af98a63cd9850c3e064220d9237ec80aad136d.png",
 		"job_icon": "RDM",
 		"level": "76",
 		"classification": "Боевой навык",
@@ -649,7 +649,7 @@
 	"Trait 01": {
 		"name": "Dualcast",
 		"id": 216,
-		"skill_icon": "ba8e7c2fa1542aff1a448951340a771cea935b14.png",
+		"skill_icon": "3bfbb2bb1687d4d45f637ed1bfe776eaa4fd6e9f.png",
 		"job_icon": "RDM",
 		"level": "1",
 		"content": "Накладывает эффект Dualcast при использовании любого заклинания, имеющего время применения. Когда персонаж находится под эффектом Dualcast, следующее заклинание не будет требовать времени применения. Эффект прекращается при выполнении любого действия, кроме способности. Авто атаки не отменяют эффект.<br/>Продолжительность: 15 сек."
@@ -673,7 +673,7 @@
 	"Trait 04": {
 		"name": "Enhanced Jolt",
 		"id": 195,
-		"skill_icon": "b1a374ca735f065a1e74d73de21f2ff0ae9e37d4.png",
+		"skill_icon": "0bcf53f6181a9ee47995df0cca338005baec2318.png",
 		"job_icon": "RDM",
 		"level": "62",
 		"content": "Улучшает умение Jolt до Jolt II. Также повышает силу атаки умений Verthunder и Veraero до 360, и силу атаки умений Verfire и Verstone до 300."
@@ -681,7 +681,7 @@
 	"Trait 05": {
 		"name": "Scatter Mastery",
 		"id": 303,
-		"skill_icon": "25dd9bda53f9b07bde960cd4a2cd17a32e20fce2.png",
+		"skill_icon": "01af7d3a73b5bc906c0439b17e8a64cc2ab2bc73.png",
 		"job_icon": "RDM",
 		"level": "66",
 		"content": "Улучшает умение Scatter до Impact."
@@ -689,7 +689,7 @@
 	"Trait 06": {
 		"name": "Mana Stack",
 		"id": 482,
-		"skill_icon": "5d6d2042423f8017649fa46279afe981ad911ba7.png",
+		"skill_icon": "359e1d45af946f0a476487cf20ab183de42ff34e.png",
 		"job_icon": "RDM",
 		"level": "68",
 		"content": "Добавляет Mana Stack к шкале Balance Gauge при использования  Enchanted Riposte, Enchanted Zwerchhau, Enchanted Redoublement, Enchanted Moulinet, Enchanted Moulinet Deux или Enchanted Moulinet Trois, вплоть до максимума 3.<br/>После получения 3 Mana Stacks Verthunder и Verthunder II улучшаются до Verflare.<br/>После изучения Verholy получение 3 Mana Stacks также улучшает Veraero и Veraero II до Verholy."
@@ -697,7 +697,7 @@
 	"Trait 07": {
 		"name": "Enhanced Displacement",
 		"id": 304,
-		"skill_icon": "d5ae42ee8a96d14ccb2aca8fb77a3dc07870ac98.png",
+		"skill_icon": "bc3485774e058d8dde933633cdeafe8a63c5e218.png",
 		"job_icon": "RDM",
 		"level": "72",
 		"content": "Увеличивает силу атаки Displacement и Engagement до 180."
@@ -705,52 +705,36 @@
 	"Trait 08": {
 		"name": "Red Magic Mastery",
 		"id": 306,
-		"skill_icon": "66e611103eb0f8e13a49f0ca1149c7d1cd5059aa.png",
+		"skill_icon": "a7f69a646fa296a753d0506e741a96e06b443537.png",
 		"job_icon": "RDM",
 		"level": "74",
 		"content": "Снижает время восстановления Contre Sixte до 35 секунд и увеличивает силу Verthunder II и Veraero II до 120."
 	},
 	"Trait 09": {
-		"name": "Enhanced Manafication",
-		"id": 622,
-		"skill_icon": "8ebee2fe5cc848fb74933058a952ae40ccf70e6c.png",
-		"job_icon": "RDM",
-		"level": "78",
-		"content": "Снижает время восстановления Manafication до 110 секунд и добавляет эффект увеличения магического урона на 5%."
-	},
-	"Trait 10": {
 		"name": "Red Magic Mastery II",
 		"id": 483,
-		"skill_icon": "79d78648190b44e68aba9e81a5663b5b1c53823f.png",
+		"skill_icon": "6867ce5b3d9fe7ff27ac2cf6ed1a184cfc0c8e2c.png",
 		"job_icon": "RDM",
 		"level": "82",
 		"content": "Улучшает умение Verthunder до Verthunder III и Veraero до Veraero III.<br/>После получения 3 Mana Stacks Verthunder III улучшается до Verflare и Veraero III улучшается до Verholy."
 	},
-	"Trait 11": {
+	"Trait 10": {
 		"name": "Red Magic Mastery III",
 		"id": 484,
-		"skill_icon": "ad98a9599086d8643f4d5808e2cabbc50cad1e44.png",
+		"skill_icon": "9b90b4a6a0825caa9de580b9a999f25cfa45ad55.png",
 		"job_icon": "RDM",
 		"level": "84",
 		"content": "Улучшает умение Jolt II до Jolt III. Увеличивает силу атаки Enchanted Riposte до 280, Verthunder II до 140, Veraero II до 140, Verfire до 340, Verstone до 340, Enchanted Zwerchhau до 150, Enchanted Redoublement до 130, Impact до 210 и Enchanted Reprise до 340."
 	},
-	"Trait 12": {
+	"Trait 11": {
 		"name": "Enhanced Acceleration",
 		"id": 485,
-		"skill_icon": "f20258e6dd074997a3856ce6b8744ee3049c6a86.png",
+		"skill_icon": "c0f32677ceba4e0fa7cf2dbbc20db1e95e44d2d5.png",
 		"job_icon": "RDM",
 		"level": "88",
 		"content": "Позволяет накапливать заряды для последовательного использования Acceleration.<br/>Максимум зарядов: 2"
 	},
-	"Trait 13": {
-		"name": "Enhanced Manafication II",
-		"id": 486,
-		"skill_icon": "082650d5e7a3b38c4db5f32824e527281fb91ba1.png",
-		"job_icon": "RDM",
-		"level": "90",
-		"content": "Увеличивает максимальное количество стаков Manafication до 6."
-	},
-	"Trait 14": {
+	"Trait 12": {
 		"name": "Enhanced Embolden",
 		"id": 620,
 		"skill_icon": "9fc6fde931036592d442e3d56e3c0d033f463e11.png",
@@ -758,7 +742,7 @@
 		"level": "92",
 		"content": "Накладывает эффект Thorned Flourish при использовании Embolden.<br/>Продолжительность: 30 сек."
 	},
-	"Trait 15": {
+	"Trait 13": {
 		"name": "Enchanted Blade Mastery",
 		"id": 652,
 		"skill_icon": "faebcc03aa187f6f45319b41b7336431d1722fc4.png",
@@ -766,7 +750,7 @@
 		"level": "94",
 		"content": "Увеличивает силу атаки Enchanted Riposte до 340, Verfire до 380, Verstone до380, Enchanted Zwerchhau до 190, Fleche до 480, Enchanted Redoublement до 190, Contre Sixte до 420, Verflare до 650, Verholy до 650, Enchanted Reprise до 420, Scorch до 750, Veraero III до 440, Verthunder III до 440 и Resolution до 850."
 	},
-	"Trait 16": {
+	"Trait 14": {
 		"name": "Enhanced Acceleration II",
 		"id": 621,
 		"skill_icon": "f88ff137a14d846648c1a350b6927826b0e0c316.png",
@@ -774,9 +758,9 @@
 		"level": "96",
 		"content": "Накладывает эффект Grand Impact Ready при использовании Acceleration.<br/>Продолжительность: 30 сек.<br/>Jolt III и Impact меняются на Grand Impact под действием эффекта Grand Impact Ready."
 	},
-	"Trait 17": {
-		"name": "Enhanced Manafication III",
-		"skill_icon": "562ae4c055cc5991095f721e986f8ae703ac75f9.png",
+	"Trait 15": {
+		"name": "Enhanced Manafication",
+		"skill_icon": "9de3804731a7d8d7b4ddc8d8bc54416263d5a4aa.png",
 		"job_icon": "RDM",
 		"level": "100",
 		"content": "Накладывает эффект Prefulgence Ready при использовании Manafication.<br/>Продолжительность: 30 сек.<br/>Manafication меняется на Prefulgence под действием эффекта Prefulgence Ready."

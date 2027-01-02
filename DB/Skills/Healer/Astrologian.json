@@ -2,7 +2,7 @@
 	"PVE Skill 01": {
 		"name": "Malefic",
 		"id": 3596,
-		"skill_icon": "1c53f900e5226e09621196190c506da91d3703bb.png",
+		"skill_icon": "183ab49e5ed43f37889be8427bf9a4c308cfa748.png",
 		"job_icon": "AST",
 		"level": "1",
 		"classification": "Заклинание",
@@ -17,7 +17,7 @@
 	"PVE Skill 02": {
 		"name": "Benefic",
 		"id": 3594,
-		"skill_icon": "ec1096796458eca5c96eea7720465aa642bd73e1.png",
+		"skill_icon": "23d16903c44b621e2e0d68f608a813fc2a5b1055.png",
 		"job_icon": "AST",
 		"level": "2",
 		"classification": "Заклинание",
@@ -32,7 +32,7 @@
 	"PVE Skill 03": {
 		"name": "Combust",
 		"id": 3599,
-		"skill_icon": "7e161244d4e8b8909f2b0804f096fdec8228ef4d.png",
+		"skill_icon": "b5a34001aef4b3dad1eaf5864146d890464e3163.png",
 		"job_icon": "AST",
 		"level": "4",
 		"classification": "Заклинание",
@@ -47,7 +47,7 @@
 	"PVE Skill 04": {
 		"name": "Lightspeed",
 		"id": 3606,
-		"skill_icon": "8e5b0f4ba2437c7ed0dba22471388c128372c767.png",
+		"skill_icon": "8a41b60865844ff8a5eeb76aaf885b8e8b0ad5b6.png",
 		"job_icon": "AST",
 		"level": "6",
 		"classification": "Способность",
@@ -62,7 +62,7 @@
 	"PVE Skill 05": {
 		"name": "Helios",
 		"id": 3600,
-		"skill_icon": "78affa4069a26e38833b6dc5826c2e3abf05917d.png",
+		"skill_icon": "4de44df1a7ba71fdd94b5e4d26b378c8895c594a.png",
 		"job_icon": "AST",
 		"level": "10",
 		"classification": "Заклинание",
@@ -77,7 +77,7 @@
 	"PVE Skill 06": {
 		"name": "Ascend",
 		"id": 3603,
-		"skill_icon": "89ac1eda0deb042fbdb3618d88511262a4d0f5c5.png",
+		"skill_icon": "d7284036ab2b7f0eb020ef471eb9b1de1ccbb02d.png",
 		"job_icon": "AST",
 		"level": "12",
 		"classification": "Заклинание",
@@ -92,7 +92,7 @@
 	"PVE Skill 07": {
 		"name": "Essential Dignity",
 		"id": 3614,
-		"skill_icon": "6e6f7c02d300a61d010d596d0e2fe80a12f8e03b.png",
+		"skill_icon": "6900c041afabd698273f5ca3c99d64574bdfacf6.png",
 		"job_icon": "AST",
 		"level": "15",
 		"classification": "Способность",
@@ -107,7 +107,7 @@
 	"PVE Skill 08": {
 		"name": "Benefic II",
 		"id": 3610,
-		"skill_icon": "eeb9a90c14711ee0450ce0c96d4b6b00f73f733e.png",
+		"skill_icon": "f77f8fb51548637c94db4f1b8e90fc7b1a4ee55f.png",
 		"job_icon": "AST",
 		"level": "26",
 		"classification": "Заклинание",
@@ -197,7 +197,7 @@
 	"PVE Skill 14": {
 		"name": "Aspected Benefic",
 		"id": 3595,
-		"skill_icon": "9abd9dc20f6f0864806e050841e5ae74172d3d93.png",
+		"skill_icon": "9bef02f2854edbe020ce99626c711e66d18e5f85.png",
 		"job_icon": "AST",
 		"level": "34",
 		"classification": "Заклинание",
@@ -212,7 +212,7 @@
 	"PVE Skill 15": {
 		"name": "Aspected Helios",
 		"id": 3601,
-		"skill_icon": "ee92429fd70cd18d445735da357c023336da994d.png",
+		"skill_icon": "c4b31e905fbbbd9b79d5afc5c5aed9a89d46f788.png",
 		"job_icon": "AST",
 		"level": "42",
 		"classification": "Заклинание",
@@ -228,7 +228,7 @@
 		"name": "Gravity",
 		"id": 3615,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/f625f3a645c/",
-		"skill_icon": "42e3c5d1cccb388c35ee3d6907a6e6109ba4b852.png",
+		"skill_icon": "c5048acc0cf1b937307241ff27f77ad032505872.png",
 		"job_icon": "AST",
 		"level": "45",
 		"classification": "Заклинание",
@@ -243,7 +243,7 @@
 	"PVE Skill 17": {
 		"name": "Combust II",
 		"id": 3608,
-		"skill_icon": "447dd0b8ed8d759beeaa8b8aa7f8f1ec2cbec7b4.png",
+		"skill_icon": "3f1ca32d6772490ce1a8cbf36fc80c4596dec7ee.png",
 		"job_icon": "AST",
 		"level": "46",
 		"classification": "Заклинание",
@@ -259,7 +259,7 @@
 		"name": "Synastry",
 		"id": 3612,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/67a7f1c0d57/",
-		"skill_icon": "883284b0f5ce828b73992bdaf990124383c77efd.png",
+		"skill_icon": "556bdf27e11b05ed3d2c48c9ab895af933d07ab9.png",
 		"job_icon": "AST",
 		"level": "50",
 		"classification": "Способность",
@@ -274,7 +274,7 @@
 	"PVE Skill 19": {
 		"name": "Divination",
 		"id": 16552,
-		"skill_icon": "24e1ea2b4dce9d16ae60f33ab860190a67a3a506.png",
+		"skill_icon": "4df3bcac0369619901583d1b18c13e1cf160e8b5.png",
 		"job_icon": "AST",
 		"level": "50",
 		"classification": "Способность",
@@ -290,7 +290,7 @@
 		"name": "Malefic II",
 		"id": 3598,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/220108abf60/",
-		"skill_icon": "e9cbc9998cc2491689d203da71716e9cee15c615.png",
+		"skill_icon": "b3b405ffabff79b88db294cae3aff6296d9f743a.png",
 		"job_icon": "AST",
 		"level": "54",
 		"classification": "Заклинание",
@@ -306,7 +306,7 @@
 		"name": "Collective Unconscious",
 		"id": 3613,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/293a143ad09/",
-		"skill_icon": "6ffe2bab0c77721314aee02e2f3f14f61351e2a4.png",
+		"skill_icon": "8c6c1d8dd2025d1019e16133be9b5c8bc9871201.png",
 		"job_icon": "AST",
 		"level": "58",
 		"classification": "Способность",
@@ -322,7 +322,7 @@
 		"name": "Celestial Opposition",
 		"id": 16553,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/88888ade6e4/",
-		"skill_icon": "f2ca2bba463ed6f55295fb64f6a497e130b05cf4.png",
+		"skill_icon": "b0fa77347891a32179c547797e6deed79e9ef47a.png",
 		"job_icon": "AST",
 		"level": "60",
 		"classification": "Способность",
@@ -337,7 +337,7 @@
 	"PVE Skill 23": {
 		"name": "Earthly Star",
 		"id": 7439,
-		"skill_icon": "522e3417c4930cf5834e64c75e763e999dc284c8.png",
+		"skill_icon": "7012ee74c18fa7f0e6a087d778701560a5553322.png",
 		"job_icon": "AST",
 		"level": "62",
 		"classification": "Способность",
@@ -352,7 +352,7 @@
 	"PVE Skill 24": {
 		"name": "Stellar Detonation",
 		"id": 8324,
-		"skill_icon": "f69c65b6871458427cf794c2467d50e1ae6b7949.png",
+		"skill_icon": "5d3bd4b689787c566897a86b425e9e5149123df2.png",
 		"job_icon": "AST",
 		"level": "62",
 		"classification": "Способность",
@@ -367,7 +367,7 @@
 	"PVE Skill 25": {
 		"name": "Malefic III",
 		"id": 7442,
-		"skill_icon": "4383eddfb0a234ec105f3bdfcc162aa2ff8b37d8.png",
+		"skill_icon": "b1a9eac4e36df41bc621c096cfb001e32a970fd7.png",
 		"job_icon": "AST",
 		"level": "64",
 		"classification": "Заклинание",
@@ -382,7 +382,7 @@
 	"PVE Skill 26": {
 		"name": "Minor Arcana",
 		"id": 37022,
-		"skill_icon": "5f9cec813674a23520286ff23759e752db5499bd.png",
+		"skill_icon": "c853db515158ad161d5ef8b9a84cdc5af02b6850.png",
 		"job_icon": "AST",
 		"level": "70",
 		"classification": "Способность",
@@ -397,7 +397,7 @@
 	"PVE Skill 27": {
 		"name": "Combust III",
 		"id": 16554,
-		"skill_icon": "0f73da17cc2ccea0a36787347d34738d6a97673a.png",
+		"skill_icon": "e349d6ef0e8f566a09bc7c1220876e25707ae721.png",
 		"job_icon": "AST",
 		"level": "72",
 		"classification": "Заклинание",
@@ -412,7 +412,7 @@
 	"PVE Skill 28": {
 		"name": "Malefic IV",
 		"id": 16555,
-		"skill_icon": "0a063c1dba4b21b9f27440a05d707da109b00d15.png",
+		"skill_icon": "ff7d87f8fcd5c702dc0723ba9fb286b2050e968c.png",
 		"job_icon": "AST",
 		"level": "72",
 		"classification": "Заклинание",
@@ -427,7 +427,7 @@
 	"PVE Skill 29": {
 		"name": "Celestial Intersection",
 		"id": 16556,
-		"skill_icon": "2a71645e6880d0bb4b46332fd64cd0756dd3b08f.png",
+		"skill_icon": "5ee8bc24d9a8ee766b7dda50cbcb29be15727990.png",
 		"job_icon": "AST",
 		"level": "74",
 		"classification": "Способность",
@@ -442,7 +442,7 @@
 	"PVE Skill 30": {
 		"name": "Horoscope",
 		"id": 16557,
-		"skill_icon": "c806bf7d70b7343de2de42f47a2bbaa59e8b324e.png",
+		"skill_icon": "4c87d9b89ed28f32863f8c094717d53ceeba741a.png",
 		"job_icon": "AST",
 		"level": "76",
 		"classification": "Способность",
@@ -457,7 +457,7 @@
 	"PVE Skill 31": {
 		"name": "Horoscope",
 		"id": 16557,
-		"skill_icon": "224ca9088106c40e33179fa3fdfcd742104d1891.png",
+		"skill_icon": "304809845293aaad1c232a7d143732b182e34197.png",
 		"job_icon": "AST",
 		"level": "76",
 		"classification": "Способность",
@@ -472,7 +472,7 @@
 	"PVE Skill 32": {
 		"name": "Neutral Sect",
 		"id": 16559,
-		"skill_icon": "8ccf71b513276dce09f58889b5bb8878371b8519.png",
+		"skill_icon": "5a81be793ffaa939b52917ef026f6652a2227498.png",
 		"job_icon": "AST",
 		"level": "80",
 		"classification": "Способность",
@@ -487,7 +487,7 @@
 	"PVE Skill 33": {
 		"name": "Fall Malefic",
 		"id": 25871,
-		"skill_icon": "6f0ba481b923ff8cea8bc37b5c25f9192e494beb.png",
+		"skill_icon": "06b9d2b4c1b2e0aae4f345dfeeaefd76e86ec789.png",
 		"job_icon": "AST",
 		"level": "82",
 		"classification": "Заклинание",
@@ -502,7 +502,7 @@
 	"PVE Skill 34": {
 		"name": "Gravity II",
 		"id": 25872,
-		"skill_icon": "56748917749affb1f286aba23c3a54cc0e5d0156.png",
+		"skill_icon": "7a5cfc1f8baa06ffb818bee6f8cde7cd0db857fa.png",
 		"job_icon": "AST",
 		"level": "82",
 		"classification": "Заклинание",
@@ -517,7 +517,7 @@
 	"PVE Skill 35": {
 		"name": "Exaltation",
 		"id": 25873,
-		"skill_icon": "c4bf5c769353b2ee48cba7af8c64a86f1bb11e7d.png",
+		"skill_icon": "6b48700e107bcfe9620f773da5896b514e89f9a2.png",
 		"job_icon": "AST",
 		"level": "86",
 		"classification": "Способность",
@@ -532,7 +532,7 @@
 	"PVE Skill 36": {
 		"name": "Macrocosmos",
 		"id": 25874,
-		"skill_icon": "1d39637c8a2ed0b39fc54cac5eb718eabc29bc53.png",
+		"skill_icon": "69474c8e5dfbf0236360e4982bed44a0ea9b523f.png",
 		"job_icon": "AST",
 		"level": "90",
 		"classification": "Заклинание",
@@ -547,7 +547,7 @@
 	"PVE Skill 37": {
 		"name": "Microcosmos",
 		"id": 25875,
-		"skill_icon": "03b8b3a806a33ef16f67e6c5c09e8deb6c59d526.png",
+		"skill_icon": "96ad13792128386a54c9a3d5215b0f6bbb0af2aa.png",
 		"job_icon": "AST",
 		"level": "90",
 		"classification": "Способность",
@@ -606,7 +606,7 @@
 	},
 	"Arcana 01": {
 		"name": "The Balance",
-		"skill_icon": "e0c271c023e40dbe891c059a0649384bd8bd9813.png",
+		"skill_icon": "84a1d24b31fad8d635a42725679138891a380389.png",
 		"classification": "Способность",
 		"cast": "Мгновенная",
 		"recast": "1 сек.",
@@ -617,7 +617,7 @@
 	},
 	"Arcana 02": {
 		"name": "The Arrow",
-		"skill_icon": "5ed37e114bdbc3bb017899ccf292c119dff9fc8c.png",
+		"skill_icon": "95ee719b5b94cf10273ef9fc21827c7df45d57ac.png",
 		"classification": "Способность",
 		"cast": "Мгновенная",
 		"recast": "1 сек.",
@@ -628,7 +628,7 @@
 	},
 	"Arcana 03": {
 		"name": "The Spear",
-		"skill_icon": "2058f6ea0446529384c53e230d990cec8cb91877.png",
+		"skill_icon": "b9aa0aa071e7f2153894c59c5505c95572378905.png",
 		"classification": "Способность",
 		"cast": "Мгновенная",
 		"recast": "1 сек.",
@@ -639,7 +639,7 @@
 	},
 	"Arcana 04": {
 		"name": "The Bole",
-		"skill_icon": "61c774c41795b2f62b9da4f3c3caf7668abef559.png",
+		"skill_icon": "15cd4aec7df896b1c1c10069ba807d2ea5aeee59.png",
 		"classification": "Способность",
 		"cast": "Мгновенная",
 		"recast": "1 сек.",
@@ -650,7 +650,7 @@
 	},
 	"Arcana 05": {
 		"name": "The Ewer",
-		"skill_icon": "92c50500729867248fd6e8fc00f7767cffdc2f90.png",
+		"skill_icon": "43a2825d898ea1ec47249261e3d07d261f38a01c.png",
 		"classification": "Способность",
 		"cast": "Мгновенная",
 		"recast": "1 сек.",
@@ -661,7 +661,7 @@
 	},
 	"Arcana 06": {
 		"name": "The Spire",
-		"skill_icon": "423ae76b858935990514ef42b8588d8a782212aa.png",
+		"skill_icon": "a367b1927bdd52461ad5be58631c2df03d7e21ff.png",
 		"classification": "Способность",
 		"cast": "Мгновенная",
 		"recast": "1 сек.",
@@ -672,7 +672,7 @@
 	},
 	"Arcana 07": {
 		"name": "Lord of Crowns",
-		"skill_icon": "723259daf1a4692eba3d085bbd5af39be69b1a93.png",
+		"skill_icon": "186a64e044b7a6781a8c1756d53ff437fd2df3bc.png",
 		"classification": "Способность",
 		"cast": "Мгновенная",
 		"recast": "1 сек.",
@@ -683,7 +683,7 @@
 	},
 	"Arcana 08": {
 		"name": "Lady of Crowns",
-		"skill_icon": "d2e17a98f5db304851aa2f5f8c28a2d589af692a.png",
+		"skill_icon": "8b357cc86628e66d2ff722219a541d075aa67643.png",
 		"classification": "Способность",
 		"cast": "Мгновенная",
 		"recast": "1 сек.",
@@ -752,7 +752,7 @@
 	"Trait 08": {
 		"name": "Minor Arcana Mastery",
 		"id": 631,
-		"skill_icon": "b6a9c01931066dd4d28235ea22c332cb20b7a4a1.png",
+		"skill_icon": "a090c83cbfb2beec994dca8843649936ddf0a42d.png",
 		"job_icon": "AST",
 		"level": "70",
 		"content": "Lord of Crowns может быть нарисована при использовании Astral Draw, а Lady of Crowns - при использовании Umbral Draw."
@@ -776,7 +776,7 @@
 	"Trait 11": {
 		"name": "Enhanced Essential Dignity",
 		"id": 316,
-		"skill_icon": "5e5dc4bdd1316f0b6e37f3e7aef349e7504a0713.png",
+		"skill_icon": "71147ac7d1019955a8347d94d8f419ebac254f88.png",
 		"job_icon": "AST",
 		"level": "78",
 		"content": "Позволяет накапливать заряды для последовательного использования Essential Dignity.<br/>Максимум зарядов: 2"
@@ -800,7 +800,7 @@
 	"Trait 14": {
 		"name": "Enhanced Healing Magic",
 		"id": 499,
-		"skill_icon": "a24e5cd23307348ea0119062908b5153b2b84ca2.png",
+		"skill_icon": "889c5ea6067c8a9f387840a91f54c110ca6f023e.png",
 		"job_icon": "AST",
 		"level": "85",
 		"content": "Увеличивает силу исцеляющих умений Benefic до 500, Helios до 400, Benefic II до 800, Aspected Benefic до 250, эффект периодического лечения Aspected Benefic (regen) до 250, Aspected Helios до 250 и эффект периодического лечения Aspected Helios (regen) до 150."

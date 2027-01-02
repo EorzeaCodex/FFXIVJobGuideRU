@@ -362,7 +362,7 @@
 	"PVE Skill 25": {
 		"name": "Phlegma II",
 		"id": 24307,
-		"skill_icon": "abcef32ec5c7c111d5a2a3569ce427d7fc0a6ede.png",
+		"skill_icon": "f1948c2f7f527f0dab918a0224c6021ff4e808b9.png",
 		"job_icon": "SGE",
 		"level": "72",
 		"classification": "Заклинание",
@@ -377,7 +377,7 @@
 	"PVE Skill 26": {
 		"name": "Eukrasian Dosis II",
 		"id": 24308,
-		"skill_icon": "075562984879d8d32898462a95da91d65e3df88c.png",
+		"skill_icon": "407976b29bc9e0d8cb51ddf0ad5312f90d4bee89.png",
 		"job_icon": "SGE",
 		"level": "72",
 		"classification": "Заклинание",
@@ -392,7 +392,7 @@
 	"PVE Skill 27": {
 		"name": "Rhizomata",
 		"id": 24309,
-		"skill_icon": "d4628890501806f6ebbc3371b1e21ba63e69940c.png",
+		"skill_icon": "de5abe27cae326e6906d5627c6bf02dc4e98cc2b.png",
 		"job_icon": "SGE",
 		"level": "74",
 		"classification": "Способность",
@@ -407,7 +407,7 @@
 	"PVE Skill 28": {
 		"name": "Holos",
 		"id": 24310,
-		"skill_icon": "810d7969914bee1bbf088a70d62d6578a0949f9e.png",
+		"skill_icon": "849030dfa96d3cc4cee84939ef23c0554d9a3821.png",
 		"job_icon": "SGE",
 		"level": "76",
 		"classification": "Способность",
@@ -423,7 +423,7 @@
 		"name": "Panhaima",
 		"id": 24311,
 		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/a59d4620bb6/",
-		"skill_icon": "f7bdefbdd3410f2dd4b5c0f36e74ee72b115ccda.png",
+		"skill_icon": "62887c572b00028c1a9a531420b9e9b545a991b6.png",
 		"job_icon": "SGE",
 		"level": "80",
 		"classification": "Способность",
@@ -438,7 +438,7 @@
 	"PVE Skill 30": {
 		"name": "Dosis III",
 		"id": 24312,
-		"skill_icon": "99b9cce6a42b638d04a03e6e3de38555d333b53b.png",
+		"skill_icon": "fb33abf61a92db08d67e07c031761606961158d7.png",
 		"job_icon": "SGE",
 		"level": "82",
 		"classification": "Заклинание",
@@ -453,7 +453,7 @@
 	"PVE Skill 31": {
 		"name": "Phlegma III",
 		"id": 24313,
-		"skill_icon": "93dc61daa2db9449d34a5198669e59de306451e1.png",
+		"skill_icon": "7a2ab72f418459265a3ab33cb5f73955114ffc72.png",
 		"job_icon": "SGE",
 		"level": "82",
 		"classification": "Заклинание",
@@ -468,7 +468,7 @@
 	"PVE Skill 32": {
 		"name": "Eukrasian Dosis III",
 		"id": 24314,
-		"skill_icon": "7e340f46db9e27a9fd1fcd729d8eaceacf4cfa9f.png",
+		"skill_icon": "2671a79b114893a97f5b09bcf484e7871dd99b9e.png",
 		"job_icon": "SGE",
 		"level": "82",
 		"classification": "Заклинание",
@@ -483,7 +483,7 @@
 	"PVE Skill 33": {
 		"name": "Dyskrasia II",
 		"id": 24315,
-		"skill_icon": "0f71b2b711281a46eb641cb99bbe0f3b9c2e4a0a.png",
+		"skill_icon": "3061c16b09ce276506076a0a2cdf8e87b410778b.png",
 		"job_icon": "SGE",
 		"level": "82",
 		"classification": "Заклинание",
@@ -513,7 +513,7 @@
 	"PVE Skill 35": {
 		"name": "Toxikon II",
 		"id": 24316,
-		"skill_icon": "a5a4b7ed8fbb4d9ac9fbf32fde1784f37367645a.png",
+		"skill_icon": "c5b8440e4fcf071ca470f8ea71f4d7634c2f8763.png",
 		"job_icon": "SGE",
 		"level": "82",
 		"classification": "Заклинание",
@@ -528,7 +528,7 @@
 	"PVE Skill 36": {
 		"name": "Krasis",
 		"id": 24317,
-		"skill_icon": "2ef8237422768324b57e9d244731351fb0eca548.png",
+		"skill_icon": "db444cd7e3849561b5394b75c2e7eaabbdf394e8.png",
 		"job_icon": "SGE",
 		"level": "86",
 		"classification": "Способность",
@@ -543,7 +543,7 @@
 	"PVE Skill 37": {
 		"name": "Pneuma",
 		"id": 24318,
-		"skill_icon": "5ec3407305900508ed6eaea6dba984851b883fe3.png",
+		"skill_icon": "6380ca8ba90f73c92c654a648b26bfab7aa8bd97.png",
 		"job_icon": "SGE",
 		"level": "90",
 		"classification": "Заклинание",
@@ -683,7 +683,7 @@
 	"Trait 11": {
 		"name": "Enhanced Healing Magic",
 		"id": 377,
-		"skill_icon": "a24e5cd23307348ea0119062908b5153b2b84ca2.png",
+		"skill_icon": "889c5ea6067c8a9f387840a91f54c110ca6f023e.png",
 		"job_icon": "SGE",
 		"level": "85",
 		"content": "Увеличивает силу лечения умений Diagnosis до 450 и Kardia до 170. Также увеличивает прочность барьеров, созданных Eukrasian Diagnosis до 180% от восстановленных HP и Eukrasian Prognosis до 320% от восстановленных HP."
