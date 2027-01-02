@@ -127,23 +127,11 @@ $palettes: (
 		box-shadow: 0 8px 24px #0005;
 	}
 	.job_nav_title a, .job_sub_title, .job_hud_title,
-	.guide-sub_title, .guide-about_title, .guide-about_lead,
-	.job_combo_text::after {
+	.guide-sub_title, .guide-about_title, .guide-about_lead {
 		color: var(--accent);
 	}
 	.job_db span { background: #101621eb; }
 
-	.job_tab li.js-tab-trigger {
-		background: #141924;
-		color: var(--secondary);
-		box-shadow: inset 0 0 0 1px var(--soft-divider);
-		&:hover { background: var(--raised); }
-		&.active {
-			color: var(--accent);
-			background: var(--panel);
-			box-shadow: inset 0 3px var(--accent);
-		}
-	}
 	.tab_craft, .tab_gatherer {
 		li.js-tab-trigger.active { background: var(--role-bar); }
 	}
@@ -163,15 +151,6 @@ $palettes: (
 	.job_thead p, .guide-thead p { color: var(--heading); }
 	.job_thead hr { background-color: var(--panel); }
 
-	.job_monkcombo_action {
-		background-color: var(--raised);
-		box-shadow: inset 0 0 0 1px var(--role-base);
-		&_title { background: var(--role-base); }
-		&_effect_title {
-			background: var(--role-bar);
-			color: var(--accent);
-		}
-	}
 	.bluemage-quest_detail, .beastmaster-quest_detail { background: var(--raised); }
 	.bluemage-quest_title, .beastmaster-quest_title { background: var(--notice-bg); }
 	.blu_number, .bst_number {

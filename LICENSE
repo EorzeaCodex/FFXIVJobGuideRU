@@ -1,39 +1,119 @@
-FFXIV JOB GUIDE RU - PROJECT LICENSE
+FFXIV Job Guide RU
 https://github.com/EorzeaCodex/FFXIVJobGuideRU
 
 Copyright (c) 2024 Murakumo-JP, Morriganna Latrial
 
-===============================================================================
-SCOPE OF THIS LICENSE
-===============================================================================
-This repository contains three categories of material, each governed
-separately:
+FFXIV Job Guide RU is a free, unofficial Russian translation of the
+FINAL FANTASY XIV job guides. We run the site without ads or paid access.
+This project is not affiliated with, endorsed by or sponsored by Square Enix.
 
-  A. Original software source code written by the Authors      -> Part 1 (MIT)
-  B. Original translations and documentation by the Authors    -> Part 2 (CC BY-NC-SA 4.0)
-  C. Materials owned by Square Enix and other third parties    -> Part 3 (NOT licensed by the Authors)
 
-"Authors" means the copyright holders named above and, for contributions
-accepted into this repository, the respective contributors (see Part 5).
+Which license applies?
 
-The Authors can only license what they own. Nothing in this file grants any
-right in material owned by someone else.
+Even a single action card on the site has three parts with different terms.
 
--------------------------------------------------------------------------------
-PART 1: SOFTWARE SOURCE CODE (MIT LICENSE)
--------------------------------------------------------------------------------
-This Part applies only to original source code written by the Authors
-(for example: original JavaScript logic, build and development tools, and
-original CSS and HTML written by the Authors).
+  - The code we wrote to display the card is available under MIT.
+  - Our Russian translation of the description is under CC BY-NC-SA 4.0.
+  - Square Enix sets the terms for the original game text and icon.
 
-It does NOT apply to any code, markup, styling, layout, or design that is
-copied or derived from the official Square Enix websites listed in Part 3, or
-to third-party libraries (see Part 6). Rights in those remain with their
-respective owners.
+The same rules apply when these parts share a file. Each author and
+contributor can license only what they own.
+
+
+Code (MIT)
+
+You can use, modify, distribute and sell our original code, including our
+JavaScript, HTML, CSS and development tools. Include the copyright and
+permission notices from the MIT License at the end of this file in all
+copies or substantial portions of the code.
+
+MIT does not cover code, markup, styles, layouts or designs copied or
+adapted from the official Square Enix websites.
+
+
+Translations and documentation (CC BY-NC-SA 4.0)
+
+You can copy and adapt our Russian translations, interface text and original
+documentation, including the README, for non-commercial purposes. This also
+applies to text stored in JSON, XML, HTML or JavaScript.
+
+We consider sales, paid access and use on pages that display ads or earn
+revenue to be commercial uses.
+
+When sharing the material, credit the authors and the project, link to the
+repository and the license, and note any changes you made. Keep existing
+copyright notices and records of earlier changes.
+
+Example credit for an unchanged translation
+
+    Russian translation by Murakumo-JP, Morriganna Latrial
+    FFXIV Job Guide RU — https://github.com/EorzeaCodex/FFXIVJobGuideRU
+    CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+If you share an adaptation, license your contribution under CC BY-NC-SA 4.0,
+a later version of the same license or a license that Creative Commons
+recognizes as compatible.
+
+The full Creative Commons license takes precedence over this summary.
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+
+FINAL FANTASY XIV materials
+
+FINAL FANTASY XIV © SQUARE ENIX
+FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.
+
+Square Enix retains the rights to the original game text, names, descriptions,
+lore, icons, artwork, screenshots and logos. Our licenses grant no rights to
+these materials or to the design, layout and content of the official guides.
+
+https://eu.finalfantasyxiv.com/jobguide/battle
+https://eu.finalfantasyxiv.com/crafting_gathering_guide
+
+We follow the European FINAL FANTASY XIV Materials Usage Policy.
+https://support.eu.square-enix.com/rule.php?id=5383&la=2&tag=authc
+
+If you use Square Enix materials, even in a fork of this project, follow
+the policy for the region where your Square Enix account is registered.
+The European policy limits commercial use and requires a clear, prominent
+“© SQUARE ENIX” notice each time you use the materials.
+
+Square Enix can withdraw permission at any time. We will promptly remove
+materials at the request of Square Enix or its authorized representatives.
+If you redistribute them, please do the same.
+
+
+Other third-party materials
+
+Third-party libraries, fonts, scripts and data retain their own licenses.
+Required notices are in the relevant files or project documentation. If this
+file conflicts with a third party's rights, those rights take precedence for
+that party's materials.
+
+
+Contributions
+
+By submitting a change, you confirm that you have the right to share it.
+Unless you specify otherwise when submitting it, you agree to license your
+original code under MIT and your translations and documentation under
+CC BY-NC-SA 4.0. Only include third-party material you have the right to use.
+
+We credit contributors in the README and the Git history.
+
+
+Warranty and contact
+
+We provide the project as is, without warranties. To the extent allowed by
+law, the authors are not liable for damages arising from its use. If any
+provision is unenforceable, the remaining provisions still apply.
+
+For questions, copyright notices or removal requests, open an issue at
+https://github.com/EorzeaCodex/FFXIVJobGuideRU/issues
+
 
 MIT License
 
-Copyright (c) 2024-2026 Murakumo-JP, Morriganna Latrial
+Copyright (c) 2024-2027 Murakumo-JP, Morriganna Latrial
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -52,114 +132,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-PART 2: TRANSLATIONS AND DOCUMENTATION (CC BY-NC-SA 4.0)
--------------------------------------------------------------------------------
-Scope. The Authors' original contribution to the Russian-language text of this
-project (the Russian wording of translations, localized interface text, and
-original documentation such as the README) is licensed under the Creative
-Commons Attribution-NonCommercial-ShareAlike 4.0 International License
-(CC BY-NC-SA 4.0), regardless of the file format in which it is stored
-(including JSON, XML, or text embedded in HTML and JavaScript files).
-
-Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
-
-What this Part does NOT cover. The underlying source text, names, terminology,
-descriptions, and lore of FINAL FANTASY XIV are owned by Square Enix (Part 3).
-Our translations are derived from that text. The Authors license only their own
-contribution, to the extent they hold rights in it, and this license does not
-and cannot grant any right in the original Square Enix text.
-
-Attribution. If you reuse our translations or documentation as permitted by
-the license, you must:
-  - credit "Murakumo-JP, Morriganna Latrial" and the project "FFXIV Job Guide RU";
-  - provide a link to https://github.com/EorzeaCodex/FFXIVJobGuideRU;
-  - provide a link to the CC BY-NC-SA 4.0 license;
-  - indicate if you made changes.
-
-NonCommercial. You may not use this material for commercial purposes,
-including selling it, placing it behind a paywall, or using it on pages
-that show advertising or earn revenue.
-
-ShareAlike. If you remix, transform, or build upon this material, you must
-distribute your adaptation under CC BY-NC-SA 4.0 or a compatible license.
-
-The summary above is for convenience only; the full license text prevails.
-
--------------------------------------------------------------------------------
-PART 3: SQUARE ENIX AND OTHER THIRD-PARTY MATERIALS (NOT LICENSED BY US)
--------------------------------------------------------------------------------
-FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.
-FINAL FANTASY XIV © SQUARE ENIX
-
-This project is an unofficial, fan-made initiative. It is not affiliated with,
-endorsed by, or sponsored by Square Enix.
-
-The following are the property of Square Enix and are EXCLUDED from Parts 1
-and 2, even where they appear inside files that also contain the Authors'
-work:
-
-  - game text: names and descriptions of jobs, actions, traits, items,
-    and other terms, and lore;
-  - images, icons, screenshots, logos, and other graphic assets;
-  - the design, layout, and content of the official websites on which this project is based:
-      https://eu.finalfantasyxiv.com/jobguide/battle
-      https://eu.finalfantasyxiv.com/crafting_gathering_guide
-
-Square Enix materials are used in this project under the permission granted
-by Square Enix in its European FINAL FANTASY XIV Materials Usage Policy:
-https://support.eu.square-enix.com/rule.php?id=5383&la=2&tag=authc
-(see also the policies for other regions published by Square Enix).
-That permission is limited, non-commercial, and revocable by Square Enix at
-any time. The policy applies independently of this license and requires
-a clear, prominent © SQUARE ENIX notice with every use of the materials.
-
-If you copy, fork, or redistribute this project or any part of it, you are
-responsible for complying with the Square Enix policy applicable to you for
-the Square Enix materials. This license gives you no rights in them.
-
-Removal requests. The Authors will promptly remove any Square Enix material
-at the request of Square Enix or its authorized representatives, and ask
-everyone who redistributes this project to do the same.
-
--------------------------------------------------------------------------------
-PART 4: NON-COMMERCIAL PROJECT
--------------------------------------------------------------------------------
-This project is non-commercial. All content is provided free of charge.
-The Authors do not sell the project, the translations, or any Square Enix
-material, do not run advertising on it, and do not offer paid access to it.
-
--------------------------------------------------------------------------------
-PART 5: CONTRIBUTIONS
--------------------------------------------------------------------------------
-Unless stated otherwise at the time of submission, by submitting a
-contribution (pull request, patch, translation, or text) to this repository,
-you confirm that you have the right to submit it and agree that:
-  - source code you contribute is licensed under Part 1 (MIT);
-  - translations and documentation you contribute are licensed under Part 2 (CC BY-NC-SA 4.0);
-  - you do not contribute material owned by others (including Square Enix
-    material, other than game text and assets already used in this project)
-    without the right to do so.
-
-Contributors are credited in the README and the repository history.
-
--------------------------------------------------------------------------------
-PART 6: THIRD-PARTY COMPONENTS
--------------------------------------------------------------------------------
-Libraries, fonts, scripts, data sources, and other components made by third
-parties remain under their own licenses and are not relicensed by this file.
-Where required, their notices are kept in the corresponding files or listed in
-the repository documentation.
-
--------------------------------------------------------------------------------
-PART 7: GENERAL
--------------------------------------------------------------------------------
-- No warranty. Except for the MIT disclaimer above, all other material is
-  provided "as is", without warranty of any kind, and the Authors are not
-  liable for damages arising from its use.
-- Conflicts. If any term here conflicts with the rights of Square Enix or
-  another rights holder in their own material, their rights prevail for that material.
-- Severability. If a provision is held unenforceable, the remaining provisions stay in effect.
-- Contact. Questions, rights notices, and removal requests: please open an issue at 
-  https://github.com/EorzeaCodex/FFXIVJobGuideRU/issues

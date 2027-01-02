@@ -17,9 +17,7 @@ $images-path: "/Assets/images/";
 			background: var(--#{$type}-color);
 		}
 
-		.job_thead p,
-		.job_combo_title_sequence,
-		.job_combo_title_effect {
+		.job_thead p {
 			background: var(--#{$type}-AltColor);
 		}
 

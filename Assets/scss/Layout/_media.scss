@@ -387,39 +387,8 @@ $two-columns: repeat(2, minmax(0, 1fr));
 			[id] {
 				scroll-margin-top: 54px;
 			}
-			.job_tab li.js-tab-trigger {
-				display: flex;
-				flex: 1;
-				align-items: center;
-				justify-content: center;
-				min-width: 0;
-				min-height: $menu-height;
-				height: auto;
-				font-size: 14px;
-				line-height: 1.3;
-				margin: 0;
-				padding: 4px;
-			}
 		}
 
-		&_tab {
-			display: flex;
-			gap: 4px;
-
-			&::after {
-				display: none;
-			}
-			li img {
-				@include fluid-image;
-			}
-			li.active {
-				box-shadow: inset 0 3px var(--role);
-			}
-			&.tab_craft, &.tab_gatherer {
-				width: 100%;
-				margin: 12px auto;
-			}
-		}
 		&_content_wrapper {
 			margin-bottom: 28px;
 		}
@@ -612,30 +581,6 @@ $two-columns: repeat(2, minmax(0, 1fr));
 }
 
 @mixin diagrams {
-	// Схемы с ветвлениями прокручиваются отдельно от страницы.
-	.job_combo, .job_monkcombo {
-		display: block;
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		margin-inline: 0;
-		padding-bottom: 10px;
-	}
-	.job_combo {
-		> .job_combo_title, > .job_combo_detail {
-			min-width: 920px;
-		}
-		&_text::after {
-			content: "Проведите влево, чтобы увидеть всю схему →";
-			display: block;
-			margin-top: 8px;
-			font-size: 13px;
-			color: var(--role);
-		}
-	}
-	.job_monkcombo_action {
-		min-width: 280px;
-	}
-
 	.job_hud_layout--pve, .job_hud_layout--pvp {
 		width: 100%;
 		table-layout: fixed;

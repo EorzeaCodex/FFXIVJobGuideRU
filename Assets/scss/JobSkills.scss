@@ -214,6 +214,7 @@ body:has(> .job_dps) {
 			width: auto;
 			margin: 0;
 			padding: 11px 16px;
+			text-align: center;
 			color: var(--accent);
 			background: none;
 			font: inherit;
@@ -227,6 +228,7 @@ body:has(> .job_dps) {
 		overflow: hidden;
 	}
 	.job_combo_root {
+		min-height: 124px;
 		background: none;
 		border: 0;
 		margin: 0;
