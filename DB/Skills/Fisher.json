@@ -1,0 +1,491 @@
+{
+	"Gathering Update": "Последнее обновление: 27/06/2024",
+	"Action 01": {
+		"name": "Bait",
+		"skill_icon": "fd681c2a74c01583917e24c512a462d1479a6b17.png",
+		"level": "1",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Позволяет выбрать наживку для рыбной ловли."
+	},
+	"Action 02": {
+		"name": "Cast",
+		"skill_icon": "f4337fd382dfffcbaf2054230462011fe4e0f52a.png",
+		"level": "1",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Позволяет забросить удочку и начать ловить рыбу."
+	},
+	"Action 03": {
+		"name": "Hook",
+		"skill_icon": "b9dd5730a40e8b1f6ed4113ed19e36233c4c48ae.png",
+		"level": "1",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Попытка подсечь рыбу, клюющую на приманку."
+	},
+	"Action 04": {
+		"name": "Quit",
+		"skill_icon": "a2f29602541420df9d5d7e0228bc07b0a814ed7e.png",
+		"level": "1",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Закончить рыбалку и сложить снаряжение."
+	},
+	"Action 05": {
+		"name": "Cast Light",
+		"skill_icon": "2b33e2d95e2ccb7a3f826cafd9c66c328a89fdba.png",
+		"level": "1",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Подсветить кончик удочки."
+	},
+	"Action 06": {
+		"name": "Rest",
+		"skill_icon": "bd437fcf489fc1f5a052b454232a3addc9154bce.png",
+		"level": "1",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Прекращает рыбалку, но держит снаряжение наготове."
+	},
+	"Action 07": {
+		"name": "Chum",
+		"skill_icon": "3e05f0e7b0f57678b8f0f96464258d0692daba7a.png",
+		"level": "5",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "100 GP",
+		"content": "Уменьшает количество времени, в течение которого клюнет следующая рыба.<br/><br/>Отменяет возможность использования текущей рыбы, как наживки (mooching opportunity)."
+	},
+	"Action 08": {
+		"name": "Sneak",
+		"skill_icon": "ae3469559876cb5390f7b94d23649b201984ea6e.png",
+		"level": "8",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Бесшумная походка, позволяет избегать противников на четыре уровня выше персонажа."
+	},
+	"Action 09": {
+		"name": "Patience",
+		"skill_icon": "aba80a61180247b04c144f291367ea4edca17887.png",
+		"level": "15",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "200 GP",
+		"content": "Увеличивает шанс поймать крупную рыбу на 50%, но снижает шанс успешного Hook на 40%.<br/>Продолжительность: 60 сек.<br/><br/>Отменяет возможность использования текущей рыбы, как наживки (mooching opportunity)."
+	},
+	"Action 10": {
+		"name": "Powerful Hookset",
+		"skill_icon": "c6bd7969b9f937b8be12b51a2840dd2f877a27e8.png",
+		"level": "15",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "50 GP",
+		"content": "Отменяет статус Inefficient Hooking. Не действует на некоторых рыб со слабым укусом."
+	},
+	"Action 11": {
+		"name": "Precision Hookset",
+		"skill_icon": "0e2cbefdbf79bf74a0c9c17e44b7294598b07999.png",
+		"level": "15",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "50 GP",
+		"content": "Отменяет статус Inefficient Hooking. Не действует на некоторых рыб с сильным укусом."
+	},
+	"Action 12": {
+		"name": "Thaliak's Favor",
+		"skill_icon": "a12ab8afe2903671f5a87d9e0ed0a70796d14db7.png",
+		"level": "15",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Восстанавливает 150 GP.<br/>Стоимость Angler's Art: 3"
+	},
+	"Action 13": {
+		"name": "Release",
+		"skill_icon": "b798f0513fccba93715c1f147398be94ec19e8e3.png",
+		"level": "22",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Позволяет отпускать рыбу обратно в водоем (включая всю ту рыбу, что впоследствии будет поймана в текущем местоположении персонажа).<br/>Не действует на рыб, которые еще не открыты в Fish Guide."
+	},
+	"Action 14": {
+		"name": "Release List",
+		"skill_icon": "8f4cd976264f43364c4960750fbaf32847e954a2.png",
+		"level": "22",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Позволяет выбирать рыбу, которая будет автоматически отпущена после поимки из текущей лунки.<br/>Настройки сбросятся, если убрать удочку.<br/>Не действует на рыб, которые еще не открыты в Fish Guide."
+	},
+	"Action 15": {
+		"name": "Mooch",
+		"skill_icon": "29a524212811616bcd616f51afd702ac3110e7aa.png",
+		"level": "25",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Использует пойманную определенную крупную рыбу, чтобы привлечь более крупную добычу."
+	},
+	"Action 16": {
+		"name": "Snagging",
+		"skill_icon": "5e3fa943f43aa07bf222222964fb86889017c93d.png",
+		"level": "36",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Добавляет на леску дополнительные крючки, позволяя ловить обычно неуловимую рыбу и предметы."
+	},
+	"Action 17": {
+		"name": "Makeshift Bait",
+		"skill_icon": "3a958ffedd7e8fe49255f02184abcfeb43efc2f9.png",
+		"level": "48",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Позволяет использовать Mooch даже с рыбой среднего размера.<br/>Продолжительность: 145 сек.<br/>Стоимость Angler's Art: 5<br/>Умение не действует на рыбу, пойманную до использования."
+	},
+	"Action 18": {
+		"name": "Collect",
+		"skill_icon": "e8fe00d5992643cc36300bed52ff904f91f2b507.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/a94b1abd066/",
+		"level": "50",
+		"classification": "Cпособность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Позволяет ловить рыбу в качестве collectables предметов."
+	},
+	"Action 19": {
+		"name": "Fish Eyes",
+		"skill_icon": "af8ec82fa8718ed59ec94bdf58a2ffc0ec6e144d.png",
+		"level": "57",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "550 GP",
+		"content": "Открывает пять чувств персонажа к окружающему миру, позволяя обнаружить рыбу в выбранном водоеме без учета времени ее обычной активности.<br/>Не действует на некоторых рыб.<br/>Продолжительность: 60 сек.<br/><br/>Отменяет возможность использования текущей рыбы, как наживки (mooching opportunity)."
+	},
+	"Action 20": {
+		"name": "Patience II",
+		"skill_icon": "8a9ceaa7811a2de7a9bcf5508b08525a3d9dd602.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/4e582b713fa/",
+		"level": "60",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "560 GP",
+		"content": "Увеличивает шанс поймать крупную рыбу на 80%, но снижает шанс успешного Hook на 75%. Также повышается вероятность поимки рыбы среднего размера и большей длины.<br/>Продолжительность: 145 сек.<br/><br/>Отменяет возможность использования текущей рыбы, как наживки (mooching opportunity)."
+	},
+	"Action 21": {
+		"name": "Gig",
+		"skill_icon": "8f70a8e911836c50c12685f15bc381e9c4e81e76.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "61",
+		"classification": "DoL способность",
+		"recast": "1 сек.",
+		"cost": "0 GP",
+		"content": "Попытки поймать рыбу с помощью gig, увеличивают настороженность (wariness) других рыб поблизости.<br/>Если поймать больше рыбы за одну попытку, настороженность (wariness) увеличивается медленнее."
+	},
+	"Action 22": {
+		"name": "Mooch II",
+		"skill_icon": "a7c39361660d714a1e8e9f56e2b39fcce0585507.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/97710910082/",
+		"level": "63",
+		"classification": "DoL способность",
+		"recast": "180 сек.",
+		"cost": "100 GP",
+		"content": "Использует определенную рыбу среднего размера, насаженную на крючок, чтобы привлечь еще более крупную добычу.<br/>Продолжительность: 15 сек. после поимки рыбы."
+	},
+	"Action 23": {
+		"name": "Veteran Trade",
+		"skill_icon": "152463324ee309758d6b1390b812b61ce1ed7ae2.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "63",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "200 GP",
+		"content": "Предотвращает повторное появление той же рыбы, которая только что была поймана. Не действует на некоторых рыб."
+	},
+	"Action 24": {
+		"name": "Vital Sight",
+		"skill_icon": "575e681e28b0a85c5227c4e9d8b90fdfc52b5afa.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "64",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Обостряет зрение, облегчая поиск рыбы.<br/>Стоимость Angler's Art: 2<br/>Эффект заканчивается, когда персонаж заканчиваете spearfishing в текущем месте."
+	},
+	"Action 25": {
+		"name": "Double Hook",
+		"skill_icon": "482579008323667631dd8898ecfb16fd5af65282.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/991ed168b84/",
+		"level": "65",
+		"classification": "DoL способность",
+		"recast": "-",
+		"cost": "400 GP",
+		"content": "Позволяет поймать две или более рыб за один бросок. Улов определяется типом рыбы и рейтингом сбора (gathering rating).<br/>Некоторые рыбы не могут быть пойманы в двойном экземпляре."
+	},
+	"Action 26": {
+		"name": "Salvage",
+		"skill_icon": "3ff1b8895d43285be25f82cb1c9eb58ad55cd8ac.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "67",
+		"classification": "Cпособность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Позволяет иногда обнаруживать карты сокровищ (treasure maps) во время spearfishing."
+	},
+	"Action 27": {
+		"name": "Nature's Bounty",
+		"skill_icon": "f90f019f91f0e2f81b1599a687b430132dc0179d.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "69",
+		"classification": "DoL cпособность",
+		"recast": "-",
+		"cost": "100 GP",
+		"content": "Увеличивает шанс поймать крупную рыбу во время следующей попытки spearfishing.<br/>Шанс выудить крупную рыбу увеличивается в зависимости от рейтинга восприятия (perception rating) персонажа."
+	},
+	"Action 28": {
+		"name": "Surface Slap",
+		"skill_icon": "c59960289cfdb2727bfa0ed770d49936e89c2083.png",
+		"level": "71",
+		"classification": "DoL cпособность",
+		"recast": "-",
+		"cost": "200 GP",
+		"content": "Предотвращает возможность выловить ту же рыбы, которая только что была поймана. Не действует на некоторых рыб.<br/>Продолжительность: 15 сек. после поимки рыбы<br/>Эффект заканчивается после подсечки рыбы. Отменяет возможность использования текущей рыбы, как наживки (mooching opportunity).<br/>Заменяет эффект Identical Cast при использовании."
+	},
+	"Action 29": {
+		"name": "Baited Breath",
+		"skill_icon": "a3860cb03787ae75eed25e9b51ec4b893d8cd40a.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "75",
+		"classification": "DoL cпособность",
+		"recast": "-",
+		"cost": "300 GP",
+		"content": "Позволяет персонажу задержать дыхание, что снижает настороженность (wariness) ближайших рыб.<br/>Не может быть использовано, если настороженность (wariness) превышает определенный порог."
+	},
+	"Action 30": {
+		"name": "Identical Cast",
+		"skill_icon": "63bdf6ff7a3babb965606cd2f67baeb7db706eaa.png",
+		"level": "79",
+		"classification": "DoL cпособность",
+		"recast": "-",
+		"cost": "350 GP",
+		"content": "Гарантирует возможность выловить ту же рыбы, которая только что была поймана. Не действует на некоторых рыб.<br/>Продолжительность: 15 сек. после поимки рыбы<br/>Эффект заканчивается после подсечки рыбы и не может быть использован для последующих забросов.<br/>Отменяет возможность использования текущей рыбы, как наживки (mooching opportunity).<br/>Эффект отменяется, если та же рыба не может быть поймана в текущем месте ловли.<br/>Заменяет эффект Surface Slap при использовании."
+	},
+	"Action 31": {
+		"name": "Prize Catch",
+		"skill_icon": "275640f02ffaa816ea638afbc327ce02f9c4f080.png",
+		"level": "81",
+		"classification": "DoL cпособность",
+		"recast": "-",
+		"cost": "200 GP",
+		"content": "Гарантирует, что следующий улов будет рыбой большого размера.<br/>Эффект заканчивается после подсечки рыбы. Отменяет возможность использования текущей рыбы, как наживки (mooching opportunity)."
+	},
+	"Action 32": {
+		"name": "Electric Current",
+		"skill_icon": "5f1af60c435f951d45e5f00f92b7c887ca13d52d.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "85",
+		"classification": "DoL cпособность",
+		"recast": "1.5 сек.",
+		"cost": "0 GP",
+		"content": "Электризует воду и захватывает всех рыб, находящихся в поле зрения персонажа.<br/>С увеличением количества пойманных рыб повышается настороженность (wariness) других рыб поблизости.<br/>Для выполнения требуется шкала улова (catch counter) равная 10. Может быть выполнено только один раз за попытку spearfishing."
+	},
+	"Action 33": {
+		"name": "Triple Hook",
+		"skill_icon": "e4181dae3323cfdd2d6a4b82dddc910a7cf843f2.png",
+		"level": "90",
+		"classification": "DoL cпособность",
+		"recast": "-",
+		"cost": "700 GP",
+		"content": "Поймайте три или более рыб за один бросок. Улов зависит от вида рыбы и рейтинга сбора (gathering rating). Некоторые рыбы не могут быть пойманы в тройном экземпляре."
+	},
+	"Action 34": {
+		"name": "Spareful Hand",
+		"skill_icon": "6e70a78ba36b5d9accef550d3d0c38cb1bb907e5.png",
+		"level": "91",
+		"classification": "DoL cпособность",
+		"recast": "-",
+		"cost": "100 GP",
+		"content": "Сохраняет некоторых крупных рыб в качестве приманки для последующего использования.<br/>Swimbait можно использовать в качестве приманки до тех пор, пока персонаж остается в текущем месте ловли.<br/>Swimbait можно использовать даже после умений, отменяющих mooching рыбы.<br/>Не может быть использовано под действием эффекта Surface Slap или Identical Cast."
+	},
+	"Action 35": {
+		"name": "Big-game Fishing",
+		"skill_icon": "1c39fc9822bb7142d212dd54f75c649f85ec8b4e.png",
+		"level": "95",
+		"classification": "DoL cпособность",
+		"recast": "-",
+		"cost": "0 GP",
+		"content": "Увеличивает вероятность того, что следующая пойманная рыба будет особенно крупной.<br/>Шанс поймать особенно крупный экземпляр увеличивается в зависимости от perception rating персонажа.<br/>Стоимость Angler's Art: 2<br/><br/>Отменяет возможность использовать mooching."
+	},
+	"Action 36": {
+		"name": "Ambitious Lure",
+		"skill_icon": "938745795fd402d99f672fdde8f22d9dcf09868f.png",
+		"level": "100",
+		"classification": "DoL cпособность",
+		"recast": "2.5 сек.",
+		"cost": "10 GP",
+		"content": "Привлекает крупную рыбу (large-sized fish) и увеличивает шансы на ее поимку. Иногда гарантирует, что персонаж поймает крупную рыбу.<br/>Можно использовать до 3 раз во время рыбалки, каждое использование увеличивает эффективность и стоимость GP.<br/>Может также привлекать редкие виды рыб. Можно также использовать с рыбой, пойманной с помощью Powerful Hookset.<br/>Первое использование: 10 GP<br/>Второе использование: 20 GP<br/>Третье использование: 30 GP"
+	},
+	"Action 37": {
+		"name": "Modest Lure",
+		"skill_icon": "ce6df1ffdd5b814bd4bc3d1808a5eee6dd93f0e0.png",
+		"level": "100",
+		"classification": "DoL cпособность",
+		"recast": "2.5 сек.",
+		"cost": "10 GP",
+		"content": "Привлекает мелкую рыбу (small-sized fish) и увеличивает шансы на ее поимку. Время от времени гарантирует, что персонаж поймает небольшую рыбу.<br/>Можно использовать до 3 раз во время рыбалки, каждое использование увеличивает эффективность и стоимость GP.<br/>Может также привлекать редкие виды рыб. Можно также использовать с рыбой, пойманной с помощью Precision Hookset.<br/>Первое использование: 10 GP<br/>Второе использование: 20 GP<br/>Третье использование: 30 GP"
+	},
+	"Gatherer Role 01": {
+		"name": "Fathom",
+		"skill_icon": "68490f3bd447580d8137d6c5edc9ecc1d71db7c9.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "61",
+		"classification": "Способность",
+		"recast": "-",
+		"content": "Исследует воду, чтобы найти teeming waters. Умение активируется автоматически, как только персонаж сменит класс на рыбака (Fisher)."
+	},
+	"Gatherer Role 02": {
+		"name": "Shark Eye",
+		"skill_icon": "7206c5e8d059382332918d315cacb3ba5aa50afb.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "61",
+		"classification": "Способность",
+		"recast": "20 сек.",
+		"content": "Позволяет персонажу обнаружить teeming waters, а также отображает на миникарте направление до ближайшей точки сбора в пределах зоны действия умения.<br/>Можно использовать только при активном умении Fathom.<br/>Продолжительность: 15 сек."
+	},
+	"Gatherer Role 03": {
+		"name": "Shark Eye II",
+		"skill_icon": "296aa9d79ea3fc9ad21f6b0d7acac040de405374.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "65",
+		"classification": "Способность",
+		"recast": "20 сек.",
+		"content": "Позволяет персонажу обнаружить teeming waters высокого уровня.<br/>А также отображает на миникарте направление до ближайшей точки сбора в пределах зоны действия умения. Можно использовать только при активном умении Fathom.<br/>Продолжительность: 15 сек."
+	},
+	"Gatherer Role 04": {
+		"name": "Truth of Oceans",
+		"skill_icon": "9c9335a0451dd8d49ce79665e917fbfb5ce48dd2.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "65",
+		"classification": "Способность",
+		"recast": "-",
+		"content": "Отображает на миникарте местоположение неизвестных, легендарных и скрытые swimming shadows."
+	},
+	"Gatherer Traits 01": {
+		"name": "Gulleye",
+		"skill_icon": "c6f96e5d2ac7d009c2fec626076804d4973a7a58.png",
+		"level": "15",
+		"content": "Позволяет находить места для рыбной ловли того же уровня или ниже уровня персонажа."
+	},
+	"Gatherer Traits 02": {
+		"name": "Angler's Art",
+		"skill_icon": "bb485e771867a2048df33320984e3e14e6dbf88b.png",
+		"level": "15",
+		"content": "Поимка крупной рыбы может дать стак Angler's Art.<br/>Максимум стаков: 10<br/>Шанс получения эффекта Angler's Art различается для обычной и подводной рыбалки."
+	},
+	"Gatherer Traits 03": {
+		"name": "Auto Sneak",
+		"skill_icon": "817625cdf89d9712de6756471c75cbb0c6a42bba.png",
+		"level": "27",
+		"content": "Автоматически активирует эффект Sneak при смене класса на рыбака.<br/>Эффект также автоматически активируется при смене области.<br/>Sneak не будет автоматически активирован в зонах, где это умение не может быть использовано."
+	},
+	"Gatherer Traits 04": {
+		"name": "Dunefishing",
+		"skill_icon": "83d3cf691cde50f17703cc905fd870b3e7e358af.png",
+		"level": "35",
+		"content": "Позволяет вылавливать рыбу в песках пустыни."
+	},
+	"Gatherer Traits 05": {
+		"name": "Double Mooching",
+		"skill_icon": "79aefac1611c3eaca901dd1187e96d57c950ae57.png",
+		"level": "40",
+		"content": "Позволяет применить умение mooch к рыбе, пойманой с помощью этого умения."
+	},
+	"Gatherer Traits 06": {
+		"name": "Skyfishing",
+		"skill_icon": "340db9b2fc0c9b7ae6e50015690aac257b2e54b7.png",
+		"level": "45",
+		"content": "Позволяет вылавливать рыбу в облаках."
+	},
+	"Gatherer Traits 07": {
+		"name": "Fisher's Instinct",
+		"skill_icon": "5e7bdb8a4fb04812d970bbf7baac7dc153ce08fe.png",
+		"level": "50",
+		"content": "Когда персонаж ловит определенную рыбу, находясь под эффектом Fisher Intuition или Spearfisher Intuition, сбрасывается длительность эффекта.<br/>Шанс срабатывания этого эффекта различен для разных рыб."
+	},
+	"Gatherer Traits 08": {
+		"name": "Cloudfishing",
+		"skill_icon": "eb511f24471ca8efeb794c0a5f8c2d1184faae97.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/b1a601213ce/",
+		"level": "53",
+		"content": "Позволяет вылавливать рыбу на парящих островах."
+	},
+	"Gatherer Traits 09": {
+		"name": "Hellfishing",
+		"skill_icon": "dcc607b88241758d82d9f7498ac7d71586545a38.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/49976e9e6ab/",
+		"level": "55",
+		"content": "Позволяет вылавливать рыбу в магме."
+	},
+	"Gatherer Traits 10": {
+		"name": "Aetherfishing",
+		"skill_icon": "4c657c6f921e72bf23e826be1cf2af50fc5599b9.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/1457665ba30/",
+		"level": "58",
+		"content": "Позволяет вылавливать рыбу в эфирохимических (aetherochemical) бассейнах."
+	},
+	"Gatherer Traits 11": {
+		"name": "Auto Fathom",
+		"skill_icon": "c3dd824bd200a77636557990a83d5d86ceb1a07a.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "61",
+		"content": "Автоматически активирует умение Fathom при смене класса на рыбака."
+	},
+	"Gatherer Traits 12": {
+		"name": "Saltfishing",
+		"skill_icon": "c04cabe73728385a9d401a4918ce0a46ea6b46aa.png",
+		"level": "68",
+		"content": "Позволяет вылавливать рыбу в соленых озерах."
+	},
+	"Gatherer Traits 13": {
+		"name": "Enhanced GP Regeneration",
+		"skill_icon": "828d88691d2f270cc86c643ddc1fb85c7844556e.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/ec5ce24881e/",
+		"level": "70",
+		"content": "Повышает базовую скорость регенерации GP на один."
+	},
+	"Gatherer Traits 14": {
+		"name": "One with the Ocean",
+		"skill_icon": "60c33f1ede3e7b97f208e8bb663da45c9347af51.png",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/569821285da/",
+		"level": "70",
+		"content": "Автоматически активирует умение Truth of Oceans при смене класса на рыбака."
+	},
+	"Gatherer Traits 15": {
+		"name": "Enhanced GP Regeneration II",
+		"skill_icon": "5fd7a8d9f0fb0946c1d301dc6e123b71264a6bb2.png",
+		"level": "80",
+		"content": "Повышает базовую скорость регенерации GP на два."
+	},
+	"Gatherer Traits 16": {
+		"name": "Enhanced GP Regeneration III",
+		"skill_icon": "04136f08633b591a5ff03f0ddb164f5581ef3777.png",
+		"level": "83",
+		"content": "Повышает базовую скорость регенерации GP на три."
+	},
+	"Gatherer Traits 17": {
+		"name": "Starfishing",
+		"skill_icon": "97ee823eddcd75b86359c544c04538223491fff6.png",
+		"level": "89",
+		"content": "Позволяет вылавливать рыбу в космосе."
+	}
+}

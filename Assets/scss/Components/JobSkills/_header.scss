@@ -1,0 +1,300 @@
+@use "sass:string";
+@use "sass:math";
+@use "cards" as *;
+
+// Ширина надписи без прозрачного поля справа в исходных PNG (480 × 72).
+@each $code, $width in (
+	PLD: 52%, WAR: 55%, DRK: 83%, GNB: 79%,
+	WHM: 82%, SCH: 53%, AST: 82%, SGE: 31%,
+	MNK: 38%, DRG: 57%, NIN: 36%, SAM: 55%, RPR: 47%, VPR: 36%,
+	BRD: 34%, MCH: 67%, DNC: 48%,
+	BLM: 78%, SMN: 66%, RDM: 65%, PCT: 83%, BLU: 66%, BST: 86%,
+	CRP: 69%, BSM: 74%, ARM: 59%, GSM: 68%, LTW: 95%, WVR: 51%, ALC: 69%, CUL: 74%,
+	MIN: 42%, BTN: 60%, FSH: 43%
+) {
+	##{$code} .hero {
+		--job-art: url("/Assets/images/JobHaider/haider_#{string.to-lower-case($code)}.jpg");
+		--title-width: #{$width};
+		--image-width: #{math.div(100%, $width) * 100%};
+	}
+}
+
+.hero {
+	--gilt: #f0d39a;
+	--hero-base: #101c34;
+	--hero-shade: #10203cef;
+	--hero-mobile: #10203ce0;
+	--hero-fade: #112544d6;
+	position: relative;
+	isolation: isolate;
+	color: white;
+	background: var(--hero-base);
+	box-shadow: 0 3px 12px #02091322;
+
+	&::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 auto;
+		max-width: 1920px;
+		margin: auto;
+		height: min(100%, 530px);
+		background:
+			linear-gradient(0deg, var(--hero-base), transparent 30%),
+			linear-gradient(90deg, var(--hero-base), var(--hero-shade) 22%, var(--hero-fade) 39%, transparent 62%, transparent 83%, var(--hero-base)),
+			var(--job-art) 46% top / cover no-repeat;
+	}
+	:focus-visible { outline-color: var(--gilt); }
+}
+
+.job_healer .hero {
+	--hero-base: #102820;
+	--hero-shade: #102e25ef;
+	--hero-mobile: #102e25e0;
+	--hero-fade: #173c2ed6;
+	.job-role { color: #b6e8ca; }
+	.job-story { background: #071d1699; color: #eaf5ee; }
+	.job-quests a:not(:first-child) { background: #1b4033e6; }
+}
+
+.job_bst_color .hero {
+	--hero-base: #0e2029;
+	--hero-shade: #0c2831ef;
+	--hero-mobile: #0c2831e0;
+	--hero-fade: #113b45d6;
+	.job-role { color: #a4e8df; }
+	.job-story { background: #071d2399; color: #eaf5f3; }
+}
+
+.job_dps .hero {
+	--hero-base: #2b141b;
+	--hero-shade: #381821ef;
+	--hero-mobile: #381821e0;
+	--hero-fade: #411e29d6;
+	.job-role { color: #ffc4bb; }
+	.job-story { background: #210f16a6; color: #fff1ee; }
+	.job-quests a:not(:first-child) { background: #48232ce6; }
+}
+
+.job-intro {
+	container-type: inline-size;
+	width: min(54%, 560px);
+	padding: 8px 0 24px;
+}
+.job-heading {
+	display: grid;
+	// Длинная роль занимает свою ширину, а надпись профессии уменьшается.
+	grid-template-columns: minmax(0, min(var(--title-width), 100% - var(--role-space, 88px))) minmax(max-content, 1fr);
+	&.job-ranged, .job-limited & { --role-space: 196px; }
+	width: min(480px, 100%);
+	aspect-ratio: 480 / 72;
+	align-items: center;
+	> img {
+		grid-area: 1 / 1;
+		display: block;
+		width: var(--image-width);
+		max-width: none;
+		height: auto;
+		margin-left: calc(var(--image-width) * -.025);
+	}
+}
+.job-info {
+	grid-area: 1 / 2;
+	display: grid;
+	white-space: nowrap;
+	align-content: center;
+	gap: 5px;
+	height: 78%;
+	margin-left: 14px;
+	padding-left: 12px;
+	border-left: 1px solid #f0d39a99;
+	line-height: 1.1;
+	text-shadow: 0 1px 4px #071834;
+}
+.job-code {
+	@include row(8px);
+	color: var(--gilt);
+	font-size: 20px;
+	letter-spacing: .1em;
+	small {
+		line-height: 1.1;
+		font-size: 11px;
+		letter-spacing: .03em;
+		padding: 2px 6px;
+		border: 1px solid #f0d39a66;
+		border-radius: 5px;
+		white-space: nowrap;
+	}
+}
+.job-role {
+	@include row(5px);
+	color: #c1d9ff;
+	font-size: 14px;
+	font-weight: 600;
+}
+.job-story {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	height: calc(6lh + 80px);
+	overflow-y: auto;
+	margin-block: 12px;
+	padding: 14px 18px;
+	color: #edf2fb;
+	font-size: 14px;
+	line-height: 1.5;
+	background: #09142794;
+	border: 1px solid #d5e4ff24;
+	border-radius: 10px;
+	backdrop-filter: blur(5px);
+	> p { flex: none; }
+	p + p { margin-top: 8px; }
+}
+.job-story-text {
+	width: 100%;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 6;
+	overflow: hidden;
+	@media (max-width: $phone) { -webkit-line-clamp: 4; }
+}
+.job-story-toggle {
+	flex: none;
+	padding: 6px 0;
+	margin: auto 0 -6px;
+	border: 0;
+	background: none;
+	color: var(--gilt);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	&::after {
+		content: "";
+		display: inline-block;
+		width: 6px;
+		height: 6px;
+		margin-left: 9px;
+		border: solid currentColor;
+		border-width: 0 1.5px 1.5px 0;
+		transform: translateY(-1px) rotate(-45deg);
+	}
+	&:hover { color: white; }
+}
+html {
+	scrollbar-gutter: stable;
+	&:has(.job-story-dialog[open]) { overflow: hidden; }
+}
+.job-story-dialog {
+	width: min(580px, 92vw);
+	max-height: 80dvh;
+	margin: auto;
+	padding: 0;
+	background: #15223a;
+	color: #edf2fb;
+	border: 1px solid #465b7b;
+	border-radius: 13px;
+	box-shadow: 0 16px 70px #0006;
+	font: 15px/1.6 "Segoe UI", "Noto Sans", sans-serif;
+	&[open] { display: flex; flex-direction: column; }
+	&::backdrop { background: #070e1dbf; backdrop-filter: blur(5px); }
+	.story-heading {
+		@include row;
+		justify-content: space-between;
+		padding: 10px 16px 10px 22px;
+		border-bottom: 1px solid #344763;
+		background: #1c304d;
+	}
+	h2 { color: #f0d39a; font-size: 19px; }
+	button {
+		font: 24px/36px sans-serif;
+		width: 36px;
+		color: inherit;
+		background: transparent;
+		border: 0;
+		border-radius: 7px;
+		cursor: pointer;
+		&:hover { background: #fff1; }
+	}
+	.story-body {
+		padding: 18px 22px;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		p + p { margin-top: 12px; }
+	}
+}
+.job-quests {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 10px;
+	a {
+		@include row(8px);
+		padding: 7px 10px;
+		font-size: 14px;
+		line-height: 1.35;
+		// В узкой колонке название требуемого класса может занять две строки.
+		@container (width < 550px) { min-height: calc(2lh + 16px); }
+		font-weight: 600;
+		color: #f0f4fc;
+		background: #1c304de6;
+		border: 1px solid #c6dcff42;
+		border-radius: 9px;
+		box-shadow: 0 3px 8px #07152a33;
+		&:first-child {
+			color: #ffe3ab;
+			border-color: #dbb87880;
+			background: linear-gradient(105deg, #403744, #2a2936);
+		}
+		&:hover { border-color: currentColor; text-decoration: none; }
+	}
+	img { flex: none; }
+}
+
+@media (width < $stack) {
+	.hero::before {
+		height: 260px;
+		background-position: center, center, 55% top;
+		background-image:
+			linear-gradient(0deg, var(--hero-base) 2%, transparent 50%),
+			linear-gradient(90deg, var(--hero-base) 4%, var(--hero-mobile) 31%, transparent 85%),
+			var(--job-art);
+	}
+	.job-intro { width: 100%; padding: 18px 0 22px; }
+	.job-heading {
+		aspect-ratio: auto;
+		grid-template-columns: min(var(--title-width), 57%, 282px) 1fr;
+		grid-template-rows: min(72px, 15cqi) auto;
+		row-gap: 6px;
+	}
+	.job-info {
+		grid-area: 2 / 1 / 3 / -1;
+		justify-self: start;
+		height: auto;
+		padding: 0;
+		margin: 0;
+		border: 0;
+		text-shadow: 0 1px 3px #071d16, 0 0 6px #071d16;
+	}
+	.job-story { margin-top: 32px; }
+}
+@media (max-width: $phone) {
+	.hero::before {
+		height: 212px;
+	}
+	.job-heading { filter: drop-shadow(0 1px 4px #071834); }
+	.job-code { font-size: clamp(14px, 4vw, 18px); line-height: 20px; }
+	.job-role {
+		gap: 3px;
+		font-size: 12px;
+		img { width: clamp(14px, 4vw, 16px); height: auto; }
+	}
+	.job-story { height: calc(4lh + 76px); padding: 12px; }
+	.job-quests {
+		gap: 8px;
+		a {
+			min-height: 70px;
+			padding-inline: 7px;
+			font-size: 13px;
+			&:only-child { grid-column: 1 / -1; justify-content: center; }
+		}
+	}
+}

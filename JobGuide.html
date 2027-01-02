@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="ru">
 	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta charset="UTF-8" />
 		<title>Job Guide | FFXIV RU</title>
 		<link rel="canonical" href="https://ff14jobguide.ru/JobGuide" />
-		<link rel="shortcut icon" type="image/png" sizes="16x16" href="/Assets/images/icon/icon-16x16.png" />
 		<link rel="shortcut icon" type="image/png" sizes="32x32" href="/Assets/images/icon/icon-32x32.png" />
 		<link rel="shortcut icon" type="image/png" sizes="48x48" href="/Assets/images/icon/icon-48x48.png" />
-		<link rel="shortcut icon" type="image/png" sizes="64x64" href="/Assets/images/icon/icon-64x64.png" />
 		<link rel="shortcut icon" type="image/png" sizes="128x128" href="/Assets/images/icon/icon-128x128.png" />
 		<link rel="manifest" href="/manifest.json" />
 		<!-- Open Graph Meta -->
@@ -16,11 +15,11 @@
 		<meta property="og:description" content="Описание классовых умений Final Fantasy XIV на русском языке" />
 		<meta property="og:url" content="https://ff14jobguide.ru/JobGuide" />
 		<meta property="og:image" content="https://ff14jobguide.ru/Assets/images/git-preview.png" />
-		<meta name="theme-color" content="#732828" />
+		<meta name="theme-color" content="#172439" />
 		<meta name="description" content="Описание классовых умений Final Fantasy XIV на русском языке" />
 		<!-- Styles and Script -->
 		<link rel="stylesheet" href="/Assets/css/style.min.css" />
-		<script type="text/javascript" src="/Assets/js/jquery.min.js"></script>
+		<link rel="stylesheet" href="/Assets/css/JobDirectory.min.css?v=2" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y6M41KEYQX"></script>
 		<script>
@@ -41,342 +40,275 @@
 			</div>
 			<div class="loader-text">Загрузка...</div>
 		</div>
-		<div class="jobguide job_main">
-			<!-- header -->
-			<header class="jobguide_header job--DoWDoM">
-				<div class="jobguide_header_inner">
-					<div class="jobguide_name">
-						<a href="/" class="job_header_guide_top"><span>На главную</span></a>
-					</div>
-					<div class="link_info">
-						<div class="link_btn">
-							<a href="https://discord.gg/5RmsfZGFMu">
-								<img src="/Assets/images/svg/discord.svg" alt="discord" />
-								<span>Discord</span>
-							</a>
-						</div>
-						<!-- <div class="link_btn">
-							<a href="https://boosty.to/murakumo">
-								<img src="/Assets/images/svg/boosty.svg" alt="boosty" />
-								<span>Boosty</span>
-							</a>
-						</div> -->
-						<div class="link_btn">
-							<a href="https://github.com/Murakumo-JP/FFXIVJobGuideRU">
-								<img src="/Assets/images/svg/github.svg" alt="github" />
-								<span>GitHub</span>
-							</a>
-						</div>
-						<div class="link_btn">
-							<span class="link_update"></span>
-						</div>
-					</div>
-					<h1>
-						<img src="/Assets/images/DoWDoM/JobGuideRU.png" />
-					</h1>
-				</div>
-			</header>
-			<div class="jobguide_catch">
-				<p>Овладейте разнообразными умениями и переломите ход битвы!</p>
+		<header class="battle-banner">
+			<div class="frame utilities">
+				<div class="brand"><img src="/Assets/images/icon/icon-48x48.png" alt="" />FFXIV Job Guide RU</div>
+				<a href="/" class="home-link" aria-label="На главную" title="На главную"><img src="/Assets/images/svg/home.svg" alt="" /></a>
+				<a href="https://discord.gg/5RmsfZGFMu" aria-label="Discord"><img src="/Assets/images/svg/discord.svg" alt="" /><span>Discord</span></a>
+				<a href="https://github.com/EorzeaCodex/FFXIVJobGuideRU" aria-label="GitHub"><img src="/Assets/images/svg/github.svg" alt="" /><span>GitHub</span></a>
 			</div>
-			<!-- Content -->
-			<div class="jobguide_content">
-				<p class="jobguide_text">
-					В FINAL FANTASY XIV при достижении классом определенного уровня открывается доступ к одной или нескольким профессиям.
-					<br />
-					Чтобы подробнее узнать о классах и профессиях, познакомиться с их активыми и пассивными умениями, изучите разделы ниже.
-				</p>
-				<p class="jobguide_text">
-					При переводе на русский язык были использованы следующие термины:
-					<br />
-					- Weaponskill — Боевой навык
-					<br />
-					- Ability — Способность
-					<br />
-					- Spell — Заклинание
-					<br />
-					<br />
-					Термином "умение" объединены все указанные выше термины.
-					<br />
-					Термин "potency" переведен как "сила атаки".
-					<br />
-					Когда имеется в виду именно атрибут силы, в скобках оставлено оригинальное наименование (Strength).
-					<br />
-					Если в описании какого-либо умения указан элемент стихии либо явно указано, что атака "нестихийная", то такая атака является магической.
-					<br />
-					В других случаях - физической.
-				</p>
-				<div class="warn_info"></div>
-				<p class="info_pop">
-					Перевод выполнен Seiffear и
-					<a target="_blank" href="https://github.com/Morriganna">Morriganna Latrial</a>
-					.
-					<br />
-					Предложения, вопросы и замечания направляйте в Discord: morriganna
-					<br />
-					Большая благодарность всем, кто помогал с данным проектом.
-					<br />
-					Отдельное спасибо: Rei Eltrei,
-					<a target="_blank" href="https://www.twitch.tv/budan_poly">Budanochka Poly</a>
-					,
-					<a target="_blank" href="https://www.twitch.tv/gella_zenhat">Gella Zenhat</a>
-					, Kaka Demon, Ken Zattano и Schmelvin Dotan.
-					<br />
-					Перевод выполнен на основе информации с сайта
-					<a href="https://eu.finalfantasyxiv.com/jobguide/battle/">Job Guide</a>
-				</p>
-				<div class="search-container">
-					<h2>
-						<img src="/Assets/images/main/Search.png" />
-						Поиск по умениям
-					</h2>
-					<div class="search_block">
-						<input type="text" id="search" placeholder="Введите название умения..." class="search-input" />
-						<ul id="results" class="search-results"></ul>
-					</div>
+			<h1><img src="/Assets/images/DoWDoM/JobGuideRU.png" width="960" height="244" alt="Справочник профессий — Описание умений" /></h1>
+		</header>
+		<nav class="catalog-nav skill-panel" aria-label="Справочник профессий">
+			<div class="frame">
+				<a href="#jobs" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Профессии</a>
+				<a href="#reference"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>Термины</a>
+				<a href="#translation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v1m-1 3h1v6m-2 0h4"/></svg>О переводе</a>
+				<a class="patch" target="_blank" rel="noopener" hidden></a>
+			</div>
+		</nav>
+		<main class="frame">
+			<div class="warn_info"></div>
+			<div class="guide-search" role="search">
+				<div class="guide-search-field">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+					<button type="button" class="finder-job" hidden></button>
+					<input type="search" class="search-input" id="search" autocomplete="off" spellcheck="false" placeholder="Умение, профессия или номер" aria-label="Поиск по умению, профессии или номеру заклинания" aria-controls="results" />
+					<kbd>Ctrl K</kbd>
+					<span class="finder-count" role="status"></span>
+					<div class="finder-modes" role="group" aria-label="Режим"></div>
+					<button type="button" class="guide-search-toggle" aria-controls="guide-search-panel" aria-expanded="false" aria-label="Развернуть поиск"></button>
 				</div>
-				<div class="jobguide_flex">
-					<!-- Tank -->
-					<div class="jobguide_tank">
-						<h2>
-							<img src="/Assets/images/main/Tank.png" width="32" height="32" />
-							Tank
-						</h2>
-						<div class="jobguide_tank_list">
-							<p>
-								Танки, обладающие высоким показателем HP и умениями, основанными на защите, служат щитом группы.
-								<br />
-								Они умеют удержать внимание врага и принять на себя удары противников, защищая всю группу.
-							</p>
-							<ul>
-								<li>
-									<a href="/Page/PLD">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/PLD.png" />
-										Paladin (PLD)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/WAR">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/WAR.png" />
-										Warrior (WAR)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/DRK">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/DRK.png" />
-										Dark Knight (DRK)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/GNB">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/GNB.png" />
-										Gunbreaker (GNB)
-									</a>
-								</li>
-							</ul>
-						</div>
-					</div>
-					<!-- Healer -->
-					<div class="jobguide_healer">
-						<h2>
-							<img src="/Assets/images/main/Healer.png" width="32" height="32" />
-							Healer
-						</h2>
-						<div class="jobguide_healer_list">
-							<p>
-								Целители (хилеры, хилы) используют умения, восстанавливающие HP группы.
-								<br />
-								Они могут помочь снизить входящий урон, снять отрицательные эффекты и даже вернуть к жизни павших союзников.
-							</p>
-							<ul>
-								<li>
-									<a href="/Page/WHM">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/WHM.png" />
-										White Mage (WHM)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/SCH">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/SCH.png" />
-										Scholar (SCH)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/AST">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/AST.png" />
-										Astrologian (AST)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/SGE">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/SGE.png" />
-										Sage (SGE)
-									</a>
-								</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-				<div class="jobguide__dps">
-					<h2>
-						<img src="/Assets/images/main/DPS.png" width="32" height="32" />
-						DPS
-					</h2>
-					<!-- Melee DPS -->
-					<div class="jobguide_dps">
-						<h3>
-							<img src="/Assets/images/main/MeleeDPS.png" width="32" height="32" />
-							Melee DPS
-						</h3>
-						<div class="jobguide_dps_list">
-							<p>
-								Мили DPS атакуют врага на ближней дистанции.
-								<br />
-								Они ориентированы на использование комбо и позиции относительно врага для нанесения максимального урона.
-							</p>
-							<ul>
-								<li>
-									<a href="/Page/MNK">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/MNK.png" />
-										Monk (MNK)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/DRG">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/DRG.png" />
-										Dragoon (DRG)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/NIN">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/NIN.png" />
-										Ninja (NIN)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/SAM">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/SAM.png" />
-										Samurai (SAM)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/RPR">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/RPR.png" />
-										Reaper (RPR)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/VPR">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/VPR.png" />
-										Viper (VPR)
-									</a>
-								</li>
-							</ul>
-						</div>
-						<!-- Limited Job -->
-						<h3>
-							<img src="/Assets/images/main/MagicalRangedDPS.png" width="32" height="32" />
-							Limited Job
-						</h3>
-						<div class="jobguide_dps_list">
-							<p>Профессии, ориентированные на соло геймплей.</p>
-							<ul>
-								<li>
-									<a href="/Page/BLU">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/BLU.png" />
-										Blue Mage (BLU)
-									</a>
-								</li>
-								<li id="job_none">
-									<a href="/Page/#">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/BST.png" />
-										Beastmaster (BST)
-									</a>
-								</li>
-							</ul>
-						</div>
-					</div>
-					<!-- Magical DPS -->
-					<div class="jobguide_dps">
-						<!-- Physical Ranged DPS -->
-						<h3>
-							<img src="/Assets/images/main/PhysicalRangedDPS.png" width="32" height="32" />
-							Physical Ranged DPS
-						</h3>
-						<div class="jobguide_dps_list">
-							<p>
-								Physical Ranged DPS наносят непрерывный урон на расстоянии.
-								<br />
-								А также оказывают поддержку сопартийцам различными усилениями.
-							</p>
-							<ul>
-								<li>
-									<a href="/Page/BRD">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/BRD.png" />
-										Bard (BRD)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/MCH">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/MCH.png" />
-										Machinist (MCH)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/DNC">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/DNC.png" />
-										Dancer (DNC)
-									</a>
-								</li>
-							</ul>
-						</div>
-						<!-- Magical Ranged DPS -->
-						<h3>
-							<img src="/Assets/images/main/MagicalRangedDPS.png" width="32" height="32" />
-							Magical Ranged DPS
-						</h3>
-						<div class="jobguide_dps_list">
-							<p>
-								Magical Ranged DPS атакуют врагов, используя различные тайные искусства.
-								<br />
-								Их передвижения ограничены во время применения заклинаний, но они наносят очень высокий урон.
-							</p>
-							<ul>
-								<li>
-									<a href="/Page/BLM">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/BLM.png" />
-										Black Mage (BLM)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/SMN">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/SMN.png" />
-										Summoner (SMN)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/RDM">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/RDM.png" />
-										Red Mage (RDM)
-									</a>
-								</li>
-								<li>
-									<a href="/Page/PCT">
-										<img class="job_img" src="/Assets/images/DoWDoM/Job/PCT.png" />
-										Pictomancer (PCT)
-									</a>
-								</li>
-							</ul>
-						</div>
+				<div id="guide-search-panel" hidden>
+					<ul class="finder-list" id="results"></ul>
+					<div class="finder-footer">
+						<span><kbd>↑</kbd> <kbd>↓</kbd> <span class="finder-horizontal"><kbd>←</kbd> <kbd>→</kbd> </span>Выбрать</span>
+						<span><kbd>Enter</kbd> Открыть</span>
+						<span><kbd>Esc</kbd> Свернуть</span>
+						<span class="finder-feedback" role="status"></span>
 					</div>
 				</div>
 			</div>
-		</div>
+
+			<div id="jobs" class="directory">
+				<section class="role-sheet tank">
+					<h2><img src="/Assets/images/main/Tank.png" width="28" height="28" alt="" />Tank</h2>
+					<p>Танки, обладающие высоким показателем HP и умениями, основанными на защите, служат щитом группы. Они умеют удержать внимание врага и принять на себя удары противников, защищая всю группу.</p>
+					<ul>
+						<li>
+							<a class="profession" href="/Page/PLD" data-code="PLD">
+								<img src="/Assets/images/DoWDoM/Job/PLD.png" width="40" height="40" alt="" />
+								<span>Paladin<small>PLD</small></span>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/WAR" data-code="WAR">
+								<img src="/Assets/images/DoWDoM/Job/WAR.png" width="40" height="40" alt="" />
+								<span>Warrior<small>WAR</small></span>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/DRK" data-code="DRK">
+								<img src="/Assets/images/DoWDoM/Job/DRK.png" width="40" height="40" alt="" />
+								<span>Dark Knight<small>DRK</small></span>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/GNB" data-code="GNB">
+								<img src="/Assets/images/DoWDoM/Job/GNB.png" width="40" height="40" alt="" />
+								<span>Gunbreaker<small>GNB</small></span>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+							</a>
+						</li>
+					</ul>
+				</section>
+				<section class="role-sheet healer">
+					<h2><img src="/Assets/images/main/Healer.png" width="28" height="28" alt="" />Healer</h2>
+					<p>Целители (хилеры, хилы) используют умения, восстанавливающие HP группы. Они могут помочь снизить входящий урон, снять отрицательные эффекты и даже вернуть к жизни павших союзников.</p>
+					<ul>
+						<li>
+							<a class="profession" href="/Page/WHM" data-code="WHM">
+								<img src="/Assets/images/DoWDoM/Job/WHM.png" width="40" height="40" alt="" />
+								<span>White Mage<small>WHM</small></span>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/SCH" data-code="SCH">
+								<img src="/Assets/images/DoWDoM/Job/SCH.png" width="40" height="40" alt="" />
+								<span>Scholar<small>SCH</small></span>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/AST" data-code="AST">
+								<img src="/Assets/images/DoWDoM/Job/AST.png" width="40" height="40" alt="" />
+								<span>Astrologian<small>AST</small></span>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+							</a>
+						</li>
+						<li>
+							<a class="profession" href="/Page/SGE" data-code="SGE">
+								<img src="/Assets/images/DoWDoM/Job/SGE.png" width="40" height="40" alt="" />
+								<span>Sage<small>SGE</small></span>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+							</a>
+						</li>
+					</ul>
+				</section>
+				<section class="role-sheet dps">
+					<h2><img src="/Assets/images/main/DPS.png" width="28" height="28" alt="" />DPS</h2>
+					<div>
+						<h3 id="melee"><img src="/Assets/images/main/MeleeDPS.png" width="28" height="28" alt="" />Melee DPS</h3>
+						<p>Мили DPS атакуют врага на ближней дистанции. Они ориентированы на использование комбо и позиции относительно врага для нанесения максимального урона.</p>
+						<div class="dps-lists">
+							<ul aria-labelledby="melee">
+								<li>
+									<a class="profession" href="/Page/MNK" data-code="MNK">
+										<img src="/Assets/images/DoWDoM/Job/MNK.png" width="40" height="40" alt="" />
+										<span>Monk<small>MNK</small></span>
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</a>
+								</li>
+								<li>
+									<a class="profession" href="/Page/DRG" data-code="DRG">
+										<img src="/Assets/images/DoWDoM/Job/DRG.png" width="40" height="40" alt="" />
+										<span>Dragoon<small>DRG</small></span>
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</a>
+								</li>
+								<li>
+									<a class="profession" href="/Page/NIN" data-code="NIN">
+										<img src="/Assets/images/DoWDoM/Job/NIN.png" width="40" height="40" alt="" />
+										<span>Ninja<small>NIN</small></span>
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</a>
+								</li>
+								<li>
+									<a class="profession" href="/Page/SAM" data-code="SAM">
+										<img src="/Assets/images/DoWDoM/Job/SAM.png" width="40" height="40" alt="" />
+										<span>Samurai<small>SAM</small></span>
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</a>
+								</li>
+								<li>
+									<a class="profession" href="/Page/RPR" data-code="RPR">
+										<img src="/Assets/images/DoWDoM/Job/RPR.png" width="40" height="40" alt="" />
+										<span>Reaper<small>RPR</small></span>
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</a>
+								</li>
+								<li>
+									<a class="profession" href="/Page/VPR" data-code="VPR">
+										<img src="/Assets/images/DoWDoM/Job/VPR.png" width="40" height="40" alt="" />
+										<span>Viper<small>VPR</small></span>
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</a>
+								</li>
+							</ul>
+							<section class="discipline">
+								<h3><img src="/Assets/images/main/DPS.png" width="28" height="28" alt="" />Limited Job</h3>
+								<p>Профессии, ориентированные на соло геймплей.</p>
+								<ul>
+									<li>
+										<a class="profession" href="/Page/BLU" data-code="BLU">
+											<img src="/Assets/images/DoWDoM/Job/BLU.png" width="40" height="40" alt="" />
+											<span>Blue Mage<small>BLU</small></span>
+											<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+										</a>
+									</li>
+									<li>
+										<a class="profession" href="/Page/BST" data-code="BST">
+											<img src="/Assets/images/DoWDoM/Job/BST.png" width="40" height="40" alt="" />
+											<span>Beastmaster<small>BST</small></span>
+											<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+										</a>
+									</li>
+								</ul>
+							</section>
+						</div>
+					</div>
+					<div>
+						<h3 id="physical"><img src="/Assets/images/main/PhysicalRangedDPS.png" width="28" height="28" alt="" />Physical Ranged DPS</h3>
+						<p>Physical Ranged DPS наносят непрерывный урон на расстоянии. А также оказывают поддержку сопартийцам различными усилениями.</p>
+						<div class="dps-lists">
+							<ul aria-labelledby="physical">
+								<li>
+									<a class="profession" href="/Page/BRD" data-code="BRD">
+										<img src="/Assets/images/DoWDoM/Job/BRD.png" width="40" height="40" alt="" />
+										<span>Bard<small>BRD</small></span>
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</a>
+								</li>
+								<li>
+									<a class="profession" href="/Page/MCH" data-code="MCH">
+										<img src="/Assets/images/DoWDoM/Job/MCH.png" width="40" height="40" alt="" />
+										<span>Machinist<small>MCH</small></span>
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</a>
+								</li>
+								<li>
+									<a class="profession" href="/Page/DNC" data-code="DNC">
+										<img src="/Assets/images/DoWDoM/Job/DNC.png" width="40" height="40" alt="" />
+										<span>Dancer<small>DNC</small></span>
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+									</a>
+								</li>
+							</ul>
+							<section class="discipline">
+								<h3><img src="/Assets/images/main/MagicalRangedDPS.png" width="28" height="28" alt="" />Magical Ranged DPS</h3>
+								<p>Magical Ranged DPS атакуют врагов, используя различные тайные искусства. Их передвижения ограничены во время применения заклинаний, но они наносят очень высокий урон.</p>
+								<ul>
+									<li>
+										<a class="profession" href="/Page/BLM" data-code="BLM">
+											<img src="/Assets/images/DoWDoM/Job/BLM.png" width="40" height="40" alt="" />
+											<span>Black Mage<small>BLM</small></span>
+											<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+										</a>
+									</li>
+									<li>
+										<a class="profession" href="/Page/SMN" data-code="SMN">
+											<img src="/Assets/images/DoWDoM/Job/SMN.png" width="40" height="40" alt="" />
+											<span>Summoner<small>SMN</small></span>
+											<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+										</a>
+									</li>
+									<li>
+										<a class="profession" href="/Page/RDM" data-code="RDM">
+											<img src="/Assets/images/DoWDoM/Job/RDM.png" width="40" height="40" alt="" />
+											<span>Red Mage<small>RDM</small></span>
+											<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+										</a>
+									</li>
+									<li>
+										<a class="profession" href="/Page/PCT" data-code="PCT">
+											<img src="/Assets/images/DoWDoM/Job/PCT.png" width="40" height="40" alt="" />
+											<span>Pictomancer<small>PCT</small></span>
+											<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+										</a>
+									</li>
+								</ul>
+							</section>
+						</div>
+					</div>
+				</section>
+			</div>
+			<div id="reference" class="reading">
+				<p>В FINAL FANTASY XIV при достижении классом определенного уровня открывается доступ к одной или нескольким профессиям. Чтобы подробнее узнать о классах и профессиях, познакомиться с их активными и пассивными умениями, изучите разделы ниже.</p>
+				<h2>Термины</h2>
+				<dl>
+					<div><dt>Weaponskill</dt><dd>Боевой навык</dd></div>
+					<div><dt>Ability</dt><dd>Способность</dd></div>
+					<div><dt>Spell</dt><dd>Заклинание</dd></div>
+				</dl>
+				<p>Термином "умение" объединены все указанные выше термины. Термин "potency" переведен как "сила атаки". Когда имеется в виду именно атрибут силы, в скобках оставлено оригинальное наименование (Strength). Если в описании какого-либо умения указан элемент стихии либо явно указано, что атака "нестихийная", то такая атака является магической. В других случаях - физической.</p>
+			</div>
+			<div id="translation" class="reading">
+				<h2>О переводе</h2>
+				<section>
+					<p>За перевод отвечает <a target="_blank" rel="noopener" href="https://github.com/Morriganna">Morriganna Latrial</a>.</p>
+					<p>Предложения, вопросы и замечания направляйте в Discord: morriganna</p>
+					<p>Благодарим всех, кто помогал проекту. Отдельное спасибо Seiffear, Rei Eltrei, <a target="_blank" rel="noopener" href="https://www.twitch.tv/budan_poly">Budanochka Poly</a>, <a target="_blank" rel="noopener" href="https://www.twitch.tv/gella_zenhat">Gella Zenhat</a>, Kaka Demon, Ken Zattano и Schmelvin Dotan.</p>
+					<p>Перевод выполнен на основе информации с сайта <a href="https://eu.finalfantasyxiv.com/jobguide/battle/">Job Guide</a>.</p>
+				</section>
+			</div>
+		</main>
 		<div class="footer_info"></div>
-		<div class="nome_app_top">
-			<a class="app_top"><img src="/Assets/images/svg/arrow-up.svg" /></a>
-		</div>
+		<div class="nome_app_top"><a class="app_top"><img src="/Assets/images/svg/arrow-up.svg" alt="" /></a></div>
+		<script type="module" src="/Assets/js/main.js?v=5"></script>
+		<script type="module" src="/Assets/js/core.js?v=2"></script>
 	</body>
-	<!--- Script --->
-	<script type="text/javascript" src="/Assets/js/main.js"></script>
 </html>

@@ -1,0 +1,449 @@
+{
+	"Craft Update": "Последнее обновление: 24/03/2025",
+	"Action 01": {
+		"name": "Basic Synthesis",
+		"skill_icon": {
+			"CRP": "31ae55de70a0c613eb44194cc1c3de24c3168f1b.png",
+			"BSM": "e82aa0c3c989ea86415bf8e0c5173bcd4dc3b8a1.png",
+			"ARM": "63113f843fb58b54c69291f4cc9bd5a69ff83b27.png",
+			"GSM": "ebaa723dc51a31bc1d99d55322b39636dcea2249.png",
+			"LTW": "b69dcbd8fe1648ac8ff847bc54dbb296b3356b88.png",
+			"WVR": "c77913fa2538eacb3c33d2f3b552168b9c8139c1.png",
+			"ALC": "9638a7157d02f606c83ea1df4dc409d93d63e129.png",
+			"CUL": "45df6bf623b39effd68259c61234c8e000389e7a.png"
+		},
+		"level": "1",
+		"cost": "0 CP",
+		"content": "Пополняет шкалу progress.<br/>Эффективность: 120%<br/>Шанс успеха: 100%"
+	},
+	"Action 02": {
+		"name": "Basic Touch",
+		"skill_icon": {
+			"CRP": "1df0bdb528deeb565b88d883ff40f3b623c317f2.png",
+			"BSM": "e8ebd1c4e09b16234081af3cac7dca077c16e979.png",
+			"ARM": "3301668eb409696ce16b93446e780f5481b6c673.png",
+			"GSM": "016475d9c2de1793497e577fa3984c4b708a64a9.png",
+			"LTW": "48784bdfc41a174306b48294f402e03e984675b7.png",
+			"WVR": "87fa98a1a82612002c2a605f412538799d8a8320.png",
+			"ALC": "712c453f628f0f11f1099ee5657448268f3243d5.png",
+			"CUL": "6fa4d0192032a24c846dcf5c33de7c2a53160632.png"
+		},
+		"level": "5",
+		"cost": "18 CP",
+		"content": "Пополняет шкалу quality.<br/>Эффективность: 100%<br/>Шанс успеха: 100%"
+	},
+	"Action 03": {
+		"name": "Master's Mend",
+		"skill_icon": "7a6e3016516f17f8448a6e498d719d9a629132c2.png",
+		"level": "7",
+		"cost": "88 CP",
+		"content": "Восстанавливает durability предмета на 30."
+	},
+	"Action 04": {
+		"name": "Hasty Touch",
+		"skill_icon": "3a94ef1d7e03a9305348a85d9e15fe81e0bf8101.png",
+		"level": "9",
+		"cost": "0 CP",
+		"content": "Пополняет шкалу quality, без затрат CP.<br/>Эффективность: 100%<br/>Шанс успеха: 60%<br/>Дополнительный эффект: накладывает эффект Expedience на 1 шаг"
+	},
+	"Action 05": {
+		"name": "Rapid Synthesis",
+		"skill_icon": "366888861aded57e7c5d0be6a881ff95628e70f8.png",
+		"level": "9",
+		"cost": "0 CP",
+		"content": "Пополняет шкалу quality.<br/>Эффективность: 500%<br/>Шанс успеха: 50%"
+	},
+	"Action 06": {
+		"name": "Observe",
+		"skill_icon": "f836e4f0d0cc465765f841a983333da849e1adf8.png",
+		"level": "13",
+		"cost": "7 CP",
+		"content": "Бездействовать в течении одного шага."
+	},
+	"Action 07": {
+		"name": "Tricks of the Trade",
+		"skill_icon": "89cbbb0387755b0d3a4e19df880500e12f8b2de5.png",
+		"level": "13",
+		"cost": "0 CP",
+		"content": "Восстанавливает 20 CP.<br/><br/>Доступно только при состоянии материала Good или Excellent."
+	},
+	"Action 08": {
+		"name": "Waste Not",
+		"skill_icon": "3f9761ef6289782bb1d443defb0150a46f31dbf2.png",
+		"level": "15",
+		"cost": "56 CP",
+		"content": "Снижает потерю durability на 50% в течение следующих четырех шагов."
+	},
+	"Action 09": {
+		"name": "Veneration",
+		"skill_icon": "e8170cbb615812e9040b0ea84891baa1e1f0c9d0.png",
+		"level": "15",
+		"cost": "18 CP",
+		"content": "Повышает эффективность умения Synthesis на 50 % в течение следующих четырех шагов."
+	},
+	"Action 10": {
+		"name": "Standard Touch",
+		"skill_icon": {
+			"CRP": "c509a625bf60a2d7afc1fa692671838d9ef932c8.png",
+			"BSM": "8f93cf540fdf5089c2bdc8662760bef12dde2980.png",
+			"ARM": "27d0c1d9622e545ccf5c688b28380bd39e1e5ad0.png",
+			"GSM": "779a2adc6ecc0c84a3359d97bd39eb4acab9ab9e.png",
+			"LTW": "05d4fc24af2e73e82edb50ff901e2f015c42a3ad.png",
+			"WVR": "bf3a36214234f84c1376a19cb3060b55abc50e0d.png",
+			"ALC": "5c32e643511db3f5303d6bd6b36b130ae84dfb00.png",
+			"CUL": "538f377dffac8080b97afcaae67bb44738eb1a58.png"
+		},
+		"level": "18",
+		"cost": "32 CP",
+		"content": "Пополняет шкалу quality.<br/>Эффективность: 125%<br/>Шанс успеха: 100%<br/>Комбо умение: Basic Touch<br/>Комбо бонус: стоимость СР снижается до 18"
+	},
+	"Action 11": {
+		"name": "Great Strides",
+		"skill_icon": "7cd9d969cae34494a6ff064133440a7beada1052.png",
+		"level": "21",
+		"cost": "32 CP",
+		"content": "Повышает эффективность следующего умения категории Touch на 100%. Эффект действует в течение трех шагов."
+	},
+	"Action 12": {
+		"name": "Innovation",
+		"skill_icon": "51378b857194f528ed1e7c4e79402a7bf2439238.png",
+		"level": "26",
+		"cost": "18 CP",
+		"content": "Повышает эффективность умений категории Touch на 50% в течение следующих четырех шагов."
+	},
+	"Action 13": {
+		"name": "Final Appraisal",
+		"skill_icon": "f2e8f53c4030e1dccc3492c14bd542a4ed371cd7.png",
+		"level": "42",
+		"cost": "1 CP",
+		"content": "Оставит шкалу progress с незаполненной на одно очко.<br/>Эффект действует в течение пяти шагов."
+	},
+	"Action 14": {
+		"name": "Waste Not II",
+		"skill_icon": "2c42b975cba99ec2ec4493bc9a330ddc8701e0cb.png",
+		"level": "47",
+		"cost": "98 CP",
+		"content": "Снижает потерю durability на 50% в течение следующих восьми шагов."
+	},
+	"Action 15": {
+		"name": "Byregot's Blessing",
+		"skill_icon": "76c633ecbac7d65d377a3ee49da2fcd8a65c3117.png",
+		"level": "50",
+		"cost": "24 CP",
+		"content": "Пополняет шкалу quality. Эффект Inner Quiet заканчивается после использования.<br/>Эффективность: 100% плюс 20% за каждый стак Inner Quiet, максимум 300%.<br/>Шанс успеха: 100%<br/>Требует как минимум один стак эффекта Inner Quiet для использования."
+	},
+	"Action 16": {
+		"name": "Precise Touch",
+		"skill_icon": {
+			"CRP": "fd9e37631406c4565dcd461c1e72ae228ee3fd5a.png",
+			"BSM": "edbb9f57cb4010ce3d58ec9015ebae586ca0e003.png",
+			"ARM": "734a21415e29d305edec059077fa9fd51bfe4b4d.png",
+			"GSM": "c22758c06b07507d221443391c5f1a8e162b662c.png",
+			"LTW": "1f9ab861f477c9c7b0bb761e1db93ee814b3b194.png",
+			"WVR": "6ecff68fc367c1bc389315e2e44c9b0519b43ea4.png",
+			"ALC": "2d68c2f6ce6a83d3e5845e87412bc4e2b957a223.png",
+			"CUL": "45c45bc237da3597c0e01378c46d316b5ba73b8e.png"
+		},
+		"level": "53",
+		"cost": "18 CP",
+		"content": "Пополняет шкалу quality.<br/>Дополнительный эффект: увеличивает количество стаков эффекта Inner Quiet на один (вплоть до 10).<br/>Эффективность: 150%<br/>Шанс успеха: 100%<br/><br/>Доступно только когда состояние материала Good или Excellent."
+	},
+	"Action 17": {
+		"name": "Muscle Memory",
+		"skill_icon": "2c0fe62fa6a612e41e1fa2feee81a1d70064c9c6.png",
+		"level": "54",
+		"cost": "6 CP",
+		"content": "Пополняет шкалу progress.<br/>Эффективность: 300%<br/>Шанс успеха: 100%<br/>Дополнительный эффект: эффективность следующего умения категории Synthesis увеличивается на 100%.<br/><br/>Может использоваться только на первом шаге.<br/>Дополнительный эффект действует в течение пяти шагов."
+	},
+	"Action 18": {
+		"name": "Careful Synthesis",
+		"skill_icon": "3a0e7e9c6948c7ad72b584143de9c9885b40d809.png",
+		"level": "62",
+		"cost": "7 CP",
+		"content": "Пополняет шкалу progress.<br/>Эффективность: 180%<br/>Шанс успеха: 100%"
+	},
+	"Action 19": {
+		"name": "Manipulation",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/b572f8d00fd/",
+		"skill_icon": "06b24a8cd2bff608daa6a471b0161db406b0f069.png",
+		"level": "65",
+		"cost": "96 CP",
+		"content": "Восстанавливает 5 очков durability после каждого шага в течение следующих восьми шагов."
+	},
+	"Action 20": {
+		"name": "Prudent Touch",
+		"skill_icon": {
+			"CRP": "a2cb5157ebde0d5ed28f7e430ebad90f551a4d1b.png",
+			"BSM": "dca907c6696a901cf3bd997cd7726aaf6de87819.png",
+			"ARM": "6aef0edf3069aa53869e6ec92c4ca6a97bfd1342.png",
+			"GSM": "1b395f57c3eef04406229edd43e677eed0dbd330.png",
+			"LTW": "af8beb31ba4a1e2f0179091090a32724f0c8f8e8.png",
+			"WVR": "eca4bfa8620aab1094c15cda284e930fd87a2f53.png",
+			"ALC": "4057bcc45b4d1b9d92c727332d2567f078b6e3b5.png",
+			"CUL": "8a9bcb795bd310fff19cf9864d675cf74be9ab90.png"
+		},
+		"level": "66",
+		"cost": "25 CP",
+		"content": "Заполняет шкалу quality. Расход durability при использовании умения снижен на 50%.<br/>Эффективность: 100%<br/>Шанс успеха: 100%<br/><br/>Недоступно, когда активны эффекты Waste Not или Waste Not II."
+	},
+	"Action 21": {
+		"name": "Advanced Touch",
+		"skill_icon": {
+			"CRP": "8b684ba079c3312e89d76c3525e911fc45ad349b.png",
+			"BSM": "acd7a16d76fe166a9e961ad60b484ad564aa1e25.png",
+			"ARM": "42e5d59503f4a31d8b0e06468918e027b97a5741.png",
+			"GSM": "14f4cc0146af474d417245b9f01f704b65750054.png",
+			"LTW": "77b23ff9cebb6e221a36a9fe76af630356f15d15.png",
+			"WVR": "1c689a146058f5ba90931a0b44f4bdfe11b0fc10.png",
+			"ALC": "5e172d99cffc84b2a4d7b9be9accb080555c610b.png",
+			"CUL": "a50604f36fa22d44a94265e7f9ef4f4ae188dcbd.png"
+		},
+		"level": "68",
+		"cost": "46 CP",
+		"content": "Пополняет шкалу quality.<br/>Эффективность: 150%<br/>Шанс успеха: 100%<br/>Комбо умение: Standard Touch или Observe<br/>Комбо бонус: стоимость CP снижена до 18"
+	},
+	"Action 22": {
+		"name": "Reflect",
+		"skill_icon": "d3b4e698287b601a142533eae9856bec9102841c.png",
+		"level": "69",
+		"cost": "6 CP",
+		"content": "Пополняет шкалу quality.<br/>Эффективность: 300%<br/>Шанс успеха: 100%<br/>Дополнительный эффект: увеличивает количество стаков эффекта Inner Quiet на один (вплоть до 10).<br/>Может использоваться только на первом шаге."
+	},
+	"Action 23": {
+		"name": "Preparatory Touch",
+		"skill_icon": {
+			"CRP": "4ca622d849d0d476fb39d0ed751f0fb08c03d023.png",
+			"BSM": "19936048edabf663831de774ff2942d3eea53c00.png",
+			"ARM": "796779b2b670dc9e7fd3e5cb7f05f87bf68056fb.png",
+			"GSM": "feb0722d02a14eea417f814ff414542b822f6534.png",
+			"LTW": "00957413f4ce922de57aaf9dd1093caa81fad9c8.png",
+			"WVR": "db167d81d62ebdc05f04254dadb6b04c79902553.png",
+			"ALC": "fe4a42b424e9d26d431d32a255ebdd63129dba76.png",
+			"CUL": "6488e1fc5b61c5c0c6d200afe4511b1e31692b67.png"
+		},
+		"level": "71",
+		"cost": "40 CP",
+		"content": "Заполняет шкалу quality. Расход durability на использование умения повышен на 100%.<br/>Дополнительный эффект: увеличивает количество стаков эффекта Inner Quiet на один (вплоть до 10).<br/>Эффективность: 200%<br/>Шанс успеха: 100%<br/>Стоимость durability: 20"
+	},
+	"Action 24": {
+		"name": "Groundwork",
+		"skill_icon": {
+			"CRP": "2ba6c2d8541bbd16b48034b755ec042ccb13e132.png",
+			"BSM": "65444c106693b68ffa2dbb4b8d5f2c16f6ba39af.png",
+			"ARM": "baad9808bc98a4d7b73c3c21df28a495064f780f.png",
+			"GSM": "6e1caf698ba7bf5c75c90205ecef1d81f6ee56bd.png",
+			"LTW": "bc1dd703e1f9a6597ebb37df008ecee79ec5fe86.png",
+			"WVR": "ff2543658b4887d54e623bc72a05b994d10de69b.png",
+			"ALC": "9e96cf58d58c06f6ee0553c9048097e19178adb6.png",
+			"CUL": "b1455f62dba7087b17718223c7edfc4b3bb5ba1b.png"
+		},
+		"level": "72",
+		"cost": "18 CP",
+		"content": "Заполняет шкалу progress.<br/>Расход durability на использование умения повышен на 100%.<br/>Эффективность: 360%<br/>Шанс успеха: 100%<br/>Стоимость durability: 20"
+	},
+	"Action 25": {
+		"name": "Delicate Synthesis",
+		"skill_icon": {
+			"CRP": "a8217fb7166de38d482f8b9731127d11f87aa505.png",
+			"BSM": "9754025ba0ab59e706b5f464096b2c9981e56b1b.png",
+			"ARM": "f18fa690ad1111c9482281dbc9d846fe19ee1f73.png",
+			"GSM": "e9a67a9b72a8dd420aeacee500bc352f1db5ef56.png",
+			"LTW": "bf6dcdc99db781badae2edffb5b362f6f0cd1ffa.png",
+			"WVR": "59b8870a16055c856ad07f91a246c813a266b1bc.png",
+			"ALC": "2f4dd44d858fe2e9f6b868c6621b605bc8550e48.png",
+			"CUL": "d24e945d5c26cd9c021f88417d6d694b6c15f0c4.png"
+		},
+		"level": "76",
+		"cost": "32 CP",
+		"content": "Заполняет обе шкалы progress и quality одновременно.<br/>Эффективность умения Synthesis Action: 150%<br/>Эффективность умения Touch: 100%<br/>Шанс успеха: 100%"
+	},
+	"Action 26": {
+		"name": "Intensive Synthesis",
+		"skill_icon": {
+			"CRP": "e580cf12cced63432f190810877ce400bff94b4d.png",
+			"BSM": "a39318e9f569a362ec31aaf6a441a5ca68b77432.png",
+			"ARM": "917e69884bab5d1a83442e8cf561b2882c0bbc96.png",
+			"GSM": "8065beea34a466280c680f1aa059f607027cf8a7.png",
+			"LTW": "159f3a7dde52c810447a4ab3bb58d3c4483a0266.png",
+			"WVR": "9d2c7bb4869c38620fa95db9f7a4332fb8dcb6bc.png",
+			"ALC": "b4cd673bd30c597b1ab2611407d87bd014d9b173.png",
+			"CUL": "fbec4d63bdf056f551a90b59fbebf8c5c04b7b9c.png"
+		},
+		"level": "78",
+		"cost": "6 CP",
+		"content": "Пополняет шкалу progress.<br/>Эффективность: 400%<br/>Шанс успеха: 100%<br/>Доступно только, когда состояние материала Good или Excellent."
+	},
+	"Action 27": {
+		"name": "Trained Eye",
+		"skill_icon": "10c8ac4e3a9855706634189e9a1c86c9349606d9.png",
+		"level": "80",
+		"cost": "250 CP",
+		"content": "Пополняет шкалу quality на 100%<br/><br/>Доступно только на первом шаге<br/>Уровень рецепта должен быть как минимум на 10 уровней ниже уровня персонажа.<br/>Не может использоваться для expert crafting рецептов."
+	},
+	"Action 28": {
+		"name": "Prudent Synthesis",
+		"skill_icon": {
+			"CRP": "07cc5920c22601fb1cca69e891256ed0b712b22d.png",
+			"BSM": "95ad8db3a88da81552dc1a4fbc5627a491033ba5.png",
+			"ARM": "b115fbe5e4b342eda4e5bc25fbcd13bab4305ab5.png",
+			"GSM": "63001966fc0011b09f81beaeceed7fa7390f6c6c.png",
+			"LTW": "532ea851e984d7b56fd1b93778627cb1041c1a5f.png",
+			"WVR": "2cd43a50fc4ebee531b6f314c4a43e89036bfdd2.png",
+			"ALC": "e19095015a5d6a863714458cf67e2071ad244335.png",
+			"CUL": "50b9d39bebf8bdefa8d94dd8abb3bb2cac1687e3.png"
+		},
+		"level": "88",
+		"cost": "18 CP",
+		"content": "Пополняет шкалу progress, расходуя вдвоем меньше durability.<br/>Эффективность: 180%<br/>Шанс успеха: 100%<br/><br/>Недоступно, когда активны эффекты Waste Not или Waste Not II."
+	},
+	"Action 29": {
+		"name": "Trained Finesse",
+		"skill_icon": "25ac301a335883657af2e54177d810b2003a2938.png",
+		"level": "90",
+		"cost": "32 CP",
+		"content": "Пополняет шкалу quality без затрат durability.<br/>Эффективность: 100%<br/>Шанс успеха: 100%<br/><br/>Может быть использовано только при наличии 10 стаков эффекта Inner Quiet."
+	},
+	"Action 30": {
+		"name": "Refined Touch",
+		"skill_icon": {
+			"CRP": "ec33919931dffebf592bab012d36066e7edfbaa0.png",
+			"BSM": "8d1b94a41611dc6deaa03fe5b065013ebd328ba1.png",
+			"ARM": "a1defbe18838327ec020616fd74a65b491e856ba.png",
+			"GSM": "40663b6d036c51476b9b815d3d035f2d0d9244ec.png",
+			"LTW": "78471cb82b160d83097346d8f02265d5f165ee8d.png",
+			"WVR": "2f7241ee6cc4eea67a5f0b0b74af1bd05f9d7068.png",
+			"ALC": "e609aa954677ed059b8207235c2bba41bf8d9d18.png",
+			"CUL": "a22ec5f89b0f8e940892f20eacdb2365f1205cc4.png"
+		},
+		"level": "92",
+		"cost": "24 CP",
+		"content": "Пополняет шкалу quality.<br/>Эффективность: 100%<br/>Шанс успеха: 100%<br/>Комбо умение: Basic Touch<br/>Комбо бонус: увеличивает количество стаков эффекта Inner Quiet на один (вплоть до 10)"
+	},
+	"Action 31": {
+		"name": "Daring Touch",
+		"skill_icon": "ab17391786641c398fe5749c2a911df4825c8ee9.png",
+		"level": "96",
+		"cost": "0 CP",
+		"content": "Пополняет шкалу quality без затрат CP.<br/>Эффективность: 150%<br/>Шанс успеха: 60%<br/>Может быть использовано только под действием эффекта Expedience.<br/><br/>※Это умение нельзя поместить на хотбар."
+	},
+	"Action 32": {
+		"name": "Immaculate Mend",
+		"skill_icon": "4d0d5fbf3604f887181e613f6c3593f64f228835.png",
+		"level": "98",
+		"cost": "112 CP",
+		"content": "Полностью восстанавливает шкалу durability предмета."
+	},
+	"Action 33": {
+		"name": "Trained Perfection",
+		"skill_icon": "ac627054081600af3033980c1a7ecf9fd26071ac.png",
+		"level": "100",
+		"cost": "0 CP",
+		"content": "Уменьшает потерю durability при применении следующего умения до 0.<br/>Можно использовать только один раз за синтез."
+	},
+	"Specialist Actions 01": {
+		"name": "Careful Observation",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/dc1b5d359e7/",
+		"skill_icon": "17812c67b576b7441c799456a2c08064fea37003.png",
+		"level": "55",
+		"cost": "0 CP",
+		"content": "Умение специалиста.<br/><br/>Бездействовать в течении одного шага, сохраняя статус всех умений, которые действуют в данный момент.<br/>При применении используется crafter's delineation.<br/>Можно использовать не более трех раз за синтез.<br/>Это умение не увеличивает количество шагов."
+	},
+	"Specialist Actions 02": {
+		"name": "Heart and Soul",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/dc1b5d359e7/",
+		"skill_icon": "94051d6915ad8e97fbf19c8b11f90663a39b2693.png",
+		"level": "86",
+		"cost": "0 CP",
+		"content": "Умение специалиста.<br/><br/>Позволяет использовать Precise Touch, Intensive Synthesis или Tricks of the Trade независимо от состояния материала.<br/>Эффект прекращается, если вышеупомянутые умения используются, когда состояние материала не является Good или Excellent.<br/><br/>При выполнении используется crafter's delineation.<br/>Можно использовать только один раз за синтез.<br/>Это умение не увеличивает количество шагов."
+	},
+	"Specialist Actions 03": {
+		"name": "Quick Innovation",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/dc1b5d359e7/",
+		"skill_icon": "60cb1e6ec43343cc89c7d988d74e1077ea23e966.png",
+		"level": "96",
+		"cost": "0 CP",
+		"content": "Умение специалиста.<br/><br/>Дает Innovation на 1 ход.<br/>Не может быть использовано под действием эффекта Innovation.<br/><br/>При применении используется crafter's delineation.<br/>Можно использовать только один раз за синтез.<br/>Это умение не увеличивает количество шагов."
+	},
+	"Traits 01": {
+		"name": "Inner Quiet",
+		"skill_icon": "30677f1f17d3cda6dc28b3182eff9460d56a9e48.png",
+		"level": "11",
+		"content": "Добавляет один стак Inner Quiet при каждом заполнении шкалы quality, максимум 10 стаков.<br/>Эффект Inner Quiet: дает 10% бонус к эффективности умений категории Touch за каждый стак"
+	},
+	"Traits 02": {
+		"name": "Practice Makes Perfect",
+		"skill_icon": "761bbbf96b3817e142669a9fea98b0a5d95421c2.png",
+		"level": "15",
+		"content": "Позволяет выполнять trial synthesis."
+	},
+	"Traits 03": {
+		"name": "Basic Synthesis Mastery",
+		"skill_icon": {
+			"CRP": "0e1fe218022ed3910e58b650c79687b915f0f9ae.png",
+			"BSM": "794b76bc9da4beac413d79e3c33832cd749dc02e.png",
+			"ARM": "978f96b7db88f52dd71c8eed8d1719f844d6544c.png",
+			"GSM": "f0bfd354c13bfbb30e12205acdfc660d9f41774c.png",
+			"LTW": "17aacf546d7c0a4188b48febcbc03d5df4b8898f.png",
+			"WVR": "7f113215edd8633c079830e9e7ca0731dd8cb568.png",
+			"ALC": "19c25ad342d710e238d6bce978c4333cdc09660c.png",
+			"CUL": "0fc0992054f901267730a03c9c568ed304807bd5.png"
+		},
+		"level": "31",
+		"content": "Бонус к эффективности умений повышается до 120%."
+	},
+	"Traits 04": {
+		"name": "Quality Assurance",
+		"eorzeadb": "https://eu.finalfantasyxiv.com/lodestone/playguide/db/quest/3dfb1f7ebe1/",
+		"skill_icon": "ccba9359b4e7bd2dd34e6fe9ec8b4573b97b40d6.png",
+		"level": "63",
+		"content": "Незначительно повышает вероятность того, что состояние материала станет Good."
+	},
+	"Traits 05": {
+		"name": "Rapid Synthesis Mastery",
+		"skill_icon": "532a3cf73613a0f52b10b2145a3af56298cfbcd4.png",
+		"level": "63",
+		"content": "Эффективность повышается до 500%."
+	},
+	"Traits 06": {
+		"name": "Careful Synthesis Mastery",
+		"skill_icon": "fe062ae4f95c43c306a49c787546798bc1f77f76.png",
+		"level": "82",
+		"content": "Эффективность повышается до 180%."
+	},
+	"Traits 07": {
+		"name": "Groundwork Mastery",
+		"skill_icon": {
+			"CRP": "5c241161980d1c244f3994e13f0870ced70b5444.png",
+			"BSM": "ace84649138501f2b4354dc2e79e9154c05e3e06.png",
+			"ARM": "a44930f945e97c2d40ddba49ceb520b458d5e7a0.png",
+			"GSM": "a7f69fa79ebc5c330bfa4834997857f21f2980f6.png",
+			"LTW": "db802eb88189a141ba82b8af514c5b08ce669257.png",
+			"WVR": "f7a268b59ffc3c0a6ecda7da84d34097bcc562c4.png",
+			"ALC": "8431257d4c5cd24c465c277e3aa71189cc460f11.png",
+			"CUL": "0cb9e759a0735fe9911d08eeec56545ac897d2af.png"
+		},
+		"level": "86",
+		"content": "Эффективность повышается до 360%."
+	},
+	"Traits 08": {
+		"name": "Delicate Synthesis Mastery",
+		"skill_icon": {
+			"CRP": "e2fa20137e6de4b386ec981c7d4e8c566123b99f.png",
+			"BSM": "79c80b9038eb9c826c747676ad312c6adef5f8a2.png",
+			"ARM": "e2a83d0cf951c43670444469b7919594a191957d.png",
+			"GSM": "e65f9a0e16da1129f8e13b64ae48b58c70b7cf60.png",
+			"LTW": "a053962d051982bd7512d8e94a1a45008f486173.png",
+			"WVR": "de8678d1e772a070a871fb1cca8addc49e3979f9.png",
+			"ALC": "06b1ff4ad6fe1b56a217d75c318c1b5e2b45da79.png",
+			"CUL": "3dfc05ad67c014f034b1361d3cbe311e62816518.png"
+		},
+		"level": "94",
+		"content": "Эффективность повышается до 150%."
+	},
+	"Traits 09": {
+		"name": "Expedience",
+		"skill_icon": "5bfcf1dd9a554971a1758dba33ee276459c54afd.png",
+		"level": "96",
+		"content": "При использовании Hasty Touch накладывает эффект Expedience на 1 шаг.<br/>Эффект Expedience: Улучшает Hasty Touch до Daring Touch."
+	}
+}

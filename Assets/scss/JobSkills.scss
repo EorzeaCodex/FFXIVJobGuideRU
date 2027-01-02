@@ -1,0 +1,710 @@
+@use "Base/image" as art;
+@use "Components/JobSkills/header";
+@use "Components/JobSkills/cards" as cards;
+@use "Components/JobSkills/panel" as panel;
+@use "Components/JobSkills/guide";
+@use "Components/JobSkills/trades";
+
+$menu-height: 48px;
+$mode-height: 50px;
+
+html {
+	scroll-padding-top: $menu-height + $mode-height + 16px;
+	@media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
+}
+
+.jobguide { display: block; }
+.job-guide { --navigation-height: #{$menu-height + $mode-height}; }
+.wrap {
+	width: min(940px, 94%);
+	margin-inline: auto;
+}
+.hero {
+	margin-top: $menu-height;
+	&, * { box-sizing: border-box; }
+	font: 14px/1.55 "Segoe UI", "Noto Sans", sans-serif;
+	.wrap { padding-top: 10px; }
+	@media (min-width: cards.$stack) {
+		.job-intro { width: min(59%, 560px); }
+	}
+}
+.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel, .job-guide {
+	@include cards.light;
+	:root[data-theme="dark"] & { @include cards.dark; }
+	&, * { box-sizing: border-box; }
+	font: 14px/1.55 "Segoe UI", "Noto Sans", sans-serif;
+	color: var(--text);
+	@include panel.controls;
+}
+.skill-panel, .picker, .combo-panel, .gauge-panel {
+	@include panel.headings;
+}
+@include panel.styles;
+@include cards.layout;
+
+body:has(> .job_healer) {
+	:is(.mode-strip, .skill-panel, .picker, .gauge-panel) {
+		--accent: #286440;
+		--tint: #dceee0;
+		--ink: #193528;
+		--text: #32493d;
+		--muted: #526b5c;
+		--stroke: #cdded3;
+		--summary: #f6faf7;
+	}
+	:root[data-theme="dark"] & {
+		:is(.mode-strip, .skill-panel, .picker, .gauge-panel) {
+			--accent: #94dfb0;
+			--tint: #224737;
+			--ink: #eff9f3;
+			--text: #d2e3dc;
+			--muted: #a4bfb1;
+			--stroke: #344d44;
+			--surface: #192822;
+			--summary: #1d3129;
+		}
+	}
+	.job-story-dialog {
+		background: #152c24;
+		border-color: #426251;
+		.story-heading { background: #1c3b30; border-color: #344d44; }
+	}
+}
+
+body:has(> .job_bst_color) {
+	:is(.mode-strip, .skill-panel, .picker, .job-guide) {
+		--accent: #006971;
+		--tint: #d7edeb;
+		--ink: #14383a;
+		--text: #284747;
+		--muted: #506c70;
+		--stroke: #c6dedb;
+		--summary: #f3faf9;
+	}
+	:root[data-theme="dark"] & {
+		:is(.mode-strip, .skill-panel, .picker, .job-guide) {
+			--accent: #86e2da;
+			--tint: #214848;
+			--ink: #effbf9;
+			--text: #d1e6e5;
+			--muted: #a2c2c1;
+			--stroke: #334e50;
+			--surface: #182628;
+			--summary: #1d3234;
+		}
+		.mode-strip, .section-title, .skill-controls {
+			background: #0d2225;
+			color: #d6efeb;
+		}
+	}
+	.job-story-dialog {
+		background: #11292e;
+		border-color: #3a6565;
+		.story-heading { background: #1c3b3e; border-color: #334e50; }
+	}
+	.toolbar {
+		.categories button { font-size: 13px; padding-inline: 8px; }
+		@media (721px <= width < 960px) {
+			.categories button { padding-inline: 5px; }
+			.skill-filter input { font-size: 13px; }
+		}
+	}
+}
+
+body:has(> .job_dps) {
+	:is(.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel) {
+		--accent: #983b43;
+		--tint: #f7e3e3;
+		--ink: #39232b;
+		--text: #503c41;
+		--muted: #715961;
+		--stroke: #e5d4d7;
+		--summary: #fdf8f8;
+	}
+	:root[data-theme="dark"] & {
+		:is(.mode-strip, .skill-panel, .picker, .combo-panel, .gauge-panel) {
+			--accent: #ffa9a2;
+			--tint: #522b35;
+			--ink: #fff4f3;
+			--text: #ecdde1;
+			--muted: #c9adb5;
+			--stroke: #523a45;
+			--surface: #251e26;
+			--summary: #30242d;
+		}
+	}
+	.job-story-dialog {
+		background: #2c1b22;
+		border-color: #69444e;
+		.story-heading { background: #40232d; border-color: #523a45; }
+	}
+}
+
+.mode-strip {
+	top: $menu-height;
+	@media (max-width: 720px) {
+		.modes button { width: 76px; }
+	}
+	@media (max-width: 650px) {
+		.modes button { width: clamp(42px, 12vw, 72px); }
+	}
+	@media (max-width: 600px) {
+		[data-dialog] span { display: none; }
+		.wrap > a:not([hidden]), .wrap > button, #floatingSearchBtn { padding-inline: 5px; }
+	}
+	@media (max-width: 360px) {
+		.wrap { font-size: 12px; }
+		.modes button { width: 38px; font-size: 13px; }
+		.wrap > a:not([hidden]), .wrap > button, #floatingSearchBtn { padding-inline: 3px; }
+	}
+}
+.picker { margin: auto; }
+.pve-guide[hidden] { display: none; }
+.skill-panel { padding-bottom: 16px; }
+
+.skill-controls {
+	position: sticky;
+	top: $menu-height + $mode-height;
+	z-index: 3;
+	margin-bottom: 18px;
+	box-shadow: 0 1px var(--stroke), 0 4px 10px var(--shadow);
+}
+
+.skill-sections {
+	:is(.skill-section, article, a) { scroll-margin-top: var(--controls-height, 0px); }
+}
+
+@mixin combo-arrow {
+	height: 14px;
+	background: linear-gradient(90deg, transparent, var(--gold) 75%);
+	clip-path: polygon(0 40%, 68% 40%, 68% 0, 100% 50%, 68% 100%, 68% 60%, 0 60%);
+	pointer-events: none;
+}
+
+.combo-panel {
+	--columns: 56% minmax(0, 1fr);
+	--icon-size: 76px;
+	padding-bottom: 18px;
+
+	h2 { margin-bottom: 8px; }
+	.job_combo_text {
+		color: var(--muted);
+		margin: 0 0 16px;
+		&::after { display: none; }
+	}
+	.job_combo {
+		overflow: visible;
+		margin: 0;
+		padding: 0;
+		> .job_combo_title, > .job_combo_detail {
+			min-width: 0;
+			margin: 0;
+			border: 1px solid var(--stroke);
+		}
+	}
+	.job_combo_title, .job_combo_root {
+		display: grid;
+		grid-template-columns: var(--columns);
+	}
+	.job_combo_title {
+		border-radius: 13px 13px 0 0;
+		background: var(--tint);
+		&::before, &::after { display: none; }
+		h3 {
+			width: auto;
+			margin: 0;
+			padding: 11px 16px;
+			text-align: center;
+			color: var(--accent);
+			background: none;
+			font: inherit;
+			font-weight: 650;
+		}
+	}
+	.job_combo > .job_combo_detail {
+		border-top: none;
+		border-radius: 0 0 13px 13px;
+		background: var(--surface);
+		overflow: hidden;
+	}
+	.job_combo_root {
+		min-height: 124px;
+		background: none;
+		border: 0;
+		margin: 0;
+		& + .job_combo_root { border-top: 1px solid var(--stroke); }
+	}
+	.job_combo_root_effect {
+		display: grid;
+		align-content: center;
+		width: auto;
+		padding: 16px 20px;
+		border-left: 1px solid var(--stroke);
+		p { padding: 0; color: var(--text); font-size: 14px; }
+	}
+	.job_notes {
+		margin: 10px 0 0;
+		color: var(--muted);
+		font-size: 13px;
+	}
+	.combo-steps {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 175px);
+		place-content: center;
+		margin: 0;
+		padding: 18px 8px;
+		background: var(--summary);
+		list-style: none;
+		li {
+			text-align: center;
+			position: relative;
+			min-width: 0;
+		}
+		// Стрелки остаются на оси иконок независимо от длины подписи.
+		li + li::before {
+			@include combo-arrow;
+			content: "";
+			position: absolute;
+			top: calc(var(--icon-size) * .46);
+			left: 0;
+			transform: translate(-50%, -50%);
+			width: min(60px, 100% - var(--icon-size) - 12px);
+		}
+	}
+	.combo-step {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding-inline: 3px;
+		border-radius: 8px;
+		font-weight: 650;
+		color: var(--ink);
+		p {
+			overflow-wrap: anywhere;
+			line-height: 1.45;
+			text-wrap: balance;
+			small { font-size: .88em; font-weight: 400; color: var(--muted); }
+		}
+		.badge {
+			width: var(--icon-size);
+			height: var(--icon-size);
+			transition: transform 160ms ease;
+			&::after { background-image: url(art.$skill-icon-top2x); }
+		}
+		&:is(:hover, :focus-visible) {
+			text-decoration: none;
+			color: var(--accent);
+			@media (prefers-reduced-motion: no-preference) {
+				.badge { transform: translateY(-3px); }
+			}
+		}
+	}
+	// У каждого ряда схемы и его описания одна и та же высота.
+	.combo-effects {
+		display: grid;
+		@media (min-width: cards.$stack) { grid-auto-rows: 1fr; }
+		.job_combo_root_effect + .job_combo_root_effect { border-top: 1px solid var(--stroke); }
+	}
+	.job_combo:has(.combo-dragoon) {
+		@media (min-width: cards.$stack) { --columns: 66% minmax(0, 1fr); }
+	}
+	.combo-graph {
+		--icon-size: clamp(42px, 12vw, 56px);
+		--axis: 40px;
+		position: relative;
+		overflow: clip;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-auto-rows: minmax(112px, 1fr);
+		background: var(--summary);
+		.combo-step {
+			position: relative;
+			align-self: start;
+			min-width: 0;
+			padding-top: calc(var(--axis) - var(--icon-size) * .46);
+			text-align: center;
+			font-size: 13px;
+			line-height: 1.3;
+			@media (max-width: cards.$phone) { font-size: 12px; }
+		}
+		&:not(.combo-dragoon) .combo-step:not(:nth-child(3n+1))::before,
+		&.combo-dragoon .combo-step:not(:nth-child(5n+1))::before {
+			content: "";
+		}
+		.combo-step::before {
+			position: absolute;
+			top: calc(var(--axis) - 5px);
+			left: calc(50% - var(--icon-size) * .5 - 10px);
+			border-block: 5px solid transparent;
+			border-left: 8px solid var(--gold);
+		}
+		svg {
+			position: absolute;
+			top: var(--axis);
+			left: var(--offset);
+			width: calc(var(--column) - var(--icon-size) - 13px);
+			margin-left: calc(var(--icon-size) * .5 + 4px);
+			height: 100%;
+			overflow: visible;
+			fill: none;
+			stroke: var(--gold);
+			stroke-width: 1.8;
+			pointer-events: none;
+		}
+	}
+	.combo-dragoon {
+		--icon-size: 48px;
+		--axis: 60px;
+		align-self: center;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		grid-auto-rows: minmax(174px, 1fr);
+		.combo-step {
+			font-size: 12px;
+			@media (width > cards.$phone) {
+				&:first-child { top: 25%; }
+				&:nth-child(6) { top: -25%; }
+				&:nth-child(5) { top: 50%; }
+			}
+		}
+		// На телефоне обе ветки читаются сверху вниз и сходятся в последнем ряду.
+		@media (max-width: cards.$phone) {
+			--axis: 35px;
+			container-type: inline-size;
+			grid-auto-flow: column;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: repeat(5, 136px);
+			.combo-step:nth-child(5) { grid-area: 5 / 1 / 6 / -1; }
+			.combo-step::before {
+				top: 0;
+				left: calc(50% - 4px);
+				transform: rotate(90deg);
+			}
+			svg {
+				top: calc(var(--offset) + 10% - 25px);
+				left: 25%;
+				margin: 0;
+				width: 27px;
+				height: 100cqw;
+				transform-origin: top left;
+				transform: matrix(0, 1, 1, 0, 0, 0);
+			}
+		}
+	}
+	.job_combo_root:has(.combo-dragoon) {
+		background: var(--summary);
+		.combo-effects { background: var(--surface); }
+	}
+	.dance-paths {
+		--icon-size: clamp(42px, 12vw, 56px);
+		--branch-gap: 10px;
+		display: grid;
+		align-content: center;
+		gap: var(--branch-gap);
+		padding-block: 16px;
+		background: var(--summary);
+		text-align: center;
+		font-size: 13px;
+		.combo-step { position: relative; min-width: 0; }
+		.dance-pair, .dance-chances {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.dance-pair {
+			position: relative;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			.combo-step + .combo-step {
+				grid-column: 3;
+				// Справа от второго умения достаточно места для Bladeshower.
+				p { width: max-content; max-width: 180%; }
+			}
+		}
+		.dance-pair::before, .dance-branch .combo-step::before {
+			content: "";
+			position: absolute;
+			top: calc(var(--icon-size) * .46 - 5px);
+			height: 10px;
+			background: var(--gold);
+			clip-path: polygon(0 40%, calc(100% - 8px) 40%, calc(100% - 8px) 0, 100% 50%,
+				calc(100% - 8px) 100%, calc(100% - 8px) 60%, 0 60%);
+			pointer-events: none;
+		}
+		.dance-pair::before {
+			left: calc(12.5% + var(--icon-size) * .5 + 6px);
+			width: calc(50% - var(--icon-size) - 12px);
+		}
+		.dance-branch {
+			position: relative;
+			display: grid;
+			align-content: space-evenly;
+			gap: 20px;
+			padding: 10px 0 10px 40%;
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0 auto 0 25%;
+				width: 2px;
+				background: var(--accent);
+			}
+			.combo-step::before {
+				left: -25%;
+				width: calc(75% - var(--icon-size) * .5 - 4px);
+				background: var(--accent);
+			}
+		}
+		.chance {
+			position: absolute;
+			top: 50%;
+			left: 25%;
+			transform: translate(-50%, -50%);
+			padding: 4px;
+			background: var(--summary);
+			color: var(--accent);
+			font-weight: 650;
+		}
+		+ .combo-effects {
+			grid-auto-rows: auto;
+			p + p { margin-top: 12px; }
+		}
+		@media (min-width: cards.$stack) {
+			&, + .combo-effects {
+				grid-row: span 3;
+				grid-template-rows: subgrid;
+				gap: 0;
+			}
+			.dance-pair { margin-block: var(--branch-gap); }
+			padding-block: 0;
+		}
+	}
+	.forms-title { color: var(--accent); margin-bottom: 10px; font-size: 17px; }
+	.combo-forms {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		.form-arrow {
+			@include combo-arrow;
+			width: 32px;
+			place-self: center;
+		}
+		@media (min-width: cards.$stack) {
+			grid-template-columns: repeat(2, minmax(0, 1fr) 40px) minmax(0, 1fr);
+			.form-arrow { grid-row: span 3; }
+		}
+		@media (width < cards.$stack) {
+			.form-arrow { margin: 14px 0; transform: rotate(90deg); }
+		}
+	}
+	.combo-form {
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-row: span 3;
+		row-gap: 0;
+		border-radius: 12px;
+		background: var(--surface);
+		border: 1px solid var(--stroke);
+		h4 {
+			padding: 7px 10px;
+			text-align: center;
+			background: var(--tint);
+			color: var(--accent);
+			border-radius: 11px 11px 0 0;
+		}
+		@media (cards.$stack <= width < 1000px) { --icon-size: 60px; }
+	}
+	.form-skills {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-auto-rows: 1fr;
+		padding: 4px 8px;
+		font-size: 13px;
+		background: var(--summary);
+		.combo-step {
+			flex-direction: row;
+			padding: 4px 0;
+			gap: 4px;
+			text-align: left;
+			p { text-wrap: wrap; line-height: 1.35; }
+		}
+	}
+	.form-effect {
+		border-top: 1px solid var(--stroke);
+		font-size: 13px;
+		strong {
+			display: block;
+			color: var(--accent);
+			background: color-mix(in srgb, var(--tint) 62%, var(--surface));
+			padding: 6px 12px;
+		}
+		p { padding: 10px 12px 14px; line-height: 1.45; }
+	}
+	@media (width < cards.$stack) {
+		--columns: minmax(0, 1fr);
+		.job_combo_title_effect { display: none; }
+		.job_combo_root_effect {
+			border-left: 0;
+			border-top: 1px solid var(--stroke);
+			padding: 14px 16px;
+		}
+	}
+	@media (max-width: cards.$phone) {
+		--icon-size: clamp(44px, 14vw, 66px);
+		.combo-steps { padding: 14px 3px; }
+		.combo-step { font-size: 12px; }
+	}
+}
+
+.gauge-panel {
+	padding-bottom: 36px;
+	.gauge {
+		margin-top: 14px;
+		border: 1px solid var(--stroke);
+		border-radius: 13px;
+		overflow: hidden;
+		background: var(--surface);
+		box-shadow: 0 3px 8px var(--shadow);
+	}
+	h3 {
+		padding: 10px 20px;
+		color: var(--accent);
+		font-size: 15px;
+		background: var(--tint);
+	}
+	h4 {
+		padding: 10px 20px;
+		font-size: 14px;
+		color: var(--ink);
+		border-top: 1px solid var(--stroke);
+	}
+	.gauge-row, .gauge-images { display: grid; }
+	.gauge-row { grid-template-columns: 416px minmax(0, 1fr); }
+	.gauge-images {
+		grid-template-columns: repeat(auto-fit, minmax(min(226px, 100%), 1fr));
+		figure { padding-inline: 8px; align-content: start; }
+	}
+	figure, .gauge-text {
+		display: block;
+		align-content: center;
+		border-top: 1px solid var(--stroke);
+		padding: 18px 20px;
+	}
+	figure {
+		margin: 0;
+		h4 { border: 0; padding: 0 0 12px; }
+		&:not(:last-child) { border-right: 1px solid var(--stroke); }
+		background: var(--summary);
+		text-align: center;
+		img { display: block; margin-inline: auto; max-width: 100%; height: auto; border-radius: 7px; }
+		figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+	}
+	.gauge-text {
+		font-size: 15px;
+		strong { color: var(--gold); }
+	}
+	@media (width < cards.$stack) {
+		.gauge-row, .gauge-images { grid-template-columns: minmax(0, 1fr); }
+		.gauge-text, figure { padding: 14px; }
+		figure:not(:last-child) { border-right: 0; }
+		h3, h4 { padding-inline: 14px; }
+	}
+}
+
+.skill-sections {
+	display: grid;
+	gap: 24px;
+	.skill-section { min-width: 0; }
+	.section-label {
+		@include cards.row(12px);
+		font-size: 17px;
+		color: var(--accent);
+		margin-bottom: 10px;
+		&::after {
+			content: "";
+			height: 1px;
+			flex: 1;
+			background: var(--stroke);
+		}
+	}
+	.context { margin: 0 0 12px; }
+}
+
+.directory-body {
+	display: grid;
+	grid-template-columns: 202px 1fr;
+	height: min(500px, 65dvh);
+	min-height: 0;
+	overflow: hidden;
+	button, a {
+		@include cards.row(8px);
+		color: var(--ink);
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1.35;
+		border-radius: 8px;
+		&:hover, &[aria-pressed="true"] {
+			color: var(--accent);
+			background: var(--tint);
+			text-decoration: none;
+		}
+	}
+	.directory-groups, .directory-list {
+		display: grid;
+		align-content: start;
+		gap: 4px;
+		padding: 10px;
+		overflow: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+	}
+	.directory-groups {
+		background: var(--summary);
+		border-right: 1px solid var(--stroke);
+		button { justify-content: space-between; padding: 12px 9px; text-align: left; }
+		span { font-size: 12px; }
+	}
+	.directory-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		a { padding: 5px 8px; overflow-wrap: anywhere; }
+		.badge { width: 34px; height: 34px; font-size: 11px; }
+		.menu_update .number { color: var(--gold); }
+		.menu_new .number { color: var(--new-skill); }
+		.number {
+			margin-left: auto;
+			font-size: 12px;
+			font-variant-numeric: tabular-nums;
+			color: var(--muted);
+		}
+	}
+	@media (max-width: 720px) {
+		grid-template-columns: 1fr;
+		grid-template-rows: auto 1fr;
+		.directory-groups {
+			grid-template-columns: 1fr 1.4fr;
+			border-right: none;
+			border-bottom: 1px solid var(--stroke);
+			padding: 6px;
+			button { padding: 8px 6px; gap: 3px; }
+		}
+	}
+	@media (max-width: cards.$phone) {
+		.directory-list { grid-template-columns: 1fr; }
+	}
+}
+
+.combo-step small { display: block; }
+.combo-step .combo-caption { display: inline; white-space: nowrap; }
+
+// Продолжение GNB привязано к своему удару, а не к следующему в ряду.
+.combo-steps:has(.combo-step + .combo-step) {
+	li {
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-row: span 2;
+	}
+	.combo-step + .combo-step::before {
+		content: "";
+		width: 11px;
+		height: 22px;
+		margin-block: 6px;
+		background: var(--accent);
+		clip-path: polygon(42% 0, 58% 0, 58% 65%, 100% 65%, 50% 100%, 0 65%, 42% 65%);
+	}
+}

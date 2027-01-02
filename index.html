@@ -4,10 +4,8 @@
 		<meta charset="UTF-8" />
 		<title>FFXIV Job Guide RU</title>
 		<link rel="canonical" href="https://ff14jobguide.ru/" />
-		<link rel="shortcut icon" type="image/png" sizes="16x16" href="/Assets/images/icon/icon-16x16.png" />
 		<link rel="shortcut icon" type="image/png" sizes="32x32" href="/Assets/images/icon/icon-32x32.png" />
 		<link rel="shortcut icon" type="image/png" sizes="48x48" href="/Assets/images/icon/icon-48x48.png" />
-		<link rel="shortcut icon" type="image/png" sizes="64x64" href="/Assets/images/icon/icon-64x64.png" />
 		<link rel="shortcut icon" type="image/png" sizes="128x128" href="/Assets/images/icon/icon-128x128.png" />
 		<link rel="manifest" href="/manifest.json" />
 		<!-- Open Graph Meta -->
@@ -18,14 +16,13 @@
 		<meta property="og:url" content="https://ff14jobguide.ru/" />
 		<meta property="og:image" content="https://ff14jobguide.ru/Assets/images/git-preview.png" />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="theme-color" content="#732828" />
+		<meta name="theme-color" content="#172439" />
 		<meta name="description" content="Описание классовых умений Final Fantasy XIV на русском языке" />
-		<meta name="keywords" content="FFXIV, Final Fantasy XIV, Final Fantasy 14, FF14, ФФ14, ff14 job, ff14 профессии, ff14 классы, классы final fantasy 14, Описание скилов на руссом" />
+		<meta name="keywords" content="FFXIV, Final Fantasy XIV, Final Fantasy 14, FF14, ФФ14, ff14 job, ff14 профессии, ff14 классы, классы final fantasy 14, Описание скилов на русском" />
 		<meta name="robots" content="index, follow" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<!-- Styles and Script -->
 		<link rel="stylesheet" href="/Assets/css/style.min.css" />
-		<script type="text/javascript" src="/Assets/js/jquery.min.js"></script>
+		<link rel="stylesheet" href="/Assets/css/Index.min.css?v=1" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y6M41KEYQX"></script>
 		<script>
@@ -37,7 +34,7 @@
 			gtag("config", "G-Y6M41KEYQX");
 		</script>
 	</head>
-	<body class="app_index" style="overflow-y: hidden; padding-right: 15px">
+	<body>
 		<div id="page-preloader" class="preloader">
 			<div class="seal-container">
 				<img src="/Assets/images/ffxiv_logo.png" class="loader-logo" alt="Logo" />
@@ -46,93 +43,81 @@
 			</div>
 			<div class="loader-text">Загрузка...</div>
 		</div>
-		<div class="main_app">
-			<!-- header -->
-			<header class="main_header">
-				<div class="main_header_inner">
-					<div class="main_header_alignment">
-						<div class="main_header_img">
-							<img src="/Assets/images/interface/logo_DT.png" />
-						</div>
-						<div class="main_header_text">
-							<p>
-								Этот сайт посвящён неофициальной локализации сайта
-								<br />
-								<a target="_blank" href="https://eu.finalfantasyxiv.com/jobguide/battle/">FINAL FANTASY XIV Job Guide</a>
-								на русский язык.
-								<br />
-								<br />
-								Перевод выполнен Seiffear и
-								<a target="_blank" href="https://github.com/Morriganna">Morriganna Latrial</a>
-								.
-								<br />
-								Предложения, вопросы и замечания направляйте в
-								<a target="_blank" href="https://discord.gg/5RmsfZGFMu">наш Discord</a>
-								<br />
-								<br />
-								Большая благодарность всем, кто помогал с данным проектом.
-								<br />
-								Отдельное спасибо: Rei Eltrei,
-								<a target="_blank" href="https://www.twitch.tv/budan_poly">Budanochka Poly</a>
-								,
-								<a target="_blank" href="https://www.twitch.tv/gella_zenhat">Gella Zenhat</a>
-								, Kaka Demon, Ken Zattano и Schmelvin Dotan.
-								<br />
-								<br />
-								Техническая часть сайта:
-								<a target="_blank" href="https://github.com/Murakumo-JP">MurakumoJP</a>
-							</p>
-						</div>
-						<div class="link_info">
-							<div class="link_btn">
-								<a href="https://discord.gg/5RmsfZGFMu">
-									<img src="/Assets/images/svg/discord.svg" alt="discord" />
-									<span>Discord</span>
-								</a>
-							</div>
-							<!-- <div class="link_btn">
-								<a href="https://boosty.to/murakumo">
-									<img src="/Assets/images/svg/boosty.svg" alt="boosty" />
-									<span>Boosty</span>
-								</a>
-							</div> -->
-							<div class="link_btn">
-								<a href="https://github.com/Murakumo-JP/FFXIVJobGuideRU">
-									<img src="/Assets/images/svg/github.svg" alt="github" />
-									<span>GitHub</span>
-								</a>
-							</div>
-							<div class="link_btn">
-								<span class="link_update"></span>
-							</div>
-						</div>
+		<header class="battle-banner">
+			<div class="frame utilities">
+				<div class="brand"><img src="/Assets/images/icon/icon-48x48.png" alt="" />FFXIV Job Guide RU</div>
+				<a href="https://discord.gg/5RmsfZGFMu" aria-label="Discord"><img src="/Assets/images/svg/discord.svg" alt="" /><span>Discord</span></a>
+				<a href="https://github.com/EorzeaCodex/FFXIVJobGuideRU" aria-label="GitHub"><img src="/Assets/images/svg/github.svg" alt="" /><span>GitHub</span></a>
+			</div>
+			<h1>
+				<img src="/Assets/images/interface/logo_DT.png" alt="Dawntrail — FINAL FANTASY XIV Online" />
+			</h1>
+		</header>
+		<main class="frame">
+			<div class="warn_info"></div>
+			<section id="guides">
+				<div class="section-title skill-panel">
+					<h2>Справочники</h2>
+					<a class="patch" target="_blank" rel="noopener" hidden></a>
+				</div>
+				<div class="guide-links">
+					<a href="/JobGuide">
+						<img class="cover" src="/Assets/images/interface/JobGuide.jpg" width="600" height="160" alt="" />
+						<span>
+							<img src="/Assets/images/main/Tank.png" width="28" height="28" alt="" />
+							<img src="/Assets/images/main/Healer.png" width="28" height="28" alt="" />
+							<img src="/Assets/images/main/DPS.png" width="28" height="28" alt="" />
+							Боевые профессии
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+						</span>
+					</a>
+					<a href="/CraftingGatheringGuide">
+						<img class="cover" src="/Assets/images/interface/CraftGuide.jpg" width="600" height="160" alt="" />
+						<span>
+							<img src="/Assets/images/main/Craft.png" width="28" height="28" alt="" />
+							<img src="/Assets/images/main/Gatherer.png" width="28" height="28" alt="" />
+							Ремесло и собирательство
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+						</span>
+					</a>
+				</div>
+			</section>
+
+			<section id="about">
+				<h2>О проекте</h2>
+				<div class="project-info">
+					<div>
+						<p>Этот сайт посвящён неофициальной локализации <a target="_blank" rel="noopener" href="https://eu.finalfantasyxiv.com/jobguide/battle/">FINAL FANTASY XIV Job Guide</a> на русский язык.</p>
+						<p>За перевод отвечает <a target="_blank" rel="noopener" href="https://github.com/Morriganna">Morriganna Latrial</a>.</p>
+						<p>Техническая часть сайта — <a target="_blank" rel="noopener" href="https://github.com/Murakumo-JP">MurakumoJP</a>.</p>
+					</div>
+					<div>
+						<p>Благодарим всех, кто помогал проекту.</p>
+						<p>Отдельное спасибо Seiffear, Rei Eltrei, <a target="_blank" rel="noopener" href="https://www.twitch.tv/budan_poly">Budanochka Poly</a>, <a target="_blank" rel="noopener" href="https://www.twitch.tv/gella_zenhat">Gella Zenhat</a>, Kaka Demon, Ken Zattano и Schmelvin Dotan.</p>
+						<p>Предложения, вопросы и замечания направляйте в <a target="_blank" rel="noopener" href="https://discord.gg/5RmsfZGFMu">наш Discord</a>.</p>
 					</div>
 				</div>
-			</header>
-			<div class="jobguide_catch_index"></div>
-			<!-- Content -->
-			<div class="main_content">
-				<div class="news_popup"></div>
-				<p class="warning_info">Сайт не оптимизирован под мобильную версию, возможны проблемы с отображением.</p>
-				<div class="app_page">
-					<a href="JobGuide">
-						<img alt="Job Guide" src="/Assets/images/interface/JobGuide.jpg" />
-					</a>
-					<a href="CraftingGatheringGuide">
-						<img alt="Crafting and Gathering Guide" src="/Assets/images/interface/CraftGuide.jpg" />
-					</a>
-				</div>
-				<!-- <h1>Другие наши проекты</h1>
-            <div class="app_page">
-					<a target="_blank" href="https://ff14lore.ru/">
-						<img alt="FF14 Lore" src="Assets/images/interface/FFXIVLore.jpg"/>
-					</a>
-				</div> -->
-			</div>
-		</div>
+			</section>
+
+			<section class="journal" hidden>
+				<h2>Журнал изменений</h2>
+				<div class="updates"></div>
+				<template id="update">
+					<details>
+						<summary>
+							<time></time>
+							<span></span>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+						</summary>
+						<div class="changes">
+							<ul></ul>
+							<a target="_blank" rel="noopener" hidden>Описание патча на сайте FFXIV Lodestone ↗</a>
+						</div>
+					</details>
+				</template>
+			</section>
+		</main>
 		<div class="footer_info"></div>
+		<script type="module" src="/Assets/js/Pages/Index.js?v=4"></script>
 	</body>
-	<!--- Script --->
-	<script type="text/javascript" src="/Assets/js/main.js"></script>
-	<script type="text/javascript" src="/Assets/js/index.js"></script>
 </html>

@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="ru">
 	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta charset="UTF-8" />
 		<title>Job Guide: 404 | FFXIV RU</title>
+		<link rel="stylesheet" href="/Assets/css/style.min.css" />
+		<script type="module" src="/Assets/js/Modules/PageTools.js?v=2"></script>
 		<link rel="shortcut icon" type="image/png" sizes="16x16" href="/Assets/images/icon/icon-32x32.png" />
 		<style>
 			body {
-				background-color: #ecede7;
+				background-color: var(--color-set-3);
 				font-weight: bold;
 			}
 			.ErrorMog {
@@ -27,12 +30,12 @@
 			}
 			.ErrorInfo span {
 				font-size: 150px;
-				color: #333333;
+				color: var(--heading, #333333);
 			}
 			.ErrorInfo p {
 				text-align: center;
 				margin-top: 15px;
-				color: #333333;
+				color: var(--heading, #333333);
 				font-size: 31px;
 			}
 			.ErrorInfo a {
@@ -62,6 +65,21 @@
 			}
 			.ErrorInfo a:hover {
 				background: #525252;
+			}
+			@media (max-width: 600px) {
+				.ErrorInfo {
+					box-sizing: border-box;
+					padding: 16px;
+					height: auto;
+					min-height: 100%;
+					text-align: center;
+				}
+				.ErrorInfo span {
+					font-size: min(32vw, 150px);
+				}
+				.ErrorInfo p {
+					font-size: 22px;
+				}
 			}
 		</style>
 	</head>

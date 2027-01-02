@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @import url(https://fonts.googleapis.com/css?family=Noto+Sans:400,700,900&display=swap);
 @import url(https://fonts.googleapis.com/css?family=Noto+Sans+JP:400,700,900&display=swap&subset=japanese);
 :root {
@@ -6,11 +7,13 @@
   --dps-color: #732828;
   --craft-color: #4e328f;
   --gathering-color: #8f7832;
+  --bst_color-color: #0098a6;
   --tank-AltColor: #545e99;
   --healer-AltColor: #548046;
   --dps-AltColor: #8c4d4d;
   --craft-AltColor: #695499;
   --gathering-AltColor: #998854;
+  --bst_color-AltColor: #33b8c4;
   --font: sans-serif;
   --color-set-1: #191919;
   --color-set-2: #000;
@@ -19,6 +22,37 @@
   --link: #fffed1;
   --text-color: white;
   --block-width: 472px;
+  --body-text: #585858;
+  --guide-link: #2556b8;
+  --notice-bg: #fffceb;
+  --quest-text: #b36b24;
+  --note-text: #b2122d;
+  --divider: #999;
+  --soft-divider: #b5b5b3;
+}
+
+.jobguide {
+  --role: var(--tank-color);
+}
+
+.job_healer {
+  --role: var(--healer-color);
+}
+
+.job_dps {
+  --role: var(--dps-color);
+}
+
+.job_craft {
+  --role: var(--craft-color);
+}
+
+.job_gathering {
+  --role: #715920;
+}
+
+.job_bst_color {
+  --role: #006971;
 }
 
 .preloader {
@@ -198,309 +232,6 @@
     opacity: 0.7;
   }
 }
-.main_content {
-  width: auto;
-  padding: 0 0 16px;
-  margin: 0 auto;
-}
-
-.main_app {
-  font-family: "Noto Sans", sans-serif;
-  font-size: 12px;
-}
-
-.main_header {
-  background: url("/Assets/images/interface/header_7_5.jpg") #191919 no-repeat top center;
-  background-repeat: no-repeat;
-  background-position: bottom;
-  height: 500px;
-}
-.main_header_inner {
-  max-width: 960px;
-  width: 100%;
-  margin: 0 auto;
-  position: relative;
-}
-.main_header_alignment {
-  width: -webkit-min-content;
-  width: -moz-min-content;
-  width: min-content;
-  height: 500px;
-  display: grid;
-  grid-template-rows: 200px 250px 50px;
-  justify-items: center;
-  grid-auto-flow: row;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-}
-.main_header_img {
-  grid-row: 1;
-  height: 100%;
-}
-.main_header_img img {
-  height: 100%;
-  -webkit-filter: drop-shadow(0 0 0 black);
-          filter: drop-shadow(0 0 0 black);
-  -webkit-transform: scale(1.3);
-          transform: scale(1.3);
-}
-.main_header_text {
-  background: rgba(25, 25, 25, 0.7019607843);
-  backdrop-filter: blur(5px);
-  -webkit-box-shadow: 0px 0px 5px 0 rgba(0, 0, 0, 0.4);
-          box-shadow: 0px 0px 5px 0 rgba(0, 0, 0, 0.4);
-  border-radius: 10px;
-  width: 100%;
-  padding: 10px;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-  position: relative;
-  width: 522px;
-}
-.main_header_text p {
-  font-size: 14px;
-  color: #f5f5f5;
-  text-shadow: 0px 1px 4px var(--color-set-2);
-  margin: 0 !important;
-  position: relative;
-  display: block;
-  text-align: center;
-}
-.main_header_text a {
-  color: var(--link);
-}
-
-.news {
-  padding: 5px 10px;
-  background: var(--color-set-1);
-  -webkit-box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-.news > span {
-  display: block;
-  color: var(--text-color);
-  font-size: 18px;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #fffed1;
-  padding-bottom: 4px;
-}
-
-#main_news {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  gap: 3px;
-  padding-left: 10px;
-  border-left: 2px solid #fff;
-}
-#main_news div {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: baseline;
-      -ms-flex-align: baseline;
-          align-items: baseline;
-  -webkit-transition: -webkit-transform 0.2s ease;
-  transition: -webkit-transform 0.2s ease;
-  transition: transform 0.2s ease;
-  transition: transform 0.2s ease, -webkit-transform 0.2s ease;
-}
-#main_news div:hover {
-  -webkit-transform: translateX(5px);
-          transform: translateX(5px);
-}
-#main_news div span {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 11px;
-  font-family: monospace;
-  margin-right: 8px;
-}
-#main_news div a {
-  color: var(--link);
-  font-size: 13px;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  -webkit-transition: 0.3s;
-  transition: 0.3s;
-}
-#main_news div a:hover {
-  color: #fff;
-  text-shadow: 0 0 8px var(--link);
-}
-
-#overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.7);
-  z-index: 999;
-  backdrop-filter: blur(5px);
-}
-
-#newsPopup {
-  display: none;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
-  width: 60%;
-  max-width: 650px;
-  padding: 20px;
-  background: rgba(15, 15, 15, 0.95);
-  color: #c9d1d9;
-  border-radius: 4px;
-  z-index: 1000;
-  font-family: "Segoe UI", Roboto, sans-serif;
-  border: 1px solid #fffed1;
-  -webkit-box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(255, 215, 0, 0.05);
-          box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(255, 215, 0, 0.05);
-}
-#newsPopup::before, #newsPopup::after {
-  content: "";
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  border: 2px solid #fffed1;
-}
-#newsPopup::before {
-  top: -2px;
-  left: -2px;
-  border-right: 0;
-  border-bottom: 0;
-}
-#newsPopup::after {
-  bottom: -2px;
-  right: -2px;
-  border-left: 0;
-  border-top: 0;
-}
-
-#newsTitle {
-  color: #fffed1;
-  font-size: 20px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-bottom: 2px solid #fffed1;
-  padding: 0 0 10px 0;
-  margin-bottom: 15px;
-  text-align: center;
-}
-
-#newsContent {
-  padding: 10px;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #d1d1d1;
-  max-height: 60vh;
-  overflow-y: auto;
-  border-radius: 4px;
-}
-#newsContent::-webkit-scrollbar {
-  width: 4px;
-}
-#newsContent::-webkit-scrollbar-thumb {
-  background: #fff;
-  border-radius: 2px;
-}
-
-.btnNewsGitHub {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  width: -webkit-max-content;
-  width: -moz-max-content;
-  width: max-content;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid #fffed1;
-  color: white;
-  border-radius: 4px;
-  padding: 6px 15px;
-  margin: 20px auto 0 auto;
-  -webkit-transition: all 0.3s ease;
-  transition: all 0.3s ease;
-  text-decoration: none;
-}
-.btnNewsGitHub:hover {
-  background: rgba(255, 215, 0, 0.1);
-  border-color: #fffae6;
-  -webkit-box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
-          box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
-  -webkit-transform: translateY(-2px);
-          transform: translateY(-2px);
-}
-.btnNewsGitHub img {
-  width: 20px;
-  margin-right: 8px;
-  -webkit-filter: brightness(0) invert(1);
-          filter: brightness(0) invert(1);
-}
-.btnNewsGitHub span {
-  font-weight: bold;
-  font-size: 12px;
-  text-transform: uppercase;
-}
-
-.main_header_text a:hover,
-#main_news a:hover {
-  color: var(--text-color);
-}
-
-.warning_info {
-  background: #fe3636;
-  margin: 10px 0;
-  padding: 6px;
-  font-size: 13px;
-  font-weight: bold;
-  color: var(--text-color);
-  text-align: center;
-}
-
-.app_page {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  margin-top: 16px;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
-}
-.app_page a {
-  padding: 10px;
-  -webkit-transition: all 0.4s;
-  transition: all 0.4s;
-}
-.app_page a img {
-  width: 100%;
-  border-radius: 10px;
-}
-.app_page a:hover {
-  -webkit-filter: drop-shadow(0px 0px 6px black);
-          filter: drop-shadow(0px 0px 6px black);
-}
-
-.main_app .footer_inner {
-  bottom: 0;
-}
-
 .link_info {
   display: grid;
   grid-auto-flow: column;
@@ -557,116 +288,71 @@
   pointer-events: none;
 }
 
-.search-container {
-  position: relative;
-  width: 100%;
-  margin-bottom: 20px;
-  -webkit-box-shadow: 0 0 5px 0 var(--dps-color);
-          box-shadow: 0 0 5px 0 var(--dps-color);
-  border-radius: 6px;
+[data-finder-role=tank] {
+  --finder-base: var(--tank-color);
+  --finder-accent: #b3caff;
 }
-.search-container h2 {
-  background: var(--dps-color);
-  border-top-left-radius: 6px;
-  border-top-right-radius: 6px;
-  position: relative;
-  padding: 2px;
-  font-size: 16px;
-  color: #fff;
-  font-weight: 900;
-  line-height: 32px;
+
+[data-finder-role=healer] {
+  --finder-base: var(--healer-color);
+  --finder-accent: #b2eda1;
 }
-.search-container h2 img {
-  width: 32px;
-  height: 32px;
-  display: block;
-  float: left;
-  margin-right: 2px;
+
+[data-finder-role=dps],
+.guide-search:not([data-finder-role]),
+.guide-search[data-finder-role=""] {
+  --finder-base: var(--dps-color);
+  --finder-accent: #ffb4b1;
 }
-.search-container .search-input {
-  width: 780px;
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 0 0 6px 6px;
-  outline: 0;
-  -webkit-transition: all 0.3s ease;
-  transition: all 0.3s ease;
+
+[data-finder-role]:not([data-finder-role=""]),
+.guide-search {
+  --finder-bg: color-mix(in srgb, var(--finder-base) 36%, #101216);
+  --finder-bar: color-mix(in srgb, var(--finder-base) 59%, #101621);
+  --finder-border: color-mix(in srgb, var(--finder-base) 74%, var(--finder-accent));
+  --finder-footer: color-mix(in srgb, var(--finder-base) 20%, #0c0f18);
 }
-.search-container .search-input::-moz-placeholder {
-  color: #999;
-  opacity: 1;
+
+.finder {
+  position: fixed;
+  inset: 12vh 0 auto;
+  margin: 0 auto;
+  padding: 0;
+  width: min(640px, 94vw);
+  max-width: none;
+  max-height: 82dvh;
+  color: #f5f6fb;
+  background: var(--finder-bg, #141d2e);
+  border: 1px solid var(--finder-border, #a68c57);
+  border-radius: 16px;
+  -webkit-box-shadow: 0 20px 80px rgba(4, 8, 18, 0.6), inset 0 1px rgba(255, 255, 255, 0.1333333333);
+          box-shadow: 0 20px 80px rgba(4, 8, 18, 0.6), inset 0 1px rgba(255, 255, 255, 0.1333333333);
+  font: 14px/1.45 var(--font);
+  color-scheme: dark;
 }
-.search-container .search-input::-webkit-input-placeholder {
-  color: #999;
-  opacity: 1;
+.finder::-ms-backdrop {
+  background: rgba(9, 15, 30, 0.7882352941);
+  backdrop-filter: blur(5px);
 }
-.search-container .search-input:-ms-input-placeholder {
-  color: #999;
-  opacity: 1;
+.finder::backdrop {
+  background: rgba(9, 15, 30, 0.7882352941);
+  backdrop-filter: blur(5px);
 }
-.search-container .search-input::-ms-input-placeholder {
-  color: #999;
-  opacity: 1;
+.finder * {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
 }
-.search-container .search-input::placeholder {
-  color: #999;
-  opacity: 1;
-}
-.search-container span {
-  font-weight: bold;
-  padding-left: 10px;
-  font-size: 12px;
-}
-.search-container .search-results {
-  display: none;
-  position: absolute;
-  width: 100%;
-  max-height: 300px;
-  overflow-y: auto;
-  background: #fff;
-  border-radius: 8px;
-  -webkit-box-shadow: 0 0 5px 0 var(--dps-color);
-          box-shadow: 0 0 5px 0 var(--dps-color);
-  margin-top: 5px;
-  padding-left: 0;
-  z-index: 1000;
-  -ms-touch-action: auto;
-      touch-action: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.search-container .search-results li {
-  list-style: none;
-  padding: 10px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  border-bottom: 1px solid #eee;
+.finder button {
+  color: inherit;
+  background: transparent;
   cursor: pointer;
-  -webkit-transition: background 0.3s ease;
-  transition: background 0.3s ease;
+  font: inherit;
 }
-.search-container .search-results li:last-child {
-  border-bottom: none;
+.finder button:focus-visible, .finder a:focus-visible {
+  outline: 2px solid var(--finder-accent, #f3cf86);
+  outline-offset: -2px;
 }
-.search-container .search-results li:hover {
-  background: #f5f5f5;
-}
-.search-container .search-results li a {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  width: 100%;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  text-decoration: none;
-  color: #333;
-  font-size: 16px;
-}
-.search-container .search-results li a div {
+.finder-panel {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -674,848 +360,903 @@
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
-  -webkit-box-align: start;
-      -ms-flex-align: start;
-          align-items: flex-start;
+  max-height: 81dvh;
 }
-.search-container .search-results li a div span {
-  padding: 0;
+.finder-field {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 12px;
+  padding: 17px 20px 13px;
+  background: linear-gradient(110deg, var(--finder-base, #263752), var(--finder-bar, #1a253a));
 }
-.search-container .search-results::-webkit-scrollbar {
+.finder-field #searchPopupInput:focus {
+  outline: none;
+}
+.finder-field input {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  min-width: 0;
   background: transparent;
-  border: 0;
-}
-.search-container .search-results::-webkit-scrollbar-thumb {
-  background-color: var(--dps-color);
-}
-
-.icon_search {
-  position: relative;
-  width: 48px;
-  height: 40px;
-}
-.icon_search img {
-  width: 40px;
-  height: 40px;
-  position: absolute;
-  top: 2px !important;
-  left: 50% !important;
-  margin-left: -20px;
-  display: block;
-  z-index: 1;
-}
-.icon_search:after {
-  content: "";
-  background: url(/Assets/images/main/skill_icon_on.png) no-repeat;
-  width: 48px;
-  height: 48px;
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 99;
-}
-
-.copy-link {
-  padding: 5px;
-  border-radius: 10px;
-  cursor: pointer;
-  -webkit-transition: all 0.3s;
-  transition: all 0.3s;
-  width: 25px !important;
-}
-
-.copy-tooltip {
-  position: absolute;
-  background: #333;
-  color: #fff;
-  padding: 5px 10px;
-  border-radius: 5px;
-  white-space: nowrap;
-  left: 45px;
-  opacity: 0.9;
-  -webkit-animation: fadeIn 0.3sease-in-out;
-          animation: fadeIn 0.3sease-in-out;
-  z-index: 9999;
-}
-
-@-webkit-keyframes fadeIn {
-  from {
-    opacity: 0;
-    -webkit-transform: translateY(-120%);
-            transform: translateY(-120%);
-  }
-  to {
-    opacity: 0.9;
-    -webkit-transform: translateY(-100%);
-            transform: translateY(-100%);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    -webkit-transform: translateY(-120%);
-            transform: translateY(-120%);
-  }
-  to {
-    opacity: 0.9;
-    -webkit-transform: translateY(-100%);
-            transform: translateY(-100%);
-  }
-}
-#floatingSearchBtn {
-  display: block;
-  width: 30px;
-  cursor: pointer;
-  background-color: #333;
-  -webkit-box-shadow: 1px 1px 5px #333;
-          box-shadow: 1px 1px 5px #333;
-  padding: 10px;
-  border-radius: 50%;
-  -webkit-transition: all 0.4s;
-  transition: all 0.4s;
-  bottom: 20px;
-  right: 20px;
-  position: fixed;
-}
-#floatingSearchBtn .icon {
-  width: 30px;
-}
-#floatingSearchBtn:hover {
-  background-color: #575757;
-}
-
-#floatingSearchBtn.move-up {
-  bottom: 80px;
-}
-
-.search-popup-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.85);
-  z-index: 9999;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-animation: fadeIn 0.3s ease;
-          animation: fadeIn 0.3s ease;
-  padding: 20px;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-}
-
-.search-popup-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: none;
-  border: none;
   color: white;
-  font-size: 32px;
-  cursor: pointer;
-  -webkit-transition: color 0.3s ease;
-  transition: color 0.3s ease;
-  padding: 0;
-  width: 40px;
-  height: 40px;
+  font: 500 18px/36px var(--font);
+}
+.finder-field input::-webkit-input-placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.finder-field input::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.finder-field input:-ms-input-placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.finder-field input::-ms-input-placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.finder-field input::placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.finder-field button {
+  padding: 4px 9px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3333333333);
+  color: #f5f6fb;
+}
+.finder-field button:hover, .finder-field .finder-job {
+  background: rgba(255, 255, 255, 0.062745098);
+  color: var(--finder-accent, #f2d394);
+  border-color: currentColor;
+}
+.finder-bar {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  padding: 0 20px;
+  background: var(--finder-bar, #1a253a);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1254901961);
+}
+.finder-modes {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 6px;
+}
+.finder-modes button {
+  padding: 10px 12px;
+  color: rgba(255, 255, 255, 0.7921568627);
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+}
+.finder-modes button:hover {
+  color: white;
+}
+.finder-modes button[aria-pressed=true] {
+  color: var(--finder-accent, #f4d293);
+  border-color: currentColor;
+}
+.finder-count {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7921568627);
+  font-variant-numeric: tabular-nums;
+}
+.finder-list {
+  overflow-y: auto;
+  -ms-scroll-chaining: none;
+      overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--finder-border, #526484) transparent;
+  max-height: 50dvh;
+  padding: 10px;
+  margin: 0;
+}
+.finder-list li {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  border-radius: 50%;
-  z-index: 10;
+  gap: 6px;
+  border-radius: 9px;
+  padding-right: 8px;
 }
-.search-popup-close:hover {
-  color: red;
-  background-color: rgba(0, 180, 216, 0.1);
+.finder-list li + li {
+  margin-top: 2px;
 }
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.finder-list li.current, .finder-list li:hover, .finder-list li:focus-within {
+  background: var(--finder-bar, #243650);
 }
-@-webkit-keyframes popupSlideUp {
-  from {
-    opacity: 0;
-    -webkit-transform: translateY(50px);
-            transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
-  }
+.finder-list li.current {
+  -webkit-box-shadow: inset 3px 0 var(--finder-accent, #f0ca7c);
+          box-shadow: inset 3px 0 var(--finder-accent, #f0ca7c);
 }
-@keyframes popupSlideUp {
-  from {
-    opacity: 0;
-    -webkit-transform: translateY(50px);
-            transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
-  }
-}
-.job_combo_text {
-  color: #585858;
-  margin: 0 10px 32px;
-  font-size: 14px;
-}
-.job_combo_title {
-  margin: 0 10px;
-}
-.job_combo_title h3 {
-  border-radius: 3px;
-  text-align: center;
-  font-size: 12px;
+.finder-list a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  min-width: 0;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 13px;
+  padding: 9px 4px 9px 12px;
   color: #fff;
-  font-weight: 400;
-  line-height: 28px;
+  text-decoration: none;
 }
-.job_combo_title_sequence {
-  width: 640px;
-  margin-right: 4px;
-  float: left;
+.finder-list a img {
+  border-radius: 7px;
+  -webkit-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5333333333);
+          box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5333333333);
+  -webkit-box-flex: 0;
+      -ms-flex: none;
+          flex: none;
 }
-.job_combo_title_effect {
-  width: 276px;
-  float: left;
+.finder-list a div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.job_combo_detail {
-  margin: 0 10px;
+.finder-list strong {
+  font-size: 15px;
+  font-weight: 600;
 }
-.job_combo_root {
-  display: table;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-  min-height: 124px;
-}
-.job_combo_root_skill, .job_combo_root_skill_first, .job_combo_root_skill_last {
-  display: table-cell;
-  width: 200px;
-  padding: 16px 20px 16px 0;
-  text-align: center;
-}
-.job_combo_root_skill p, .job_combo_root_skill_first p, .job_combo_root_skill_last p {
-  font-size: 12px;
-  font-weight: 700;
-  color: #585858;
-  width: 200px;
-}
-.job_combo_root_skill_last {
-  padding-right: 0;
-}
-.job_combo_root_effect {
-  width: 280px;
-  display: table-cell;
-  vertical-align: middle;
-}
-.job_combo_root_effect p {
+.finder-list small {
   display: block;
-  padding: 16px 12px;
   font-size: 12px;
-  color: #585858;
+  color: var(--finder-accent, #b3c2db);
+  margin-top: 2px;
 }
-.job_combo_skill_icon {
-  position: relative;
-  width: 76px;
-  height: 76px;
-  display: inline-block;
-  background: url("/Assets/images/main/skil_icon.png") no-repeat 6px 3px;
-  background-size: 64px 64px;
-  vertical-align: middle;
-  margin: 0 auto;
-}
-.job_combo_skill_icon img {
-  width: 64px;
-  height: 64px;
-  position: absolute;
-  top: 3px !important;
-  left: 50% !important;
-  margin-left: -32px;
-  display: block;
-  z-index: 1;
-}
-.job_combo_skill_icon:after {
-  content: "";
-  background: url("/Assets/images/main/skill_icon_on2x.png") no-repeat;
-  background-size: 76px 76px;
-  width: 76px;
-  height: 76px;
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-}
-
-.job_combo_darkknight_02,
-.job_combo_gunbreaker_02,
-.job_combo_ninja_04,
-.job_combo_reaper_02,
-.job_combo_warrior_03 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0;
-  border-bottom: 1px solid #999;
-}
-
-.job_combo_darkknight_01,
-.job_combo_gunbreaker_01,
-.job_combo_reaper_01 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999;
-}
-
-.job_combo_root_dancer,
-.job_combo_root_gunbreaker,
-.job_combo_viper {
-  border-bottom: 1px solid #999;
-}
-
-.job_combo_dragoon_04 .job_combo_root_skill,
-.job_combo_dragoon_04 .job_combo_root_skill_last {
-  width: 120px;
-}
-.job_combo_dragoon_04_start .job_combo_root_skill {
-  position: relative;
-  padding-right: 24px;
-}
-
-.job_combo_paladin_01 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999;
-}
-.job_combo_paladin_02 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0;
-  border-bottom: 1px solid #999;
-}
-.job_combo_paladin_03 {
-  background: url("/Assets/images/combo/arrow-short.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-short.png") no-repeat 295px 0, url("/Assets/images/combo/arrow-short.png") no-repeat 442px 0;
-  margin-bottom: 8px;
-  border-bottom: 1px solid #999;
-}
-.job_combo_paladin_03 .job_combo_root_skill_first {
-  width: 120px;
-  padding-left: 40px;
-  padding-right: 26px;
-}
-.job_combo_paladin_03 .job_combo_root_skill_first p {
-  width: 120px;
-}
-.job_combo_paladin_03 .job_combo_root_skill {
-  width: 120px;
-  padding-right: 26px;
-}
-.job_combo_paladin_03 .job_combo_root_skill p {
-  width: 120px;
-  text-align: center;
-}
-.job_combo_paladin_03 .job_combo_root_skill_last {
-  width: 120px;
-  padding-right: 40px;
-}
-.job_combo_paladin_03 .job_combo_root_skill_last p {
-  width: 120px;
-  text-align: center;
-}
-
-.job_combo_warrior_01 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/branch-right.png") no-repeat 370px 0;
-}
-.job_combo_warrior_02 {
-  background: url("/Assets/images/combo/branch-low-right.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999;
-}
-
-.job_combo_gunbreaker {
-  display: table-cell;
-  width: 600px;
-}
-.job_combo_gunbreaker_03 {
-  background: url("/Assets/images/combo/blue-line-up.png") no-repeat 150px 0, url("/Assets/images/combo/blue-line-up.png") no-repeat 370px 0;
-}
-.job_combo_gunbreaker_04 {
-  background: url("/Assets/images/combo/blue-line-down-v2.png") no-repeat 40px 0, url("/Assets/images/combo/blue-line-down.png") repeat-y 150px 0, url("/Assets/images/combo/blue-line-down-v2.png") no-repeat 260px 0, url("/Assets/images/combo/blue-line-down.png") repeat-y 370px 0, url("/Assets/images/combo/blue-line-down-v2.png") no-repeat 480px 0;
-}
-.job_combo_gunbreaker_05 {
-  background: url("/Assets/images/combo/blue-corner-down-right.png") no-repeat 150px 0, url("/Assets/images/combo/blue-corner-down-right.png") no-repeat 370px 0;
-}
-
-.job_combo_viper_inner_01 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-}
-.job_combo_viper_inner_02 {
-  padding-top: 124px;
-  background: url("/Assets/images/combo/split-diagonal.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-diag-down.png") no-repeat 370px 0;
-}
-.job_combo_viper_inner_04 {
-  padding-top: 124px;
-  background: url("/Assets/images/combo/arrow-diag-down.png") no-repeat 370px 0;
-}
-.job_combo_viper_inner_05 {
-  padding-top: 124px;
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 124px, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 124px, url("/Assets/images/combo/split-cross.png") no-repeat 150px 0, url("/Assets/images/combo/split-cross.png") no-repeat 370px 0;
-}
-.job_combo_viper_inner_06 {
-  background: url("/Assets/images/combo/branch-right.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-}
-.job_combo_viper_inner_07 {
-  background: url("/Assets/images/combo/branch-low-right.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-}
-
-.job_monkcombo {
-  display: table;
-  margin: 0 10px 8px;
-}
-.job_monkcombo_action {
-  display: table-cell;
-  border-radius: 4px;
-  -webkit-box-shadow: inset 0 0 0 2px #8c4d4d;
-          box-shadow: inset 0 0 0 2px #8c4d4d;
-  background: #f2f2f2;
-  width: 280px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: 2px;
-}
-.job_monkcombo_action_title {
-  background: #8c4d4d;
-  text-align: center;
-  color: #ffffff;
+.finder-list a span {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 5px;
   font-size: 12px;
-  font-weight: normal;
-  padding: 8px 0;
-  line-height: 1;
+  font-weight: 600;
+  background: #243e5c;
+  color: #afdfff;
+  white-space: nowrap;
 }
-.job_monkcombo_action_skill, .job_monkcombo_action_skill_last {
-  padding: 8px 8px 0 8px;
-  display: flex;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-box-align: center;
-  box-align: center;
-  -ms-flex-align: center;
-      align-items: center;
-  width: 276px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
+.finder-list a .PvP {
+  background: #512e42;
+  color: #ffbccc;
 }
-.job_monkcombo_action_effect_title {
-  background: #ebdfdf;
-  padding: 6px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #732828;
-  display: block;
-  text-align: left;
+.finder-list.jobs {
+  padding: 12px 20px;
+  max-height: none;
 }
-.job_monkcombo_action_effect_text {
-  padding: 8px 6px 16px;
-  text-align: left;
-}
-.job_monkcombo_arrow {
-  display: table-cell;
-  vertical-align: middle;
-}
-
-.job_combo_root_skill p,
-.job_combo_root_skill_first p,
-.job_combo_root_skill_last p {
-  font-size: 12px;
-  font-weight: bold;
-  color: #585858;
-  width: 200px;
-}
-
-.job_combo_root {
-  display: table;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-  min-height: 124px;
-}
-
-.job_combo_dragoon_04 {
+.finder-list.jobs li {
   display: grid;
-  grid-template: "start combo01 end combo01_effect" "start . end combo01_effect" 62px "start . end combo02_effect" 62px "start combo02 end combo02_effect";
-  height: 372px;
-  border-bottom: 1px solid #999999;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
 }
-.job_combo_dragoon_04 .job_combo_root_skill,
-.job_combo_dragoon_04 .job_combo_root_skill_last {
-  width: 120px;
-  height: 124px;
-  padding: 31px 0 0;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
+.finder-list.jobs li + li {
+  margin-top: 8px;
 }
-.job_combo_dragoon_04 .job_combo_root_skill p,
-.job_combo_dragoon_04 .job_combo_root_skill_last p {
-  width: 120px;
-}
-.job_combo_dragoon_04 .job_combo_skill_icon {
-  background: url(/Assets/images/main/skil_icon.png) no-repeat 4px 2px;
-  background-size: 40px 40px;
-  width: 48px;
-  height: 48px;
-}
-.job_combo_dragoon_04 .job_combo_skill_icon::after {
-  background: url(/Assets/images/main/skill_icon_on2x.png) no-repeat;
-  background-size: 48px 48px;
-}
-.job_combo_dragoon_04 .job_combo_skill_icon img {
-  width: 40px;
-  height: 40px;
-  top: 2px !important;
-  margin-left: -20px;
-}
-.job_combo_dragoon_04 .job_combo_root_effect p {
-  padding: 0 12px;
-}
-.job_combo_dragoon_04_start {
-  grid-area: start;
-  display: grid;
-  place-content: center;
-  padding-right: 21px;
-  position: relative;
-}
-.job_combo_dragoon_04_start::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: -4px;
-  bottom: 0;
-  margin: auto;
-  width: 48px;
-  height: 124px;
-  background: url("/Assets/images/combo/branch-right-v3.png") no-repeat;
-}
-.job_combo_dragoon_04_start .job_combo_root_skill {
-  position: relative;
-  padding-right: 24px;
-}
-.job_combo_dragoon_04_01, .job_combo_dragoon_04_02 {
-  position: relative;
-  background: url("/Assets/images/combo/arrow-short.png") no-repeat 96px 0, url("/Assets/images/combo/arrow-short.png") no-repeat 216px 0;
-}
-.job_combo_dragoon_04_01::before, .job_combo_dragoon_04_01::after, .job_combo_dragoon_04_02::before, .job_combo_dragoon_04_02::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 48px;
-  height: 100%;
-}
-.job_combo_dragoon_04_01 {
-  grid-area: combo01;
-}
-.job_combo_dragoon_04_01::before {
-  left: -24px;
-  background: url("/Assets/images/combo/corner-up-right.png") no-repeat;
-}
-.job_combo_dragoon_04_01::after {
-  right: -24px;
-  background: url("/Assets/images/combo/corner-end.png") no-repeat;
-}
-.job_combo_dragoon_04_01_effect {
-  grid-area: combo01_effect;
+.finder-list.jobs li > span {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  padding-top: 16px;
+  gap: 9px;
+  padding-inline: 6px;
+  color: var(--finder-accent, #bfc9da);
+  font-size: 13px;
+  font-weight: 600;
 }
-.job_combo_dragoon_04_02 {
-  grid-area: combo02;
+.finder-list.jobs li > span::after {
+  content: "";
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.22;
 }
-.job_combo_dragoon_04_02 .job_combo_root_skill {
-  padding: 31px 0 0;
+.finder-list.jobs li > div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 2px 6px;
 }
-.job_combo_dragoon_04_02::before {
-  left: -24px;
-  background: url("/Assets/images/combo/corner-bottom-right.png") no-repeat;
-}
-.job_combo_dragoon_04_02::after {
-  right: -24px;
-  background: url("/Assets/images/combo/corner-down-right.png") no-repeat;
-}
-.job_combo_dragoon_04_02_effect {
-  grid-area: combo02_effect;
+.finder-list.jobs button {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  padding-bottom: 16px;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  color: rgba(255, 255, 255, 0.9411764706);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  -webkit-transition: background-color 120ms, color 120ms;
+  transition: background-color 120ms, color 120ms;
 }
-.job_combo_dragoon_04_end {
-  grid-area: end;
+.finder-list.jobs button[aria-current=page] {
+  background: rgba(255, 255, 255, 0.0470588235);
+  color: var(--finder-accent, white);
+}
+.finder-list.jobs button:hover, .finder-list.jobs button:focus-visible, .finder-list.jobs button.current {
+  background: var(--finder-bar, #243650);
+  color: #fff;
+  -webkit-box-shadow: inset 0 0 0 1px var(--finder-border, #526484);
+          box-shadow: inset 0 0 0 1px var(--finder-border, #526484);
+}
+.finder-list.jobs img {
+  -webkit-box-flex: 0;
+      -ms-flex: none;
+          flex: none;
+}
+.finder-list .finder-copy {
   display: grid;
   place-items: center;
-  padding-left: 21px;
+  -webkit-box-flex: 0;
+      -ms-flex: none;
+          flex: none;
+  width: 36px;
+  height: 36px;
+  opacity: 0.65;
+  border-radius: 7px;
+}
+.finder-list .finder-copy:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1019607843);
+}
+.finder-list .finder-copy img {
+  -webkit-filter: brightness(0) invert(1);
+          filter: brightness(0) invert(1);
+}
+.finder-list .finder-empty {
+  grid-column: 1/-1;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  padding: 32px 10px;
+  color: #becbe3;
+}
+.finder-list .finder-empty button {
+  color: var(--finder-accent, #f3d089);
+  text-decoration: underline;
+}
+.finder-footer {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 8px 18px;
+  background: var(--finder-footer, #101725);
+  padding: 12px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1254901961);
+  color: rgba(255, 255, 255, 0.7490196078);
+  font-size: 12px;
+}
+.finder-footer kbd {
+  display: inline-block;
+  line-height: 20px;
+  min-width: 21px;
+  padding: 0 5px;
+  text-align: center;
+  font-family: inherit;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.0823529412);
+  color: #fff;
+}
+.finder-feedback {
+  margin-left: auto;
+  color: var(--finder-accent, #f2d394);
+}
+
+.guide-search {
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 8px;
+  color: #f5f6fb;
+  color-scheme: dark;
+  background: var(--finder-bg);
+  -webkit-box-shadow: 0 0 5px color-mix(in srgb, var(--finder-base) 65%, transparent);
+          box-shadow: 0 0 5px color-mix(in srgb, var(--finder-base) 65%, transparent);
+}
+.guide-search:focus-within {
+  -webkit-box-shadow: 0 0 0 1px var(--finder-border), 0 4px 12px rgba(36, 27, 24, 0.0784313725);
+          box-shadow: 0 0 0 1px var(--finder-border), 0 4px 12px rgba(36, 27, 24, 0.0784313725);
+}
+.guide-search-header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 2px 6px 2px 10px;
+  background: var(--finder-base);
+  color: white;
+}
+.guide-search-header h2 {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 6px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  line-height: 32px;
+  font-size: 16px;
+  font-weight: 900;
+}
+.guide-search button {
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+.guide-search button:focus-visible, .guide-search a:focus-visible {
+  outline: 2px solid var(--finder-accent);
+  outline-offset: -2px;
+}
+.guide-search .finder-modes {
+  gap: 2px;
+  margin-left: auto;
+}
+.guide-search .finder-modes button {
+  border: 0;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: white;
+}
+.guide-search .finder-modes button:hover {
+  background: rgba(255, 255, 255, 0.1254901961);
+}
+.guide-search .finder-modes button[aria-pressed=true] {
+  background: white;
+  color: var(--finder-base);
+}
+.guide-search-field {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+  padding: 7px 8px 7px 14px;
+  background: var(--finder-bar);
+}
+.guide-search .finder-job {
+  padding: 5px 9px;
+  color: var(--finder-accent);
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.062745098);
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 6px;
+}
+.guide-search .finder-job:hover {
+  border-color: currentColor;
+}
+.guide-search .search-input {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  min-width: 0;
+  font: 16px/24px var(--font);
+  background: transparent;
+  color: white;
+}
+.guide-search .search-input::-webkit-input-placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.guide-search .search-input::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.guide-search .search-input:-ms-input-placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.guide-search .search-input::-ms-input-placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.guide-search .search-input::placeholder {
+  color: rgba(255, 255, 255, 0.8078431373);
+  opacity: 1;
+}
+.guide-search-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+.guide-search-toggle:hover, .guide-search-toggle[aria-expanded=true] {
+  background: rgba(255, 255, 255, 0.0823529412);
+  color: var(--finder-accent);
+}
+.guide-search-toggle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  -webkit-transform: translateY(-2px) rotate(45deg);
+          transform: translateY(-2px) rotate(45deg);
+}
+.guide-search-toggle[aria-expanded=true]::after {
+  -webkit-transform: translateY(2px) rotate(225deg);
+          transform: translateY(2px) rotate(225deg);
+}
+.guide-search .finder-list {
+  max-height: min(420px, 52dvh);
+  padding: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1254901961);
+}
+.guide-search .finder-list:empty {
+  display: none;
+}
+.guide-search .finder-list.jobs {
+  padding: 12px 14px;
+}
+.guide-search .finder-footer {
+  padding: 9px 14px;
+}
+.guide-search .finder-footer .finder-feedback {
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .guide-search .finder-count, .guide-search .finder-footer > span:not(.finder-feedback) {
+    display: none;
+  }
+  .guide-search .finder-footer:has(.finder-feedback:empty) {
+    display: none;
+  }
+  .finder-list.jobs {
+    padding-inline: 12px;
+  }
+}
+.jobguide_menu_wrapper {
+  --nav-accent: var(--accent, var(--role));
+  position: fixed;
+  inset: 0 0 auto;
+  height: 48px;
+  z-index: 50;
+  background: var(--nav-surface, #eaebe6);
+  -webkit-box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.job-nav {
+  font: 700 13px/1.35 "Noto Sans", sans-serif;
+  color: var(--nav-accent);
+}
+.job-nav img {
+  -webkit-box-flex: 0;
+      -ms-flex: none;
+          flex: none;
+}
+.job-nav-list a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--body-text);
+}
+.job-nav-list a[aria-current=page] {
+  color: var(--nav-accent);
+  background: color-mix(in srgb, var(--nav-accent) 13%, transparent);
+  -webkit-box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-accent) 40%, transparent);
+          box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-accent) 40%, transparent);
+}
+
+@media (width > 1023px) {
+  .job-nav {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 4px;
+    height: 100%;
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 12px;
+  }
+  .job-nav-heading {
+    display: none;
+  }
+  .job-nav-group {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+    max-width: 220px;
+  }
+  .job-nav-group:first-child .job-nav-list {
+    left: 0;
+    translate: none;
+  }
+  .job-nav-group:last-child .job-nav-list {
+    left: auto;
+    right: 0;
+    translate: none;
+  }
+  .job-nav button {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 7px;
+    width: 100%;
+    height: 38px;
+    padding: 0 6px;
+    border-radius: 9px;
+    font: inherit;
+    white-space: nowrap;
+    background: transparent;
+    color: var(--body-text);
+    cursor: pointer;
+  }
+  .job-nav button::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    -webkit-transform: translateY(-2px) rotate(45deg);
+            transform: translateY(-2px) rotate(45deg);
+    opacity: 0.75;
+  }
+  .job-nav button[aria-expanded=true]::after {
+    -webkit-transform: translateY(2px) rotate(225deg);
+            transform: translateY(2px) rotate(225deg);
+  }
+  .job-nav-group:has([aria-current=page]) button {
+    color: var(--nav-accent);
+    background: color-mix(in srgb, var(--nav-accent) 10%, transparent);
+  }
+  .job-nav button[aria-expanded=true], .job-nav button:focus-visible,
+  .job-nav a:hover, .job-nav a:focus-visible {
+    background: color-mix(in srgb, var(--nav-accent) 16%, transparent);
+    color: var(--nav-accent);
+  }
+  .job-nav :focus-visible {
+    outline: 2px solid var(--nav-accent);
+    outline-offset: -2px;
+  }
+  .job-nav-list {
+    display: grid;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    interactivity: inert;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    width: 212px;
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    -ms-scroll-chaining: none;
+        overscroll-behavior: contain;
+    padding: 6px;
+    gap: 2px;
+    border-radius: 0 0 12px 12px;
+    background: var(--panel, #f8f9f6);
+    -webkit-box-shadow: 0 12px 26px rgba(5, 9, 19, 0.2196078431), inset 0 2px var(--nav-accent);
+            box-shadow: 0 12px 26px rgba(5, 9, 19, 0.2196078431), inset 0 2px var(--nav-accent);
+  }
+  .job-nav button[aria-expanded=true] ~ .job-nav-list {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    interactivity: auto;
+    z-index: 1;
+  }
+}
+@media (width > 1023px) and (prefers-reduced-motion: no-preference) {
+  .job-nav button, .job-nav a {
+    -webkit-transition: background-color 140ms, color 140ms;
+    transition: background-color 140ms, color 140ms;
+  }
+  .job-nav button::after {
+    -webkit-transition: -webkit-transform 160ms;
+    transition: -webkit-transform 160ms;
+    transition: transform 160ms;
+    transition: transform 160ms, -webkit-transform 160ms;
+  }
+  .job-nav-list {
+    -webkit-transform-origin: top center;
+            transform-origin: top center;
+    -webkit-transform: translateY(-6px) scale(0.98);
+            transform: translateY(-6px) scale(0.98);
+    -webkit-transition: opacity 130ms ease-in, visibility 0s 150ms, -webkit-transform 150ms ease-in;
+    transition: opacity 130ms ease-in, visibility 0s 150ms, -webkit-transform 150ms ease-in;
+    transition: opacity 130ms ease-in, transform 150ms ease-in, visibility 0s 150ms;
+    transition: opacity 130ms ease-in, transform 150ms ease-in, visibility 0s 150ms, -webkit-transform 150ms ease-in;
+  }
+  .job-nav button[aria-expanded=true] ~ .job-nav-list {
+    -webkit-transform: none;
+            transform: none;
+    -webkit-transition: opacity 190ms ease-out, -webkit-transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 190ms ease-out, -webkit-transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 190ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 190ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.bluemage_content,
+.beastmaster_content {
+  padding: 16px 5px 5px !important;
+}
+.bluemage_content .job_title,
+.bluemage_content .job_notes_lv80,
+.bluemage_content .job_update,
+.beastmaster_content .job_title,
+.beastmaster_content .job_notes_lv80,
+.beastmaster_content .job_update {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+.bluemage_content .job_content_wrapper .job_table,
+.beastmaster_content .job_content_wrapper .job_table {
+  width: 950px;
+}
+.bluemage-content,
+.beastmaster-content {
+  padding-bottom: 32px;
+}
+.bluemage-text,
+.beastmaster-text {
+  font-size: 14px;
+  color: var(--body-text);
+  margin: 0 10px;
+  padding-bottom: 32px;
+}
+.bluemage-text .eorzeadb_link,
+.beastmaster-text .eorzeadb_link {
+  color: var(--guide-link);
+}
+.bluemage-quest,
+.beastmaster-quest {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin: 0 10px;
+  padding-bottom: 32px;
+}
+.bluemage-quest_title,
+.beastmaster-quest_title {
+  background: rgba(128, 102, 51, 0.1);
+  height: 28px;
+  margin: 0 10px;
+  padding-left: 44px;
+  border-radius: 14px;
   position: relative;
 }
-.job_combo_dragoon_04_end::before {
+.bluemage-quest_title::before,
+.beastmaster-quest_title::before {
   content: "";
+  background: url("/Assets/images/main/quest.png");
+  background-size: 40px 40px;
+  display: block;
+  width: 40px;
+  height: 40px;
   position: absolute;
-  top: 0;
-  left: -4px;
-  bottom: 0;
-  margin: auto;
-  width: 48px;
-  height: 124px;
-  background: url("/Assets/images/combo/branch-start.png") no-repeat;
-}
-
-.job_combo_dragoon_03 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999999;
-  margin-bottom: 8px;
-}
-
-.job_combo_ninja_01 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/branch-right.png") no-repeat 370px 0;
-}
-.job_combo_ninja_02 {
-  background: url("/Assets/images/combo/branch-low-right.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999999;
-}
-
-.job_combo_samurai_01 {
-  background: url("/Assets/images/combo/branch-right.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-}
-.job_combo_samurai_02 {
-  background: url("/Assets/images/combo/branch-right-v2.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-}
-.job_combo_samurai_03 {
-  background: url("/Assets/images/combo/branch-low-right.png") no-repeat 150px 0;
-  border-bottom: 1px solid #999999;
-}
-.job_combo_samurai_04 {
-  background: url("/Assets/images/combo/branch-right.png") no-repeat 150px 0;
-}
-.job_combo_samurai_05 {
-  background: url("/Assets/images/combo/branch-low-right.png") no-repeat 150px 0;
-  border-bottom: 1px solid #999999;
-  margin-bottom: 8px;
-}
-
-.job_combo_machinist_01 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999999;
-  margin-bottom: 8px;
-}
-
-.job_combo_dancer_01_inner {
-  width: 640px;
-  padding-left: 55px;
-  padding-right: 165px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 205px 0;
-}
-.job_combo_dancer_02_inner {
-  width: 640px;
-  height: 124px;
-  padding-left: 165px;
-  padding-right: 55px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  background: url("/Assets/images/combo/blue-branch-right.png") no-repeat 95px 0, url("/Assets/images/combo/blue-branch-right.png") no-repeat 315px 0;
-}
-.job_combo_dancer_02_percent {
-  position: absolute;
-  top: 40%;
-  left: 95px;
+  top: 50%;
+  left: 0;
   -webkit-transform: translateY(-50%);
           transform: translateY(-50%);
 }
-.job_combo_dancer_02_percent p {
-  width: 120px;
-}
-.job_combo_dancer_02_percent p span {
-  display: inline-block;
+.bluemage-quest_title a,
+.beastmaster-quest_title a {
+  position: relative;
+  top: 3px;
+  color: var(--guide-link);
   font-size: 16px;
-  font-weight: bold;
-  color: #5c95e5;
+  font-weight: 700;
 }
-
-.job_combo_dancer_02 {
-  position: relative;
+.bluemage-quest_map,
+.beastmaster-quest_map {
+  width: 360px;
+  margin-right: 16px;
 }
-
-.job_combo_dancer_02_percent .job_combo_root_skill {
-  width: 120px;
-  padding: 0 95px 0 5px;
-  text-align: left;
+.bluemage-quest_detail,
+.beastmaster-quest_detail {
+  width: 544px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 8px 16px 0 8px;
   -webkit-box-sizing: border-box;
-  box-sizing: border-box;
+          box-sizing: border-box;
 }
-
-.job_combo_redmage_01 {
-  background: url("/Assets/images/combo/arrow-long.png") no-repeat 150px 0, url("/Assets/images/combo/arrow-long.png") no-repeat 370px 0;
-  border-bottom: 1px solid #999999;
+.bluemage-quest li,
+.beastmaster-quest li {
+  font-size: 14px;
+  color: var(--body-text);
+  padding: 0 0 8px 24px;
 }
-
-.jobguide_menu_wrapper {
-  background: #eaebe6;
-  top: 0;
-  width: 100%;
-  position: fixed;
-  z-index: 50;
-  -webkit-box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.4);
-          box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.4);
+.bluemage-quest li.level,
+.beastmaster-quest li.level {
+  background: url("/Assets/images/main/attributes/level.png") no-repeat 0 0;
+  background-size: 20px 20px;
 }
-.jobguide_menu_list {
-  width: -webkit-max-content;
-  width: -moz-max-content;
-  width: max-content;
-  height: 48px;
-  margin: 0 auto;
+.bluemage-quest li.pos,
+.beastmaster-quest li.pos {
+  background: url("/Assets/images/main/attributes/location.png") no-repeat 0 0;
+  background-size: 20px 20px;
 }
-.jobguide_menu_list > li {
-  float: left;
-  width: auto;
-  height: 48px;
-  position: relative;
-  z-index: 5;
+.bluemage-quest li.npc,
+.beastmaster-quest li.npc {
+  background: url("/Assets/images/main/attributes/npc.png") no-repeat 0 0;
+  background-size: 20px 20px;
 }
-.jobguide_menu_list > li > span {
-  background: #eaebe6;
-  display: block;
-  width: 160px;
-  line-height: 48px;
-  overflow: hidden;
-  cursor: pointer;
-  position: relative;
-  z-index: 10;
-  font-size: 13px;
+.bluemage-quest li.condition,
+.beastmaster-quest li.condition {
+  background: url("/Assets/images/main/attributes/complite.png") no-repeat 0 0;
+  background-size: 20px 20px;
+}
+.bluemage-quest li a,
+.beastmaster-quest li a {
+  color: var(--guide-link);
   font-weight: 700;
-  text-align: center;
 }
-.jobguide_menu_list > .jobguide_sub_menu {
-  opacity: 0;
-  visibility: hidden;
-  top: -150px;
+.bluemage-list,
+.beastmaster-list {
+  margin: 0 10px;
 }
-.jobguide_menu_list:hover > .jobguide_sub_menu {
-  opacity: 1;
-  visibility: visible;
-  top: 48px;
+.bluemage-list li,
+.beastmaster-list li {
+  background: url("/Assets/images/main/bluli.png") no-repeat 0 2px;
+  background-size: 16px 16px;
+  padding-bottom: 32px;
+  padding-left: 20px;
+  font-size: 14px;
 }
-.jobguide_sub_menu {
-  width: 160px;
-  margin: 0 auto;
-  position: absolute;
-  background: #f4f5f2;
-  z-index: 1;
-  padding: 8px 0 5px;
-  -webkit-transition: all 0.4s;
-  transition: all 0.4s;
-  border-radius: 0 0 10px 10px;
+.bluemage-list li li,
+.beastmaster-list li li {
+  background: url("/Assets/images/main/bluli2.png") no-repeat 0 2px;
+  background-size: 16px 16px;
+  padding-bottom: 0;
+  padding-left: 20px;
+  margin-top: 16px;
 }
-.jobguide_sub_menu li a p {
+.bluemage-notes,
+.beastmaster-notes {
+  font-size: inherit;
+  color: var(--note-text);
+}
+.bluemage-image,
+.beastmaster-image {
   display: block;
-  padding: 5px 9px;
-  font-size: 12px;
-  font-weight: 700;
-  text-align: left;
-  -webkit-transition: all 0.3s;
-  transition: all 0.3s;
-  position: relative;
-  text-align: center;
+  margin: 0 auto 16px;
+  border-radius: 8px;
+}
+.bluemage-image_mb,
+.beastmaster-image_mb {
+  display: block;
+  margin: 0 auto 32px;
+  border-radius: 8px;
+}
+.bluemage-image_nb,
+.beastmaster-image_nb {
+  display: block;
+  margin: 0 auto 16px;
+  border-radius: 0;
+}
+.bluemage-indent,
+.beastmaster-indent {
+  padding: 0 16px;
+}
+.bluemage-sub_title,
+.beastmaster-sub_title {
+  font-size: 14px;
+  margin: 0 10px;
+}
+.bluemage-table,
+.beastmaster-table {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  margin: 0 10px 32px;
+  border-top: 1px solid var(--soft-divider);
+}
+.bluemage-table dt,
+.bluemage-table dd,
+.beastmaster-table dt,
+.beastmaster-table dd {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 50%;
+  min-height: 50px;
+  padding: 6px 12px;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  border-bottom: 1px solid var(--soft-divider);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-break: strict;
 }
 
-@media (max-width: 768px) {
-  html {
-    overflow-x: hidden;
-  }
-  .main_header {
-    height: auto;
-    background-size: cover;
-  }
-  .main_header_inner {
-    width: 100%;
-    height: auto;
-  }
-  .main_header_alignment {
-    width: 100%;
-    height: auto;
-    grid-template-rows: auto auto auto;
-    gap: 20px;
-  }
-  .main_header_img img {
-    -webkit-transform: scale(1.1);
-            transform: scale(1.1);
-    max-width: 100%;
-  }
-  .main_header_text {
-    width: 95%;
-  }
-  .main_header_text p {
-    font-size: 13px;
-  }
-  .app_page a {
-    width: 90%;
-    padding: 5px;
-  }
-  .app_page a img {
-    border-radius: 8px;
-  }
-  .link_info {
-    grid-auto-flow: row;
-    gap: 5px;
-    width: 95%;
-    margin-bottom: 10px;
-  }
-  .link_btn {
-    margin-left: 0;
-    width: 100%;
-  }
-  #newsPopup {
-    width: 95%;
-    max-height: 80vh;
-    padding: 15px;
-  }
-  #newsContent {
-    font-size: 13px;
-  }
-  .footer_info {
-    text-align: center;
-  }
-  .warning_info {
-    display: none;
-  }
+.blu_number,
+.bst_number {
+  background-color: #e58600;
+  color: white;
+  padding: 0 5px 0 5px;
+  border-radius: 10px;
 }
-@media (min-width: 992px) {
-  .warning_info {
-    display: none;
-  }
-}
+
 #job_none {
   pointer-events: none;
   opacity: 0.5;
@@ -1609,6 +1350,13 @@ img {
   padding: 0 15px;
 }
 
+.job_bst_color .search {
+  background: var(--bst_color-color);
+}
+.job_bst_color .search #searchInput {
+  background: var(--bst_color-AltColor);
+}
+
 input::-moz-placeholder {
   color: white;
 }
@@ -1625,30 +1373,184 @@ input::placeholder {
   color: white;
 }
 
-.nome_app_top {
+.nome_app_top, body > #floatingSearchBtn {
   display: none;
-  bottom: 20px;
-  right: 20px;
+}
+
+.job_tank .page-tools {
+  --tools-color: var(--tank-color);
+}
+
+.job_healer .page-tools {
+  --tools-color: var(--healer-color);
+}
+
+.job_dps .page-tools {
+  --tools-color: var(--dps-color);
+}
+
+.job_craft .page-tools {
+  --tools-color: var(--craft-color);
+}
+
+.job_gathering .page-tools {
+  --tools-color: var(--gathering-color);
+}
+
+.job_bst_color .page-tools {
+  --tools-color: var(--bst_color-color);
+}
+
+.page-tools {
+  --tools-color: #394356;
   position: fixed;
+  right: 20px;
+  bottom: calc(20px + var(--footer-offset, 0px) + env(safe-area-inset-bottom, 0px));
   z-index: 99;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  overflow: hidden;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1490196078);
+  border-radius: 26px;
+  background: var(--tools-color);
+  background: linear-gradient(150deg, var(--tools-color), color-mix(in srgb, var(--tools-color) 60%, #121925));
+  -webkit-box-shadow: 0 4px 14px rgba(5, 9, 19, 0.2196078431), inset 0 1px rgba(255, 255, 255, 0.0705882353);
+          box-shadow: 0 4px 14px rgba(5, 9, 19, 0.2196078431), inset 0 1px rgba(255, 255, 255, 0.0705882353);
 }
-
-.app_top {
-  display: block;
-  width: 30px;
-  cursor: pointer;
-  background-color: #333333;
-  -webkit-box-shadow: 1px 1px 5px #333333;
-          box-shadow: 1px 1px 5px #333333;
-  padding: 10px;
+.page-tools button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
   border-radius: 50%;
-  -webkit-transition: all 0.4s;
-  transition: all 0.4s;
+  color: #fff;
+  cursor: pointer;
+  -webkit-transition: background-color 140ms;
+  transition: background-color 140ms;
 }
-.app_top:hover {
-  background-color: #575757;
+.page-tools button:hover {
+  background-color: rgba(255, 255, 255, 0.1294117647);
+}
+.page-tools button:active {
+  background-color: rgba(0, 0, 0, 0.1333333333);
+}
+.page-tools button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.page-tools button img {
+  width: 24px;
+  height: 24px;
+}
+.page-tools button:not(:last-child) {
+  margin-bottom: 5px;
+}
+.page-tools button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 22px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2196078431);
+}
+.page-tools .page-tools-top {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 40px;
+          flex: 0 0 40px;
+  min-width: 0;
+  min-height: 0;
+  -webkit-transition: margin 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out 60ms, background-color 140ms, -webkit-flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 220ms ease-out;
+  transition: margin 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out 60ms, background-color 140ms, -webkit-flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 220ms ease-out;
+  transition: flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), margin 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out 60ms, transform 220ms ease-out, background-color 140ms;
+  transition: flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), margin 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out 60ms, transform 220ms ease-out, background-color 140ms, -webkit-flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1), -ms-flex-preferred-size 240ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 220ms ease-out;
+}
+.page-tools .page-tools-top[inert] {
+  -ms-flex-preferred-size: 0;
+      flex-basis: 0;
+  margin: 0;
+  opacity: 0;
+  -webkit-transform: scale(0.7);
+          transform: scale(0.7);
+  pointer-events: none;
+  -webkit-transition-delay: 0s;
+          transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-tools .page-tools-top {
+    -webkit-transition: none;
+    transition: none;
+  }
+}
+.page-tools .theme-toggle .sun {
+  display: none;
+}
+.page-tools .theme-toggle[aria-pressed=true] {
+  color: #ffda95;
+}
+.page-tools .theme-toggle[aria-pressed=true] .moon {
+  display: none;
+}
+.page-tools .theme-toggle[aria-pressed=true] .sun {
+  display: block;
 }
 
+@media (1023px < width < 1160px) {
+  .page-tools {
+    right: 6px;
+  }
+}
+@media (max-width: 1023px) {
+  body > .footer_info:has(~ .page-tools) {
+    margin-top: calc(44px + env(safe-area-inset-bottom, 0px));
+  }
+  .jobguide ~ .page-tools {
+    right: max(3%, (100% - 800px) / 2);
+  }
+  .page-tools {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    padding: 1px;
+    right: 10px;
+    bottom: calc(10px + var(--footer-offset, 0px) + env(safe-area-inset-bottom, 0px));
+  }
+  .page-tools button:not(:last-child) {
+    margin: 0 5px 0 0;
+  }
+  .page-tools button:not(:last-child)::after {
+    top: 9px;
+    bottom: auto;
+    right: -3px;
+    width: 1px;
+    height: 22px;
+  }
+  .jobguide_menu_wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+  .jobguide_menu_wrapper .page-tools {
+    position: static;
+    -webkit-box-flex: 0;
+        -ms-flex: none;
+            flex: none;
+    margin-right: 4px;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+  }
+}
 ::-webkit-scrollbar {
   width: 15px;
   height: 10px;
@@ -1767,7 +1669,7 @@ input::placeholder {
 .jobguide_text {
   margin-bottom: 32px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
 }
 .jobguide_flex {
   margin-bottom: 30px;
@@ -1847,7 +1749,7 @@ input::placeholder {
   border-bottom: 1px solid #ccc;
   font-size: 16px;
   font-weight: 900;
-  color: #585858;
+  color: var(--body-text);
   padding-bottom: 4px;
   line-height: 32px;
   padding-top: 16px;
@@ -1886,7 +1788,7 @@ input::placeholder {
 .jobguide_tank_list p, .jobguide_healer_list p, .jobguide_dps_list p {
   padding: 5px 16px 10px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
 }
 .jobguide_tank_list ul li a {
   color: var(--tank-color);
@@ -1905,11 +1807,6 @@ input::placeholder {
 }
 .jobguide_dps_list ul li a:hover {
   background: rgba(229, 161, 161, 0.2);
-}
-
-.job_name_menu:hover,
-.jobguide_sub_menu li:hover {
-  background: #e5e3d3;
 }
 
 .job--DoWDoM {
@@ -2119,36 +2016,6 @@ input::placeholder {
   height: 32px;
 }
 
-.job_tab li {
-  width: 480px;
-  height: 48px;
-  float: left;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
-  text-align: center;
-  cursor: pointer;
-}
-.job_tab--pve {
-  background: #e5e3d3;
-  -webkit-box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.75) inset, 1px 0 0 0 rgba(255, 255, 255, 0.25) inset, -1px 0 0 0 rgba(0, 0, 0, 0.1) inset;
-          box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.75) inset, 1px 0 0 0 rgba(255, 255, 255, 0.25) inset, -1px 0 0 0 rgba(0, 0, 0, 0.1) inset;
-}
-.job_tab--pve.active {
-  background: #e5e3d3;
-  -webkit-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1) inset;
-          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1) inset;
-}
-.job_tab--pvp {
-  background: #d9d9d9;
-  -webkit-box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.75) inset, 1px 0 0 0 rgba(255, 255, 255, 0.25) inset, -1px 0 0 0 rgba(0, 0, 0, 0.1) inset;
-          box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.75) inset, 1px 0 0 0 rgba(255, 255, 255, 0.25) inset, -1px 0 0 0 rgba(0, 0, 0, 0.1) inset;
-}
-.job_tab--pvp.active {
-  background: #d9d9d9;
-  -webkit-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1) inset;
-          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1) inset;
-}
-
 .job_skill_db-pve {
   background: #e5e3d3;
 }
@@ -2169,18 +2036,18 @@ input::placeholder {
   text-align: right;
   font-size: 14px;
   font-weight: 700;
-  color: #585858;
+  color: var(--body-text);
   font-family: "Noto Sans", sans-serif;
 }
 
 .job_notes_lvl {
-  background: #fffceb;
+  background: var(--notice-bg);
   border-radius: 6px;
   margin: 10px 0;
   padding: 6px;
   font-size: 14px;
   font-weight: 700;
-  color: #b36b24;
+  color: var(--quest-text);
   text-align: center;
 }
 
@@ -2255,11 +2122,11 @@ input::placeholder {
 
 .job_tbody td {
   padding: 3px;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
   vertical-align: middle;
   text-align: left;
   font-size: 12px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.4;
 }
 .job_tbody td p {
@@ -2312,20 +2179,14 @@ input::placeholder {
   padding-right: 8px;
 }
 .job_tbody td .class_quest {
-  color: #b36b24;
+  color: var(--quest-text);
   display: inline-block;
   font-weight: 700;
   font-size: 10px;
 }
-.job_tbody td .distant_range img {
-  width: 16px;
-  height: 16px;
-  vertical-align: top;
-  margin: 0 2px 0 10px;
-}
 
 .job_text {
-  color: #585858;
+  color: var(--body-text);
   margin: 0 10px 16px;
   font-size: 14px;
 }
@@ -2333,7 +2194,7 @@ input::placeholder {
 .job_notes {
   margin: 0 10px;
   font-size: 12px;
-  color: #b2122d;
+  color: var(--note-text);
 }
 
 .job_list {
@@ -2429,7 +2290,7 @@ input::placeholder {
 }
 .content_text {
   font-size: 16px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.5;
   margin-bottom: 64px;
 }
@@ -2586,11 +2447,11 @@ input::placeholder {
 }
 .guide-tbody td {
   padding: 6px 4px;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--divider);
   vertical-align: middle;
   text-align: left;
   font-size: 12px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.4;
 }
 .guide-tbody td.jobclass .jobclass_wrapper,
@@ -2624,7 +2485,7 @@ input::placeholder {
   height: 40px;
 }
 .guide-tbody td .class_quest {
-  color: #b36b24;
+  color: var(--quest-text);
   font-weight: 700;
   font-size: 10px;
 }
@@ -2700,17 +2561,17 @@ input::placeholder {
 }
 .guide-about_map p {
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.5;
   margin-bottom: 1em;
 }
 .guide-about_map p.notes {
-  color: #b2122d;
+  color: var(--note-text);
 }
 .guide-about_text {
   width: 900px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.5;
   margin: 0 auto 32px;
 }
@@ -2746,13 +2607,13 @@ input::placeholder {
 }
 .guide-about_box p {
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   line-height: 1.5;
   margin-bottom: 1em;
 }
 .guide-about_box p a {
   font-weight: 700;
-  color: #2556b8;
+  color: var(--guide-link);
   -webkit-transition: -webkit-text-decoration 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition: -webkit-text-decoration 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition: text-decoration 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -2803,19 +2664,19 @@ input::placeholder {
   margin-bottom: 32px;
   font-size: 14px;
   font-weight: bold;
-  color: #585858;
+  color: var(--body-text);
   text-align: center;
 }
 .guide-about_column li p.notes {
   margin-bottom: 16px;
   font-weight: normal;
-  color: #b2122d;
+  color: var(--note-text);
   text-align: left;
 }
 .guide-notes {
   margin: 0 10px;
   font-size: 12px;
-  color: #b2122d;
+  color: var(--note-text);
 }
 
 .jobclass_wrapper .jobclass_wrapper_icon img {
@@ -2824,13 +2685,13 @@ input::placeholder {
 }
 
 .info_pop {
-  background: #fffceb;
+  background: var(--notice-bg);
   border-radius: 6px;
   margin: 10px 0;
   padding: 6px;
   font-size: 13px;
   font-weight: bold;
-  color: #b36b24;
+  color: var(--quest-text);
   text-align: center;
 }
 
@@ -3030,6 +2891,11 @@ input::placeholder {
   background-attachment: fixed;
 }
 
+.job_bst {
+  background: url("/Assets/images/JobHaider/haider_bst.jpg") no-repeat center top #1f1812;
+  background-attachment: fixed;
+}
+
 .job_crp {
   background: url("/Assets/images/JobHaider/haider_crp.jpg") no-repeat center top #27174c;
   background-attachment: fixed;
@@ -3099,33 +2965,23 @@ table {
   display: none;
 }
 
-.job_tank .jobguide_menu_list > li > span,
 .job_tank .job_nav_title a,
 .job_tank .job_sub_title,
 .job_tank .job_hud_title {
   color: var(--tank-color);
 }
-.job_tank .jobguide_sub_menu li a {
-  color: var(--tank-AltColor);
-}
 .job_tank .job_title {
   background: var(--tank-color);
 }
-.job_tank .job_thead p,
-.job_tank .job_combo_title_sequence,
-.job_tank .job_combo_title_effect {
+.job_tank .job_thead p {
   background: var(--tank-AltColor);
 }
-.job_tank .nav_floating_icon,
-.job_tank ~ .nome_app_top .app_top,
-.job_tank ~ #floatingSearchBtn {
+.job_tank .nav_floating_icon {
   background-color: var(--tank-color);
   -webkit-box-shadow: 1px 1px 5px var(--tank-color);
           box-shadow: 1px 1px 5px var(--tank-color);
 }
-.job_tank .nav_floating_icon:hover,
-.job_tank ~ .nome_app_top .app_top:hover,
-.job_tank ~ #floatingSearchBtn:hover {
+.job_tank .nav_floating_icon:hover {
   background-color: var(--tank-AltColor);
 }
 .job_tank .job_header_role {
@@ -3140,33 +2996,23 @@ table {
   height: 32px;
 }
 
-.job_healer .jobguide_menu_list > li > span,
 .job_healer .job_nav_title a,
 .job_healer .job_sub_title,
 .job_healer .job_hud_title {
   color: var(--healer-color);
 }
-.job_healer .jobguide_sub_menu li a {
-  color: var(--healer-AltColor);
-}
 .job_healer .job_title {
   background: var(--healer-color);
 }
-.job_healer .job_thead p,
-.job_healer .job_combo_title_sequence,
-.job_healer .job_combo_title_effect {
+.job_healer .job_thead p {
   background: var(--healer-AltColor);
 }
-.job_healer .nav_floating_icon,
-.job_healer ~ .nome_app_top .app_top,
-.job_healer ~ #floatingSearchBtn {
+.job_healer .nav_floating_icon {
   background-color: var(--healer-color);
   -webkit-box-shadow: 1px 1px 5px var(--healer-color);
           box-shadow: 1px 1px 5px var(--healer-color);
 }
-.job_healer .nav_floating_icon:hover,
-.job_healer ~ .nome_app_top .app_top:hover,
-.job_healer ~ #floatingSearchBtn:hover {
+.job_healer .nav_floating_icon:hover {
   background-color: var(--healer-AltColor);
 }
 .job_healer .job_header_role {
@@ -3181,33 +3027,23 @@ table {
   height: 32px;
 }
 
-.job_dps .jobguide_menu_list > li > span,
 .job_dps .job_nav_title a,
 .job_dps .job_sub_title,
 .job_dps .job_hud_title {
   color: var(--dps-color);
 }
-.job_dps .jobguide_sub_menu li a {
-  color: var(--dps-AltColor);
-}
 .job_dps .job_title {
   background: var(--dps-color);
 }
-.job_dps .job_thead p,
-.job_dps .job_combo_title_sequence,
-.job_dps .job_combo_title_effect {
+.job_dps .job_thead p {
   background: var(--dps-AltColor);
 }
-.job_dps .nav_floating_icon,
-.job_dps ~ .nome_app_top .app_top,
-.job_dps ~ #floatingSearchBtn {
+.job_dps .nav_floating_icon {
   background-color: var(--dps-color);
   -webkit-box-shadow: 1px 1px 5px var(--dps-color);
           box-shadow: 1px 1px 5px var(--dps-color);
 }
-.job_dps .nav_floating_icon:hover,
-.job_dps ~ .nome_app_top .app_top:hover,
-.job_dps ~ #floatingSearchBtn:hover {
+.job_dps .nav_floating_icon:hover {
   background-color: var(--dps-AltColor);
 }
 .job_dps .job_header_role {
@@ -3216,6 +3052,37 @@ table {
           box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.5019607843);
 }
 .job_dps .job_header_role img {
+  display: inline-block;
+  margin-right: 4px;
+  width: 32px;
+  height: 32px;
+}
+
+.job_bst_color .job_nav_title a,
+.job_bst_color .job_sub_title,
+.job_bst_color .job_hud_title {
+  color: var(--bst_color-color);
+}
+.job_bst_color .job_title {
+  background: var(--bst_color-color);
+}
+.job_bst_color .job_thead p {
+  background: var(--bst_color-AltColor);
+}
+.job_bst_color .nav_floating_icon {
+  background-color: var(--bst_color-color);
+  -webkit-box-shadow: 1px 1px 5px var(--bst_color-color);
+          box-shadow: 1px 1px 5px var(--bst_color-color);
+}
+.job_bst_color .nav_floating_icon:hover {
+  background-color: var(--bst_color-AltColor);
+}
+.job_bst_color .job_header_role {
+  background: var(--bst_color-color);
+  -webkit-box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.5019607843);
+          box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.5019607843);
+}
+.job_bst_color .job_header_role img {
   display: inline-block;
   margin-right: 4px;
   width: 32px;
@@ -3231,20 +3098,10 @@ table {
 }
 .job_craft .guide-sub_title,
 .job_craft .guide-about_title,
-.job_craft .guide-about_lead,
-.job_craft .jobguide_menu_list > li > span,
-.job_craft .jobguide_sub_menu li a {
+.job_craft .guide-about_lead {
   color: var(--craft-color);
 }
 .job_craft .nav_floating_icon:hover {
-  background-color: var(--craft-AltColor);
-}
-.job_craft ~ .nome_app_top .app_top {
-  background: var(--craft-color);
-  -webkit-box-shadow: 1px 1px 5px var(--craft-color);
-          box-shadow: 1px 1px 5px var(--craft-color);
-}
-.job_craft ~ .nome_app_top .app_top:hover {
   background-color: var(--craft-AltColor);
 }
 .job_craft .guide-about_subtitle {
@@ -3261,20 +3118,10 @@ table {
 }
 .job_gathering .guide-sub_title,
 .job_gathering .guide-about_title,
-.job_gathering .guide-about_lead,
-.job_gathering .jobguide_menu_list > li > span,
-.job_gathering .jobguide_sub_menu li a {
+.job_gathering .guide-about_lead {
   color: var(--gathering-color);
 }
 .job_gathering .nav_floating_icon:hover {
-  background-color: var(--gathering-AltColor);
-}
-.job_gathering ~ .nome_app_top .app_top {
-  background: var(--gathering-color);
-  -webkit-box-shadow: 1px 1px 5px var(--gathering-color);
-          box-shadow: 1px 1px 5px var(--gathering-color);
-}
-.job_gathering ~ .nome_app_top .app_top:hover {
   background-color: var(--gathering-AltColor);
 }
 .job_gathering .guide-about_subtitle {
@@ -3290,12 +3137,12 @@ table {
 .job_hud_text {
   margin: 0 10px 16px 10px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
 }
 .job_hud_text .txt_red {
   font-size: 14px;
   font-weight: 400;
-  color: #b2122d !important;
+  color: var(--note-text) !important;
 }
 .job_hud_layout--pve, .job_hud_layout--pvp {
   text-align: center;
@@ -3308,7 +3155,7 @@ table {
 .job_hud_layout--pve td, .job_hud_layout--pvp td {
   padding: 6px 20px 16px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   vertical-align: top;
 }
 .job_hud_layout--pve.column03 th, .job_hud_layout--pvp.column03 th {
@@ -3319,17 +3166,17 @@ table {
 }
 .job_hud_layout--pve_simple, .job_hud_layout--pvp_simple {
   padding-top: 32px;
-  border-top: 1px solid #999;
+  border-top: 1px solid var(--divider);
 }
 .job_hud_layout--pve_simple_caption, .job_hud_layout--pvp_simple_caption {
   font-size: 12px;
-  color: #585858;
+  color: var(--body-text);
   text-align: center;
   padding-top: 0;
 }
 .job_hud_layout--pve_simple_title, .job_hud_layout--pvp_simple_title {
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   font-weight: 700;
   text-align: left;
   margin-bottom: 5px;
@@ -3337,7 +3184,7 @@ table {
 .job_hud_layout--pve_simple_text, .job_hud_layout--pvp_simple_text {
   margin-bottom: 16px;
   font-size: 14px;
-  color: #585858;
+  color: var(--body-text);
   text-align: left;
 }
 .job_hud_layout--pve_simple img, .job_hud_layout--pvp_simple img {
@@ -3363,151 +3210,6 @@ table {
   float: left;
   margin-right: 20px;
   display: block;
-}
-
-.bluemage_content {
-  padding: 16px 5px 5px !important;
-}
-.bluemage_content .job_title,
-.bluemage_content .job_notes_lv80,
-.bluemage_content .job_update {
-  margin-left: 5px;
-  margin-right: 5px;
-}
-.bluemage_content .job_content_wrapper .job_table {
-  width: 950px;
-}
-.bluemage-content {
-  padding-bottom: 32px;
-}
-.bluemage-text {
-  font-size: 14px;
-  color: #585858;
-  margin: 0 10px;
-  padding-bottom: 32px;
-}
-.bluemage-text .eorzeadb_link {
-  color: #2556b8;
-}
-.bluemage-quest {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  margin: 0 10px;
-  padding-bottom: 32px;
-}
-.bluemage-quest_title {
-  background: rgba(128, 102, 51, 0.1);
-  height: 28px;
-  margin: 0 10px;
-  padding-left: 44px;
-  border-radius: 14px;
-  position: relative;
-}
-.bluemage-quest_title::before {
-  content: "";
-  background: url("/Assets/images/main/quest.png");
-  background-size: 40px 40px;
-  display: block;
-  width: 40px;
-  height: 40px;
-  position: absolute;
-  top: 50%;
-  left: 0;
-  -webkit-transform: translateY(-50%);
-          transform: translateY(-50%);
-}
-.bluemage-quest_title a {
-  position: relative;
-  top: 3px;
-  color: #2556b8;
-  font-size: 16px;
-  font-weight: 700;
-}
-.bluemage-quest_map {
-  width: 360px;
-  margin-right: 16px;
-}
-.bluemage-quest_detail {
-  width: 544px;
-  background: rgba(255, 255, 255, 0.35);
-  border-radius: 8px;
-  padding: 8px 16px 0 8px;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-}
-.bluemage-quest li {
-  font-size: 14px;
-  color: #585858;
-  padding: 0 0 8px 24px;
-}
-.bluemage-quest li.level {
-  background: url("/Assets/images/main/attributes/level.png") no-repeat 0 0;
-  background-size: 20px 20px;
-}
-.bluemage-quest li.pos {
-  background: url("/Assets/images/main/attributes/location.png") no-repeat 0 0;
-  background-size: 20px 20px;
-}
-.bluemage-quest li.npc {
-  background: url("/Assets/images/main/attributes/npc.png") no-repeat 0 0;
-  background-size: 20px 20px;
-}
-.bluemage-quest li.condition {
-  background: url("/Assets/images/main/attributes/complite.png") no-repeat 0 0;
-  background-size: 20px 20px;
-}
-.bluemage-quest li a {
-  color: #2556b8;
-  font-weight: 700;
-}
-.bluemage-list {
-  margin: 0 10px;
-}
-.bluemage-list li {
-  background: url("/Assets/images/main/bluli.png") no-repeat 0 2px;
-  background-size: 16px 16px;
-  padding-bottom: 32px;
-  padding-left: 20px;
-  font-size: 14px;
-}
-.bluemage-list li li {
-  background: url("/Assets/images/main/bluli2.png") no-repeat 0 2px;
-  background-size: 16px 16px;
-  padding-bottom: 0;
-  padding-left: 20px;
-  margin-top: 16px;
-}
-.bluemage-notes {
-  font-size: inherit;
-  color: #b2122d;
-}
-.bluemage-image {
-  display: block;
-  margin: 0 auto 16px;
-  border-radius: 8px;
-}
-.bluemage-image_mb {
-  display: block;
-  margin: 0 auto 32px;
-  border-radius: 8px;
-}
-.bluemage-indent {
-  padding: 0 16px;
-}
-.bluemage-sub_title {
-  font-size: 14px;
-  margin: 0 10px;
-}
-
-.blu_number {
-  background-color: #e58600;
-  color: white;
-  padding: 0 5px 0 5px;
-  border-radius: 10px;
 }
 
 .error_info {
@@ -3550,8 +3252,990 @@ table {
   display: none;
 }
 
-.classification,
-.cost,
-.recast {
-  text-align: center !important;
-}/*# sourceMappingURL=style.css.map */
+@media (width > 1023px) {
+  .classification,
+  .cost,
+  .recast {
+    text-align: center !important;
+  }
+}
+.fade-element {
+  opacity: 0;
+  visibility: hidden;
+  -webkit-transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.fade-element.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 1023px) {
+  html {
+    -moz-text-size-adjust: 100%;
+     -ms-text-size-adjust: 100%;
+         text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+  }
+  :focus-visible {
+    outline: 3px solid #b58027;
+    outline-offset: 2px;
+  }
+  .jobguide, .footer_info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .footer_info {
+    text-align: center;
+    line-height: 1.6;
+  }
+  .jobguide_header, .job_header {
+    height: auto;
+    background-attachment: scroll;
+    background-size: cover;
+  }
+  .jobguide_header .jobguide_header_inner {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    grid-template: auto auto auto/minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+  }
+  .jobguide_header .jobguide_header_inner h1 {
+    width: 100%;
+    height: auto;
+    text-align: center;
+  }
+  .jobguide_header_inner h1 img {
+    max-width: 100%;
+    height: auto;
+    max-height: 210px;
+    -webkit-transform: none;
+            transform: none;
+  }
+  .link_info {
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 6px;
+  }
+  .link_btn {
+    margin: 0;
+    height: auto;
+    min-height: 44px;
+  }
+  .link_btn:has(.link_update) {
+    grid-column: 1/-1;
+  }
+  .link_update {
+    width: auto;
+    text-align: center;
+  }
+  .jobguide {
+    display: block;
+  }
+  .jobguide_catch p {
+    width: 95%;
+    font-size: 16px;
+  }
+  .jobguide_content {
+    width: min(94%, 800px);
+  }
+  .jobguide_flex {
+    gap: 16px;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .jobguide_tank, .jobguide_healer {
+    -webkit-box-flex: 1;
+        -ms-flex: 1 1 310px;
+            flex: 1 1 310px;
+  }
+  .jobguide_tank, .jobguide_healer, .jobguide__dps, .jobguide_dps {
+    width: 100%;
+    margin-right: 0;
+  }
+  .jobguide_dps {
+    float: none;
+  }
+  .jobguide_tank_list ul, .jobguide_healer_list ul, .jobguide_dps_list ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+  .jobguide_tank_list ul li a, .jobguide_healer_list ul li a, .jobguide_dps_list ul li a {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    line-height: 1.35;
+    padding: 5px 10px;
+  }
+  .job_list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .job_list_wrapper {
+    padding: 14px 8px;
+  }
+  .job_list li, .job_list li a > img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  .job_list li a p {
+    padding: 4px;
+    font-size: clamp(12px, 2vw, 16px);
+  }
+  .job_list li a p i {
+    width: 28px;
+    height: 28px;
+    margin-right: 3px;
+    -ms-flex-negative: 0;
+        flex-shrink: 0;
+  }
+  .mobile-menu {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    min-width: 0;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 0 4px;
+    gap: 4px;
+    color: var(--accent, var(--role));
+  }
+  .mobile-menu button {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 6px;
+    height: 40px;
+    border-radius: 20px;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    -webkit-box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent);
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent);
+    color: inherit;
+    font: 700 clamp(12px, 3.45vw, 15px) "Noto Sans", sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .mobile-menu button::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    -webkit-transform: translateY(-2px) rotate(45deg);
+            transform: translateY(-2px) rotate(45deg);
+  }
+  .mobile-menu button[aria-expanded=true] {
+    background: var(--role-base, var(--role));
+    color: white;
+  }
+  .mobile-menu button[aria-expanded=true]::after {
+    -webkit-transform: translateY(2px) rotate(225deg);
+            transform: translateY(2px) rotate(225deg);
+  }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .mobile-menu button {
+    -webkit-transition: color 160ms, background-color 160ms;
+    transition: color 160ms, background-color 160ms;
+  }
+  .mobile-menu button::after {
+    -webkit-transition: -webkit-transform 160ms;
+    transition: -webkit-transform 160ms;
+    transition: transform 160ms;
+    transition: transform 160ms, -webkit-transform 160ms;
+  }
+}
+@media (max-width: 1023px) and (max-width: 430px) {
+  .mobile-menu button:not(:only-child) {
+    gap: 4px;
+  }
+  .mobile-menu button:not(:only-child)::after {
+    display: none;
+  }
+}
+@media (max-width: 1023px) and (max-width: 345px) {
+  .mobile-menu button:not(:only-child) svg {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .job-nav, .nav_floating_list.fixed {
+    position: fixed;
+    inset: 48px 0 auto;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    width: min(100%, 540px);
+    max-width: 100%;
+    margin: auto;
+    height: auto;
+    max-height: calc(100vh - 60px);
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    -ms-scroll-chaining: none;
+        overscroll-behavior: contain;
+    background: #f4f5f2;
+    padding: 12px;
+    border-radius: 0 0 14px 14px;
+    -webkit-box-shadow: 0 12px 22px rgba(21, 21, 36, 0.2666666667);
+            box-shadow: 0 12px 22px rgba(21, 21, 36, 0.2666666667);
+    z-index: 105;
+  }
+  .job-nav-heading, .job_nav_title a {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 8px;
+  }
+  .job-nav-heading::after, .job_nav_title a::after {
+    content: "";
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.25;
+  }
+  .jobguide_menu_wrapper {
+    z-index: 110;
+  }
+  .jobguide_menu_wrapper.mobile-open .job-nav {
+    display: grid;
+  }
+  .job-nav {
+    display: none;
+    gap: 12px;
+    background: var(--nav-surface, #f4f5f2);
+  }
+  .job-nav button {
+    display: none;
+  }
+  .job-nav-heading {
+    padding: 0 4px 4px;
+    line-height: 22px;
+  }
+  .job-nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .job-nav-list a {
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 10px;
+    color: var(--nav-accent);
+    background: var(--raised, #fff);
+  }
+  .job-nav-list a:active {
+    -webkit-box-shadow: inset 0 0 0 1px var(--nav-accent);
+            box-shadow: inset 0 0 0 1px var(--nav-accent);
+  }
+  .nav_floating_icon.fixed {
+    display: none;
+  }
+  .nav_floating_list.fixed {
+    display: none !important;
+  }
+  .nav_floating_list.fixed.mobile-open {
+    display: block !important;
+    opacity: 1 !important;
+  }
+  .nav_floating_list_wrapper {
+    height: auto;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+  }
+  .nav_floating_list ul {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    gap: 4px;
+  }
+  .job_nav_title a {
+    padding: 8px 0;
+  }
+  .search #searchInput {
+    width: 100%;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .job_header {
+    background-position: 64% top;
+    padding-bottom: 14px;
+  }
+  .job_header_inner {
+    width: min(94%, 920px);
+  }
+  .job_header_nome, .job_header_text {
+    width: min(100%, 480px);
+  }
+  .job_header_nome > img {
+    max-width: 100%;
+    height: auto;
+  }
+  .job_header_role {
+    margin: 6px 0;
+    max-width: 95%;
+  }
+  .job_header_text {
+    height: auto;
+    background: rgba(16, 21, 32, 0.8);
+  }
+  .job_header_text p {
+    height: auto;
+    overflow: visible;
+    line-height: 1.5;
+  }
+  .job_header_quest {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: 6px;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    margin-left: 0;
+  }
+  .job_db {
+    margin-right: 0;
+  }
+  .job_db span {
+    height: auto;
+    padding-block: 10px;
+  }
+  .job_skill_list {
+    width: min(100%, 960px);
+    height: auto;
+    padding: 12px 0;
+  }
+  .job_skill_list [id] {
+    scroll-margin-top: 54px;
+  }
+  .job_content_wrapper {
+    margin-bottom: 28px;
+  }
+  .job_title {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+  .job_title, .guide-title, .guide-about_subtitle, .guide-about_title {
+    height: auto;
+    min-height: 32px;
+    line-height: 1.4;
+    padding-block: 6px;
+  }
+  .jobguide .job_skill_list :is(.job_table, .guide-table) {
+    width: 100%;
+    display: block;
+  }
+  :is(.job_table, .guide-table) > colgroup {
+    display: none;
+  }
+  :is(.job_table, .guide-table) > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .job_tbody, .guide-tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    -webkit-box-align: stretch;
+        -ms-flex-align: stretch;
+            align-items: stretch;
+  }
+}
+@media (max-width: 1023px) and (min-width: 740px) {
+  .job_tbody, .guide-tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .job_tbody > tr, .guide-tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: -webkit-max-content;
+    grid-auto-rows: max-content;
+    -ms-flex-line-pack: start;
+        align-content: start;
+    background: #fffef9;
+    border-radius: 8px;
+    -webkit-box-shadow: 0 1px 3px rgba(49, 44, 32, 0.2);
+            box-shadow: 0 1px 3px rgba(49, 44, 32, 0.2);
+    overflow: hidden;
+  }
+  .job_tbody > tr:empty, .guide-tbody > tr:empty {
+    display: none;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    margin: 0;
+    padding: 6px 12px;
+    border: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+    color: #383836;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.skill {
+    background: var(--role);
+    color: #fff;
+    font-size: 16px;
+    padding: 6px 10px;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.classification, .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.jobclass {
+    background-color: #f1efe6;
+    font-size: 13px;
+    font-weight: 700;
+    color: #504c42;
+    border-bottom: 1px solid rgba(115, 97, 64, 0.2);
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.jobclass:not(:has(~ .classification)) {
+    grid-column: 1/-1;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.cost {
+    grid-column: 1/-1;
+    padding-block: 4px;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.cost::before {
+    display: inline;
+    margin-right: 8px;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.cost-empty {
+    display: none;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.content {
+    padding: 12px;
+    border-top: 1px solid rgba(115, 97, 64, 0.2);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .job_skill_list .job_tbody[data-type=PvPRoleActions] tr > td.jobclass {
+    display: none;
+  }
+  .job_skill_list tr:not(:has(> .jobclass)) > td.classification,
+  .job_skill_list .job_tbody[data-type=PvPRoleActions] tr > td.classification {
+    grid-column: 1/-1;
+  }
+  .job_skill_list td.skill .skill_wrapper p strong {
+    font-size: inherit;
+  }
+  .job_skill_list td.skill .skill_wrapper p .class_quest {
+    font-size: 13px;
+    color: #fffed1;
+    text-decoration: underline;
+  }
+  .job_skill_list td.content img {
+    max-width: 100%;
+    height: auto;
+  }
+  .job_skill_list tr > td:is(.skill, .content, .distant_range, .requires) {
+    grid-column: 1/-1;
+  }
+  .job_skill_list tr > td.jobclass .jobclass_wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 4px;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+  }
+  .job_skill_list tr > td.jobclass .jobclass_wrapper_icon {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    width: auto;
+  }
+  .job_skill_list tr > td.jobclass .jobclass_wrapper_icon img {
+    width: 24px;
+    height: 24px;
+  }
+  .job_skill_list tr > td.requires::before {
+    content: "Требуется";
+  }
+  .job_skill_list tr > td.cast::before {
+    content: "Применение";
+  }
+  .job_skill_list tr > td.recast::before {
+    content: "Перезарядка";
+  }
+  .job_skill_list tr > td.cost::before {
+    content: "Стоимость";
+  }
+  .job_skill_list tr > td::before, .job_skill_list tr > td.distant_range > div::before {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #665e50;
+  }
+  .job_skill_list tr > td.distant_range {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .job_skill_list tr > td.distant_range .range::before {
+    content: "Дальность";
+  }
+  .job_skill_list tr > td.distant_range .radius::before {
+    content: "Радиус";
+  }
+  .job_skill_list tr > td.distant_range > div {
+    text-align: left;
+  }
+  .job_skill_list tr > td.distant_range img {
+    margin: 0 4px 0 0;
+    vertical-align: middle;
+  }
+  .job_hud_layout--pve, .job_hud_layout--pvp {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .job_skill_list :is(.job_hud_layout--pve, .job_hud_layout--pvp) :is(td, th) {
+    padding-inline: 3px;
+  }
+  .job_skill_list :is(.job_hud_layout--pve_simple, .job_hud_layout--pvp_simple, .guide-about_map, .guide-about_box, .guide-about_column, .bluemage-content, .beastmaster-content) img {
+    max-width: 100%;
+    height: auto;
+  }
+  .job_hud_image, .job_skill_list :is(.job_hud_layout--pve, .job_hud_layout--pvp) img {
+    max-width: 100%;
+    height: auto;
+    float: none;
+    margin-inline: auto;
+  }
+  .job_hud_layout--mb16, .job_hud_layout--mb32, .guide-about_map, .guide-about_box, .guide-about_column, .bluemage-quest, .beastmaster-quest {
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    gap: 12px;
+    height: auto;
+  }
+  .guide-about_map_text, .guide-about_box_text, .guide-about_box, .guide-about_text, .guide-about_lead, .guide-about_box_image, .guide-about_column li, .bluemage-quest_map, .beastmaster-quest_map, .bluemage-quest_detail, .beastmaster-quest_detail {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    max-width: 100%;
+    width: auto;
+    margin-inline: 0;
+  }
+  .guide-about_map img, .guide-about_box_image img {
+    margin-inline: auto;
+  }
+  .bluemage-quest_title, .beastmaster-quest_title {
+    height: auto;
+    min-height: 32px;
+    padding-bottom: 6px;
+  }
+}
+@media (max-width: 480px) {
+  .link_info, .jobguide_header_inner .link_info {
+    grid-template-columns: 1fr;
+  }
+  .job_header_quest, .job_db {
+    width: 100%;
+    margin-left: 0;
+  }
+  .job_skill_db-pve, .job_skill_db-pvp {
+    padding-inline: 8px;
+  }
+  .content_title {
+    font-size: 18px;
+  }
+  .crafting_gathering_guide > .content {
+    padding-inline: 8px;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --color-set-1: #11161e;
+  --color-set-3: #10141c;
+  --color-error: #ff9a9f;
+  --link: #f2d399;
+  --heading: #f3f5fa;
+  --body-text: #ccd3de;
+  --secondary: #aab6c9;
+  --guide-link: #a2c6ff;
+  --notice-bg: #302b24;
+  --quest-text: #f2cd88;
+  --note-text: #ff9da5;
+  --panel: #1a202b;
+  --raised: #232b38;
+  --divider: #353e4d;
+  --soft-divider: #303947;
+  --accent: var(--link);
+  --tank-color: #334e80;
+  --tank-accent: #adcaff;
+  --tank-AltColor: #2a3c5b;
+}
+:root[data-theme=dark] .job_tank {
+  --accent: var(--tank-accent);
+  --role-base: var(--tank-color);
+  --role-bar: var(--tank-AltColor);
+}
+:root[data-theme=dark] {
+  --healer-color: #265642;
+  --healer-accent: #92dfb2;
+  --healer-AltColor: #233f37;
+}
+:root[data-theme=dark] .job_healer {
+  --accent: var(--healer-accent);
+  --role-base: var(--healer-color);
+  --role-bar: var(--healer-AltColor);
+}
+:root[data-theme=dark] {
+  --dps-color: #723947;
+  --dps-accent: #ffafb2;
+  --dps-AltColor: #4a2e3a;
+}
+:root[data-theme=dark] .job_dps {
+  --accent: var(--dps-accent);
+  --role-base: var(--dps-color);
+  --role-bar: var(--dps-AltColor);
+}
+:root[data-theme=dark] {
+  --craft-color: #574283;
+  --craft-accent: #cdb5ff;
+  --craft-AltColor: #3c3258;
+}
+:root[data-theme=dark] .job_craft {
+  --accent: var(--craft-accent);
+  --role-base: var(--craft-color);
+  --role-bar: var(--craft-AltColor);
+}
+:root[data-theme=dark] {
+  --gathering-color: #66502d;
+  --gathering-accent: #f3cf86;
+  --gathering-AltColor: #473b2b;
+}
+:root[data-theme=dark] .job_gathering {
+  --accent: var(--gathering-accent);
+  --role-base: var(--gathering-color);
+  --role-bar: var(--gathering-AltColor);
+}
+:root[data-theme=dark] {
+  --bst_color-color: #205962;
+  --bst_color-accent: #83dfdf;
+  --bst_color-AltColor: #203f47;
+}
+:root[data-theme=dark] .job_bst_color {
+  --accent: var(--bst_color-accent);
+  --role-base: var(--bst_color-color);
+  --role-bar: var(--bst_color-AltColor);
+}
+:root[data-theme=dark] body, :root[data-theme=dark] .jobguide {
+  background-color: var(--color-set-3);
+  color: var(--body-text);
+}
+:root[data-theme=dark] :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:root[data-theme=dark] ::-webkit-scrollbar {
+  background-color: var(--color-set-1);
+  border-color: var(--color-set-1);
+}
+:root[data-theme=dark] ::-webkit-scrollbar-thumb {
+  background-color: #647289;
+}
+:root[data-theme=dark] .footer_info {
+  color: var(--secondary);
+}
+:root[data-theme=dark] .preloader {
+  background-color: var(--color-set-3);
+}
+:root[data-theme=dark] .error_info {
+  background-color: #321f28;
+}
+:root[data-theme=dark] .link_btn {
+  background-color: rgba(16, 22, 33, 0.8588235294);
+}
+:root[data-theme=dark] .link_btn:hover {
+  background-color: #191f2a;
+}
+:root[data-theme=dark] .jobguide_catch {
+  background: #492832;
+}
+:root[data-theme=dark] .job--DoHDoL ~ .jobguide_catch {
+  background: #213e34;
+}
+:root[data-theme=dark] .jobguide_text a, :root[data-theme=dark] .content_text a, :root[data-theme=dark] .job_notes_lvl a {
+  color: var(--guide-link);
+}
+:root[data-theme=dark] .jobguide_tank {
+  --card-color: var(--tank-color);
+  --card-accent: var(--tank-accent);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(130deg, var(--panel) 30%, color-mix(in srgb, var(--card-color) 30%, var(--panel)));
+  -webkit-box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+          box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+}
+:root[data-theme=dark] .jobguide_tank::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/Assets/images/DoWDoM/Dark/Tank.png") no-repeat right bottom;
+  opacity: 0.14;
+}
+:root[data-theme=dark] .jobguide_tank h2 {
+  background: linear-gradient(100deg, var(--card-color), color-mix(in srgb, var(--card-color) 50%, var(--panel)));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.0705882353);
+}
+:root[data-theme=dark] .jobguide_tank h3 {
+  color: var(--heading);
+  border-color: var(--divider);
+}
+:root[data-theme=dark] .jobguide_tank ul li a {
+  color: var(--card-accent);
+}
+:root[data-theme=dark] .jobguide_tank ul li a:hover, :root[data-theme=dark] .jobguide_tank ul li a:focus-visible {
+  background: rgba(255, 255, 255, 0.0509803922);
+}
+:root[data-theme=dark] .jobguide_healer {
+  --card-color: var(--healer-color);
+  --card-accent: var(--healer-accent);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(130deg, var(--panel) 30%, color-mix(in srgb, var(--card-color) 30%, var(--panel)));
+  -webkit-box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+          box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+}
+:root[data-theme=dark] .jobguide_healer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/Assets/images/DoWDoM/Dark/Healer.png") no-repeat right bottom;
+  opacity: 0.14;
+}
+:root[data-theme=dark] .jobguide_healer h2 {
+  background: linear-gradient(100deg, var(--card-color), color-mix(in srgb, var(--card-color) 50%, var(--panel)));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.0705882353);
+}
+:root[data-theme=dark] .jobguide_healer h3 {
+  color: var(--heading);
+  border-color: var(--divider);
+}
+:root[data-theme=dark] .jobguide_healer ul li a {
+  color: var(--card-accent);
+}
+:root[data-theme=dark] .jobguide_healer ul li a:hover, :root[data-theme=dark] .jobguide_healer ul li a:focus-visible {
+  background: rgba(255, 255, 255, 0.0509803922);
+}
+:root[data-theme=dark] .jobguide__dps {
+  --card-color: var(--dps-color);
+  --card-accent: var(--dps-accent);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(130deg, var(--panel) 30%, color-mix(in srgb, var(--card-color) 30%, var(--panel)));
+  -webkit-box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+          box-shadow: 0 0 0 1px var(--divider), 0 8px 18px rgba(0, 0, 0, 0.1333333333);
+}
+:root[data-theme=dark] .jobguide__dps::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/Assets/images/DoWDoM/Dark/DPS.png") no-repeat right bottom;
+  opacity: 0.14;
+}
+:root[data-theme=dark] .jobguide__dps h2 {
+  background: linear-gradient(100deg, var(--card-color), color-mix(in srgb, var(--card-color) 50%, var(--panel)));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.0705882353);
+}
+:root[data-theme=dark] .jobguide__dps h3 {
+  color: var(--heading);
+  border-color: var(--divider);
+}
+:root[data-theme=dark] .jobguide__dps ul li a {
+  color: var(--card-accent);
+}
+:root[data-theme=dark] .jobguide__dps ul li a:hover, :root[data-theme=dark] .jobguide__dps ul li a:focus-visible {
+  background: rgba(255, 255, 255, 0.0509803922);
+}
+:root[data-theme=dark] .jobguide__dps::before {
+  background-position: 72px bottom;
+}
+:root[data-theme=dark] .job_list.crafter {
+  --accent: var(--craft-accent);
+}
+:root[data-theme=dark] .job_list.gatherer {
+  --accent: var(--gathering-accent);
+}
+:root[data-theme=dark] .job_list li a {
+  background: linear-gradient(160deg, var(--raised), var(--panel));
+  -webkit-box-shadow: inset 0 0 0 1px var(--divider);
+          box-shadow: inset 0 0 0 1px var(--divider);
+}
+:root[data-theme=dark] .job_list li a:hover {
+  -webkit-box-shadow: inset 0 0 0 1px var(--accent);
+          box-shadow: inset 0 0 0 1px var(--accent);
+}
+:root[data-theme=dark] .job_list li a p {
+  color: var(--accent);
+  text-shadow: 0 1px 5px #0e111a;
+}
+:root[data-theme=dark] .jobguide_menu_wrapper {
+  --nav-surface: var(--color-set-1);
+}
+:root[data-theme=dark] .nav_floating_list {
+  background-color: var(--raised);
+  -webkit-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3333333333);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3333333333);
+}
+:root[data-theme=dark] .job_nav_title a, :root[data-theme=dark] .job_sub_title, :root[data-theme=dark] .job_hud_title,
+:root[data-theme=dark] .guide-sub_title, :root[data-theme=dark] .guide-about_title, :root[data-theme=dark] .guide-about_lead {
+  color: var(--accent);
+}
+:root[data-theme=dark] .job_db span {
+  background: rgba(16, 22, 33, 0.9215686275);
+}
+:root[data-theme=dark] .tab_craft li.js-tab-trigger.active, :root[data-theme=dark] .tab_gatherer li.js-tab-trigger.active {
+  background: var(--role-bar);
+}
+:root[data-theme=dark] .job_skill_db-pve, :root[data-theme=dark] .job_skill_db-pvp {
+  background: var(--panel);
+  -webkit-box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1333333333);
+          box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1333333333);
+}
+:root[data-theme=dark] .job_update {
+  color: var(--secondary);
+}
+:root[data-theme=dark] .job_notes_lvl, :root[data-theme=dark] .info_pop {
+  -webkit-box-shadow: inset 0 0 0 1px rgba(242, 205, 136, 0.1490196078);
+          box-shadow: inset 0 0 0 1px rgba(242, 205, 136, 0.1490196078);
+}
+:root[data-theme=dark] .job_notes_lvl a, :root[data-theme=dark] .info_pop a {
+  color: var(--link);
+  text-decoration: underline;
+}
+:root[data-theme=dark] .job_title, :root[data-theme=dark] .guide-title {
+  background: linear-gradient(100deg, var(--role-base), var(--role-bar));
+  -webkit-box-shadow: inset 3px 0 var(--accent);
+          box-shadow: inset 3px 0 var(--accent);
+}
+:root[data-theme=dark] .job_thead p, :root[data-theme=dark] .guide-thead p {
+  color: var(--heading);
+}
+:root[data-theme=dark] .job_thead hr {
+  background-color: var(--panel);
+}
+:root[data-theme=dark] .bluemage-quest_detail, :root[data-theme=dark] .beastmaster-quest_detail {
+  background: var(--raised);
+}
+:root[data-theme=dark] .bluemage-quest_title, :root[data-theme=dark] .beastmaster-quest_title {
+  background: var(--notice-bg);
+}
+:root[data-theme=dark] .blu_number, :root[data-theme=dark] .bst_number {
+  color: #ffda95;
+  background-color: #583d22;
+}
+:root[data-theme=dark] .search {
+  background: var(--role-base);
+}
+:root[data-theme=dark] .search #searchInput {
+  background: var(--role-bar);
+}
+:root[data-theme=dark] .guide-about_subtitle {
+  background: -webkit-gradient(linear, left top, right top, from(var(--role-base)), to(transparent));
+  background: linear-gradient(to right, var(--role-base), transparent);
+}
+:root[data-theme=dark] .skill_update td {
+  background: #393126;
+}
+:root[data-theme=dark] .skill_new td {
+  background: #3e2833;
+}
+@media (width > 1023px) {
+  :root[data-theme=dark] .job_tbody tr:nth-child(even), :root[data-theme=dark] .guide-tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.0117647059);
+  }
+  :root[data-theme=dark] .job_tbody tr:hover, :root[data-theme=dark] .job_tbody tr:focus-within, :root[data-theme=dark] .guide-tbody tr:hover, :root[data-theme=dark] .guide-tbody tr:focus-within {
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+    -webkit-box-shadow: inset 2px 0 var(--accent);
+            box-shadow: inset 2px 0 var(--accent);
+  }
+  :root[data-theme=dark] .job_tbody td.skill strong, :root[data-theme=dark] .guide-tbody td.skill strong {
+    color: var(--heading);
+  }
+  :root[data-theme=dark] .job_tbody td.content, :root[data-theme=dark] .guide-tbody td.content {
+    color: #d7dce5;
+  }
+}
+@media (max-width: 1023px) {
+  :root[data-theme=dark] .job_tbody > tr, :root[data-theme=dark] .guide-tbody > tr {
+    background: var(--raised);
+    -webkit-box-shadow: inset 0 0 0 1px var(--divider);
+            box-shadow: inset 0 0 0 1px var(--divider);
+  }
+  :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td {
+    color: var(--body-text);
+    border-color: var(--divider);
+  }
+  :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.skill {
+    color: var(--heading);
+    background: var(--role-base);
+  }
+  :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.classification, :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.jobclass {
+    color: var(--body-text);
+    background: var(--panel);
+    border-color: var(--divider);
+  }
+  :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td::before, :root[data-theme=dark] .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.distant_range > div::before {
+    color: var(--accent);
+  }
+}
+/*# sourceMappingURL=style.css.map */

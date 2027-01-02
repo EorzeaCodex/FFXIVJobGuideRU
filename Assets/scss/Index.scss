@@ -1,0 +1,187 @@
+@use "Base/image" as art;
+@use "Components/JobSkills/cards";
+@use "Components/directory";
+
+.battle-banner {
+	border-bottom: 1px solid var(--stroke);
+	h1 {
+		// Баннер патча из Base/_image.scss показываем целиком.
+		width: min(100%, 1920px);
+		aspect-ratio: 1920 / 500;
+		display: flex;
+		align-items: end;
+		background:
+			linear-gradient(90deg, var(--banner), transparent 8% 92%, var(--banner)),
+			linear-gradient(0deg, #1017257a, transparent 22%),
+			url(art.$header) center / contain no-repeat;
+		img {
+			display: block;
+			width: 33%;
+			filter: drop-shadow(0 3px 6px #10121abf);
+		}
+	}
+}
+
+main > section + section { margin-top: 24px; }
+.section-title {
+	@include cards.row(14px);
+	h2 { flex: 1; }
+	.patch {
+		margin-bottom: 12px;
+		color: var(--text);
+		font-size: 13px;
+		font-weight: 600;
+		&:hover { color: var(--accent); }
+	}
+}
+
+h2 {
+	@include cards.row(14px);
+	margin-bottom: 12px;
+	font-size: 21px;
+	color: var(--ink);
+	&::after { content: ""; flex: 1; height: 1px; background: var(--stroke); }
+}
+
+.guide-links a, .project-info, .updates {
+	background: var(--surface);
+	border: 1px solid var(--stroke);
+	border-radius: 13px;
+	box-shadow: 0 3px 8px var(--shadow);
+	overflow: hidden;
+}
+
+.guide-links {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--gutter);
+	a {
+		display: block;
+		color: var(--ink);
+		&:is(:hover, :focus-visible) {
+			color: var(--accent);
+			border-color: var(--accent);
+			svg { transform: translateX(3px); }
+			.cover { filter: brightness(1.09); }
+		}
+	}
+	.cover { display: block; width: 100%; height: auto; }
+	span {
+		@include cards.row;
+		font-weight: 600;
+		font-size: 16px;
+		padding: 12px var(--gutter);
+		border-top: 1px solid var(--stroke);
+		img + img { margin-left: 4px; }
+		img:last-of-type { margin-right: 10px; }
+	}
+	svg { @include directory.symbol(20px); margin-left: auto; color: var(--accent); }
+	@media (prefers-reduced-motion: no-preference) {
+		a { transition: color .2s, border-color .2s; }
+		.cover { transition: filter .2s; }
+		svg { transition: transform .2s; }
+	}
+}
+
+.project-info {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	padding-block: var(--gutter);
+	font-size: 14px;
+	> div { padding-inline: var(--gutter); }
+	> div + div { border-left: 1px solid var(--stroke); }
+	p + p { margin-top: 10px; }
+	a {
+		color: var(--accent);
+		font-weight: 600;
+		&:hover { text-decoration: underline; }
+	}
+}
+
+.journal {
+	.updates:has(> p) { padding: var(--gutter); }
+	details + details { border-top: 1px solid var(--stroke); }
+	summary {
+		@include cards.row(16px);
+		padding: 12px var(--gutter);
+		color: var(--ink);
+		font-weight: 600;
+		cursor: pointer;
+		list-style: none;
+		&::-webkit-details-marker { display: none; }
+		&:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+		&:hover, &:focus-visible { background: var(--summary); }
+	}
+	time {
+		font-size: 13px;
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+		color: var(--muted);
+		padding-right: 16px;
+		border-right: 1px solid var(--stroke);
+	}
+	svg { @include directory.symbol(18px); margin-left: auto; color: var(--muted); }
+	details[open] {
+		summary { color: var(--accent); background: var(--summary); }
+		svg { transform: rotate(180deg); color: inherit; }
+	}
+	.changes {
+		padding: 14px var(--gutter);
+		li { list-style: disc; margin-left: 18px; }
+		li::marker { color: var(--gold); }
+		a:not([hidden]) {
+			display: inline-block;
+			margin-top: 10px;
+			font-size: 14px;
+			font-weight: 600;
+			color: var(--accent);
+			&:hover { text-decoration: underline; }
+		}
+	}
+}
+
+// На узком экране плавающая кнопка перекрывала стрелки журнала.
+@media (max-width: 1080px) {
+	.utilities { padding-right: 44px; }
+	body > .footer_info:has(~ .page-tools) { margin-top: 0; }
+	.page-tools {
+		position: absolute;
+		top: 8px;
+		right: max(3%, (100% - 940px) / 2);
+		bottom: auto;
+		padding: 0;
+		border-radius: 8px;
+		background: #0c1523ad;
+		border-color: #ffffff30;
+		box-shadow: none;
+		button { width: 34px; height: 32px; border-radius: 0; }
+	}
+}
+
+@media (max-width: 720px) {
+	.guide-links, .project-info { grid-template-columns: 1fr; }
+	.project-info {
+		padding-inline: var(--gutter);
+		> div { padding: 0; }
+		> div + div {
+			border-left: none;
+			border-top: 1px solid var(--stroke);
+			margin-top: var(--gutter);
+			padding-top: var(--gutter);
+		}
+	}
+}
+
+@media (max-width: 480px) {
+	main > section + section { margin-top: 18px; }
+	h2 { font-size: 18px; }
+	.section-title .patch { font-size: 12px; }
+	.guide-links span {
+		font-size: 14px;
+		img { width: 23px; height: 23px; }
+	}
+	.journal {
+		summary { font-size: clamp(13px, 3.8vw, 14px); gap: 9px; }
+		time { padding-right: 9px; font-size: 12px; }
+	}
+}

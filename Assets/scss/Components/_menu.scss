@@ -1,0 +1,139 @@
+@use "../Base/variables" as *;
+
+.jobguide_menu_wrapper {
+	--nav-accent: var(--accent, var(--role));
+	position: fixed;
+	inset: 0 0 auto;
+	height: 48px;
+	z-index: 50;
+	background: var(--nav-surface, #eaebe6);
+	box-shadow: 0 2px 6px #0003;
+}
+
+.job-nav {
+	font: 700 13px/1.35 "Noto Sans", sans-serif;
+	color: var(--nav-accent);
+
+	img { flex: none; }
+
+	&-list a {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 40px;
+		padding: 0 10px;
+		border-radius: 8px;
+		color: var(--body-text);
+
+		&[aria-current="page"] {
+			color: var(--nav-accent);
+			background: color-mix(in srgb, var(--nav-accent) 13%, transparent);
+			box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-accent) 40%, transparent);
+		}
+	}
+}
+
+@media (width > $mobile-max) {
+	.job-nav {
+		display: flex;
+		justify-content: center;
+		gap: 4px;
+		height: 100%;
+		max-width: 1120px;
+		margin: auto;
+		padding: 0 12px;
+
+		&-heading { display: none; }
+		&-group {
+			position: relative;
+			display: flex;
+			align-items: center;
+			flex: 1 1 auto;
+			max-width: 220px;
+
+			&:first-child .job-nav-list { left: 0; translate: none; }
+			&:last-child .job-nav-list { left: auto; right: 0; translate: none; }
+		}
+
+		button {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 7px;
+			width: 100%;
+			height: 38px;
+			padding: 0 6px;
+			border-radius: 9px;
+			font: inherit;
+			white-space: nowrap;
+			background: transparent;
+			color: var(--body-text);
+			cursor: pointer;
+
+			&::after {
+				content: "";
+				width: 5px;
+				height: 5px;
+				border: solid currentColor;
+				border-width: 0 1.5px 1.5px 0;
+				transform: translateY(-2px) rotate(45deg);
+				opacity: 0.75;
+			}
+			&[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+		}
+
+		&-group:has([aria-current="page"]) button {
+			color: var(--nav-accent);
+			background: color-mix(in srgb, var(--nav-accent) 10%, transparent);
+		}
+		button[aria-expanded="true"], button:focus-visible,
+		a:hover, a:focus-visible {
+			background: color-mix(in srgb, var(--nav-accent) 16%, transparent);
+			color: var(--nav-accent);
+		}
+		:focus-visible { outline: 2px solid var(--nav-accent); outline-offset: -2px; }
+
+		&-list {
+			display: grid;
+			visibility: hidden;
+			opacity: 0;
+			pointer-events: none;
+			interactivity: inert;
+			position: absolute;
+			top: 100%;
+			left: 50%;
+			translate: -50% 0;
+			box-sizing: border-box;
+			width: 212px;
+			max-height: calc(100dvh - 60px);
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			padding: 6px;
+			gap: 2px;
+			border-radius: 0 0 12px 12px;
+			background: var(--panel, #f8f9f6);
+			box-shadow: 0 12px 26px #05091338, inset 0 2px var(--nav-accent);
+		}
+		button[aria-expanded="true"] ~ .job-nav-list {
+			visibility: visible;
+			opacity: 1;
+			pointer-events: auto;
+			interactivity: auto;
+			z-index: 1;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			button, a { transition: background-color 140ms, color 140ms; }
+			button::after { transition: transform 160ms; }
+			&-list {
+				transform-origin: top center;
+				transform: translateY(-6px) scale(0.98);
+				transition: opacity 130ms ease-in, transform 150ms ease-in, visibility 0s 150ms;
+			}
+			button[aria-expanded="true"] ~ .job-nav-list {
+				transform: none;
+				transition: opacity 190ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+			}
+		}
+	}
+}
